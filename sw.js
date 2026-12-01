@@ -1,6 +1,6 @@
 // EKILINGO móvil: funciona sin conexión.
 // HTML y datos: primero la red (máx. 3 s) y si no, la copia guardada. PDF, Word e iconos: copia guardada y se refresca por detrás.
-const CACHE = "ekilingo-v3";
+const CACHE = "ekilingo-v4";
 const CORE = ["./", "index.html", "data.json", "data_ja.json", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png",
               "icon-512.png", "favicon.png"];
 const BIG = ["apuntes.pdf", "apuntes.docx", "apuntes_ja.pdf", "apuntes_ja.docx"];
