@@ -809,7 +809,9 @@ function ask() {
   $("tLabel").textContent = `${ts.reto ? "RETO · " : ""}${ts.i + 1} de ${ts.qs.length} · ${qt}`;
   $("tScore").textContent = `Aciertos: ${ts.score}`; $("tBar").style.width = (ts.i / ts.qs.length * 100) + "%";
   const pool = ts.field === "kana" ? (ts.pool.filter((x) => x.kanji).length > 4 ? ts.pool.filter((x) => x.kanji) : ENTRIES.filter((x) => x.kanji)) : ts.pool;
-  ts.options = shuffle(ts.unit ? [ts.unit, ...kanjiDistractors(ts.unit)] : [e, ...distractors(e, ts.field, pool)]);
+  const fake = !ts.unit && DATA.dis && DATA.dis[e.id] && DATA.dis[e.id][ts.field];   // falsas escritas por Claude
+  ts.options = shuffle(ts.unit ? [ts.unit, ...kanjiDistractors(ts.unit)]
+    : fake ? [e, ...fake.map((t) => ({ [ts.field]: t }))] : [e, ...distractors(e, ts.field, pool)]);
   $("tOpts").innerHTML = ts.options.map((o, n) => `<button class="opt${JA && ts.field !== "es" ? " jp" : ""}" data-i="${n}">${esc(o[ts.field])}</button>`).join("");
   $("tOpts").querySelectorAll(".opt").forEach((b) => b.onclick = () => pick(+b.dataset.i));
   $("tFb").textContent = ""; $("tNext").classList.add("hidden");
