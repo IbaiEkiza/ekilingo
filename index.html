@@ -776,20 +776,40 @@ function distractors(e, f, pool) {
   for (const x of [...same, ...rest]) { if (!out.some((o) => o[f] === x[f])) out.push(x); if (out.length === 3) break; }
   return out;
 }
+// lectura de kanji: siempre un kanji suelto con su lectura (読（よ）みます → 読 = よ), nunca el compuesto entero
+const KUNIT_RE = /(?<![\u3400-\u9fff々0-9０-９])([\u3400-\u9fff々])（([ぁ-ゖー]+)）/g;
+function kanjiUnits(list) {
+  const out = [], seen = new Set();
+  for (const e of list) for (const m of (e.ja || "").matchAll(KUNIT_RE)) {
+    const key = m[1] + m[2]; if (!seen.has(key)) { seen.add(key); out.push({ k: m[1], kana: m[2], e }); }
+  }
+  return out;
+}
+let KUNITS = null, KUNITS_V = null;
+function allUnits() { if (KUNITS_V !== DATA.version + LANG) { KUNITS = kanjiUnits(ENTRIES); KUNITS_V = DATA.version + LANG; } return KUNITS; }
+function kanjiDistractors(u) {
+  const cand = shuffle(allUnits().filter((x) => x.k !== u.k && x.kana !== u.kana))
+    .sort((a, b) => Math.abs(a.kana.length - u.kana.length) - Math.abs(b.kana.length - u.kana.length));
+  const out = [];
+  for (const x of cand) { if (!out.some((o) => o.kana === x.kana)) out.push(x); if (out.length === 3) break; }
+  return out;
+}
 function ask() {
   const e = ts.cur = ts.qs[ts.i];
   let fields = ["es", "en"];
   if (JA && e.kanji) fields = e.bloque === "Kanji" ? ["kana", "kana", "es"] : ["es", "en", "kana"];
   ts.field = fields[Math.floor(Math.random() * fields.length)]; ts.answered = false;
-  const shown = ts.field === "en" ? e.es : e.en;
+  ts.unit = null; ts.right = e;
+  if (ts.field === "kana") { const mine = kanjiUnits([e]); if (mine.length) ts.unit = ts.right = mine[Math.floor(Math.random() * mine.length)]; else ts.field = Math.random() < .5 ? "es" : "en"; }
+  const shown = ts.unit ? ts.unit.k : (ts.field === "en" ? e.es : e.en);
   $("tPrompt").textContent = shown; $("tPrompt").className = "qprompt grow" + (JA && ts.field !== "en" ? " ja" : "");
-  $("tPrompt").style.fontSize = shown.length > 60 ? "20px" : "";
+  $("tPrompt").style.fontSize = ts.unit ? "56px" : (shown.length > 60 ? "20px" : "");
   $("tSay").classList.toggle("hidden", ts.field !== "es");
-  const qt = { es: "¿Qué significa?", en: `¿Cómo se dice en ${LG.tongue}?`, kana: "¿Cómo se lee?" }[ts.field];
+  const qt = { es: "¿Qué significa?", en: `¿Cómo se dice en ${LG.tongue}?`, kana: `¿Cómo se lee este kanji? (en «${e.en}»)` }[ts.field];
   $("tLabel").textContent = `${ts.reto ? "RETO · " : ""}${ts.i + 1} de ${ts.qs.length} · ${qt}`;
   $("tScore").textContent = `Aciertos: ${ts.score}`; $("tBar").style.width = (ts.i / ts.qs.length * 100) + "%";
   const pool = ts.field === "kana" ? (ts.pool.filter((x) => x.kanji).length > 4 ? ts.pool.filter((x) => x.kanji) : ENTRIES.filter((x) => x.kanji)) : ts.pool;
-  ts.options = shuffle([e, ...distractors(e, ts.field, pool)]);
+  ts.options = shuffle(ts.unit ? [ts.unit, ...kanjiDistractors(ts.unit)] : [e, ...distractors(e, ts.field, pool)]);
   $("tOpts").innerHTML = ts.options.map((o, n) => `<button class="opt${JA && ts.field !== "es" ? " jp" : ""}" data-i="${n}">${esc(o[ts.field])}</button>`).join("");
   $("tOpts").querySelectorAll(".opt").forEach((b) => b.onclick = () => pick(+b.dataset.i));
   $("tFb").textContent = ""; $("tNext").classList.add("hidden");
@@ -798,13 +818,13 @@ function ask() {
 $("tSay").onclick = () => ts.cur && voice.say(JA ? ts.cur.ja : ts.cur.en);
 function pick(i) {
   if (ts.answered) return; ts.answered = true;
-  const right = ts.options.indexOf(ts.cur), ok = i === right;
+  const right = ts.options.indexOf(ts.right), ok = i === right;
   ts.score += ok ? 1 : 0;
   const bs = $("tOpts").querySelectorAll(".opt");
   bs[right].classList.add("right"); if (!ok) bs[i].classList.add("wrong");
   if (!ok) grade(ts.cur.id, 0);
   const e = ts.cur, ex = e.ex && e.ex[0];
-  const extra = JA ? `<div class="jp" style="margin-top:6px">${rb(e.ja)} = ${esc(e.es)}${jdisp(e) ? ` <span class="muted small">(${esc(jdisp(e))})</span>` : ""}</div>` : "";
+  const extra = JA ? (ts.unit ? `<div class="jp" style="margin-top:6px;font-size:18px"><b>${esc(ts.unit.k)} = ${esc(ts.unit.kana)}</b></div>` : "") + `<div class="jp" style="margin-top:6px">${rb(e.ja)} = ${esc(e.es)}${jdisp(e) ? ` <span class="muted small">(${esc(jdisp(e))})</span>` : ""}</div>` : "";
   $("tFb").innerHTML = `<b style="color:var(--${ok ? "ok" : "warn"})">${ok ? "¡Bien!" : "Casi."}</b>${extra}${ex ? `<div class="${JA ? "jp " : ""}muted" style="margin-top:4px">→ ${JA ? rb(ex) : esc(ex)}</div>` : ""}`;
   $("tScore").textContent = `Aciertos: ${ts.score}`;
   $("tNext").textContent = ts.i + 1 < ts.qs.length ? "Siguiente" : "Ver resultado"; $("tNext").classList.remove("hidden");
