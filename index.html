@@ -151,7 +151,7 @@ details.ap > summary::-webkit-details-marker { display: none; }
 .lectura p.ja { font-family: var(--jp); font-size: 19px; line-height: 2.1; margin: 14px 0 4px; }
 .lectura p.tr { color: var(--muted); font-style: italic; font-size: 14px; margin: 0 0 8px; }
 .track { display: flex; width: 100%; align-items: center; gap: 10px; text-align: left; padding: 10px 6px; border-bottom: 1px solid rgba(61,47,34,.6); font-size: 14px; }
-.track .pl { width: 34px; height: 34px; border-radius: 50%; background: var(--accent-dim); color: var(--accent); display: grid; place-items: center; flex: none; font-size: 13px; }
+.track .pl { letter-spacing: -2px; width: 34px; height: 34px; border-radius: 50%; background: var(--accent-dim); color: var(--accent); display: grid; place-items: center; flex: none; font-size: 13px; }
 .track.playing .pl { background: var(--accent); color: var(--on-accent); }
 .player { position: fixed; left: 8px; right: 8px; bottom: calc(var(--safe-b) + 72px); z-index: 9; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 8px 10px; display: none; }
 .player.on { display: block; }
@@ -913,7 +913,8 @@ async function renderLibro() {
   $("lbBack").onclick = () => { libroSel = null; libroReto = false; renderLibro(); window.scrollTo(0, 0); };
   if ($("lbCards")) $("lbCards").onclick = () => { const s = libroSel; startCards(false, s.ids.map((id) => BYID[id]).filter(Boolean), s.titulo, () => { show("mas"); }); show("tarjetas"); };
   if ($("lbDone")) $("lbDone").onclick = () => { libroReto = false; libroSel = null; retoStep("libro"); show("reto"); };
-  v.querySelectorAll("[data-track]").forEach((b) => b.onclick = () => playTrack(b.dataset.track, b));
+  v.querySelectorAll("[data-track]").forEach((b) => { b.onclick = () => playTrack(b.dataset.track, b); if (b.dataset.track === playingKey) playingBtn = b; });
+  syncPl();
 }
 function tracksHTML(list) { return `<div class="card">${list.map((t) => `<button class="track" data-track="${esc(t.key)}"><span class="pl">▶</span><span class="grow">${esc(t.label)}</span></button>`).join("")}</div>`; }
 
@@ -933,18 +934,29 @@ async function audioList() {
     return { key: k, book: m[1].toLowerCase(), lesson: +m[2], label }; }).filter(Boolean).sort((a, b) => a.key.localeCompare(b.key));
   return audioCache;
 }
-let playingBtn = null;
+let playingBtn = null, playingKey = null;
+const PAUSE_ICON = "❚❚";
+function syncPl() {
+  const a = $("audio");
+  document.querySelectorAll(".track").forEach((b) => {
+    const cur = playingKey && b.dataset.track === playingKey;
+    b.classList.toggle("playing", !!cur);
+    b.querySelector(".pl").textContent = cur && !a.paused && !a.ended ? PAUSE_ICON : "▶";
+  });
+}
 async function playTrack(key, btn) {
+  const a0 = $("audio");
+  if (key === playingKey && a0.src) { if (a0.paused || a0.ended) a0.play().catch(() => {}); else a0.pause(); return; }
   const blob = await dbGet(key);
   if (!blob) return toast("No encuentro ese audio. Vuelve a importarlos.");
   const a = $("audio"); if (a.src) URL.revokeObjectURL(a.src);
   a.src = URL.createObjectURL(blob); a.play().catch(() => {});
   $("playerT").textContent = key.replace(/^(\w+)\/L(\d+)\//, (m, b, l) => `${b === "katsudou" ? "かつどう" : "りかい"} L${+l} · `);
   $("player").classList.add("on");
-  if (playingBtn) playingBtn.classList.remove("playing"); playingBtn = btn; if (btn) btn.classList.add("playing");
+  playingBtn = btn; playingKey = key; syncPl();
 }
-$("playerX").onclick = () => { $("audio").pause(); $("player").classList.remove("on"); if (playingBtn) playingBtn.classList.remove("playing"); };
-$("audio").addEventListener("ended", () => { if (playingBtn) playingBtn.classList.remove("playing"); });
+$("playerX").onclick = () => { $("audio").pause(); $("player").classList.remove("on"); playingKey = null; playingBtn = null; syncPl(); };
+["play", "playing", "pause", "ended"].forEach((ev) => $("audio").addEventListener(ev, syncPl));
 async function importAudioZip(file) {
   // .zip sin comprimir (ZIP_STORED): se leen las cabeceras y cada mp3 se guarda tal cual en el móvil
   const info = $("sAudioInfo");
