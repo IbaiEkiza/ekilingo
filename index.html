@@ -206,7 +206,7 @@ details.ap > summary::-webkit-details-marker { display: none; }
 <header class="top" id="hdr">
   <img src="favicon.png" alt="">
   <h1>EKILINGO<span class="sub" id="hsub">Repasa tus apuntes</span></h1>
-  <div class="lang" id="langSw"><button data-l="en">EN</button><button data-l="ja">日本</button></div>
+  <div class="lang" id="langSw"><button data-l="en">Ibai</button><button data-l="laura">Laura</button><button data-l="ja">日本</button></div>
   <button class="iconbtn" id="btnMore" aria-label="Progreso y sincronización">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
   </button>
@@ -369,6 +369,9 @@ const LANGS = {
         dirs: [["en", "Inglés → español"], ["es", "Español → inglés"], ["mix", "Mezclado"]], voice: "en", hint: "Busca en inglés o en español…" },
   ja: { data: "data_ja.json", prog: "ekilingo_prog_ja", steps: ["tarjetas", "test", "libro", "frase"], tongue: "japonés", pdf: "apuntes_ja.pdf", docx: "apuntes_ja.docx",
         dirs: [["en", "Japonés → español"], ["es", "Español → japonés"], ["kana", "Lectura de kanji"], ["mix", "Mezclado"]], voice: "ja", hint: "てんき, tenki, tiempo, 天気…" },
+  // perfil de Laura: inglés con sus apuntes, su progreso y su reto
+  laura: { data: "data_laura.json", prog: "ekilingo_prog_laura", steps: ["tarjetas", "test", "frase"], tongue: "inglés", pdf: "apuntes_laura.pdf", docx: "apuntes_laura.docx",
+        dirs: [["en", "Inglés → español"], ["es", "Español → inglés"], ["mix", "Mezclado"]], voice: "en", hint: "Busca en inglés o en español…" },
 };
 const DKEY = "ekilingo_cfg";
 let CFG = {}, LANG = "en", LG = LANGS.en, JA = false;
@@ -526,7 +529,8 @@ function exprOfDay(day = today()) {
   if (id && BYID[id]) return BYID[id];
   const pool = ENTRIES.filter((e) => e.es && (JA ? e.bloque === "Gramática" : (e.bloque === "Expresiones e idioms" || e.bloque === "Phrasal verbs")));
   let h = 0; for (const ch of day) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  return pool[h % pool.length];
+  const p = pool.length ? pool : ENTRIES.filter((e) => e.es);
+  return p[h % p.length];
 }
 function libroOfDay(day = today()) {
   if (!JA || !DATA.libro_secs) return null;
@@ -1132,7 +1136,7 @@ $("sAudioBtn").onclick = () => $("sAudioFile").click();
 $("sAudioFile").onchange = async () => { const f = $("sAudioFile").files[0]; if (f) { $("sAudioInfo").textContent = "Guardando audios…"; try { await importAudioZip(f); } catch (e) { $("sAudioInfo").textContent = "No he podido guardar los audios: " + e; } } $("sAudioFile").value = ""; };
 $("sExport").onclick = async () => {
   const d = new Date(); const stamp = `${today()}_${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}`;
-  const body = { app: "EKILINGO", origen: "movil", fecha: new Date().toISOString(), progreso: load(LANGS.en.prog, newProg()), progreso_ja: load(LANGS.ja.prog, newProg()) };
+  const body = { app: "EKILINGO", origen: "movil", fecha: new Date().toISOString(), progreso: load(LANGS.en.prog, newProg()), progreso_ja: load(LANGS.ja.prog, newProg()), progreso_laura: load(LANGS.laura.prog, newProg()) };
   const file = new File([JSON.stringify(body)], `EKILINGO_progreso_movil_${stamp}.json`, { type: "application/json" });
   const done = () => { CFG.lastExport = `${d.toLocaleDateString("es-ES")} ${d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}`; store(DKEY, CFG); openSheet(); };
   if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: "Progreso EKILINGO" }); done(); } catch (_) {} }
@@ -1144,6 +1148,7 @@ $("sFile").onchange = async () => {
   try { const j = JSON.parse(await f.text()); const p = j.progreso || j; if (!p.cards) throw 0;
     store(LANGS.en.prog, merge(load(LANGS.en.prog, newProg()), p));
     if (j.progreso_ja && j.progreso_ja.cards) store(LANGS.ja.prog, merge(load(LANGS.ja.prog, newProg()), j.progreso_ja));
+    if (j.progreso_laura && j.progreso_laura.cards) store(LANGS.laura.prog, merge(load(LANGS.laura.prog, newProg()), j.progreso_laura));
     PROG = load(LG.prog, newProg()); renderAll(); openSheet(); toast("Progreso importado y mezclado"); }
   catch (_) { toast("Ese archivo no es un progreso de EKILINGO."); }
   $("sFile").value = "";
@@ -1155,10 +1160,10 @@ CFG = load(DKEY, {});
 // el progreso de inglés de la versión anterior seguía en la misma clave (ekilingo_prog): se conserva tal cual
 masView = CFG.masView || "apuntes";
 (async () => {
-  await setLang(CFG.lang === "ja" ? "ja" : "en");
+  await setLang(LANGS[CFG.lang] ? CFG.lang : "en");
   show(isWeekday() && !reto().done ? "reto" : (CFG.page || "reto"));
   // precarga el otro idioma para que funcione sin conexión
-  fetchData(LANG === "ja" ? "en" : "ja").then((d) => { if (d) CACHE[d.lang || (LANG === "ja" ? "en" : "ja")] = prepare(d); });
+  for (const l of Object.keys(LANGS)) if (l !== LANG) fetchData(l).then((d) => { if (d) CACHE[d.lang || l] = prepare(d); });
 })();
 document.addEventListener("visibilitychange", () => { if (!document.hidden && DATA) { setLang(LANG); } });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
