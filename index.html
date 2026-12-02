@@ -375,7 +375,7 @@ const LANGS = {
 };
 const DKEY = "ekilingo_cfg";
 let CFG = {}, LANG = "en", LG = LANGS.en, JA = false;
-let DATA = null, ENTRIES = [], BYID = {}, BLOQUES = [], PROG = null;
+let DATA = null, ENTRIES = [], CARDS = [], BYID = {}, BLOQUES = [], PROG = null;   // CARDS = entradas + ejercicios
 const CACHE = {};   // datos ya cargados por idioma
 
 const RUBY = /([㐀-鿿々〆ヶ]+)（([ぁ-んァ-ヶー／・]+)）/g;
@@ -415,16 +415,22 @@ if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
 function newProg() { return { cards: {}, days: [], retos: {}, reto_desde: today() }; }
 function saveProg() { store(LG.prog, PROG); }
 const card = (id) => PROG.cards[id];
-const isDue = (id, t = now()) => { const c = card(id); return !!c && c.due <= t; };
+// pendiente = la fallaste (o dudaste) y ya le toca volver; las acertadas no «tocan»: van al final de la fila
+const isDue = (id, t = now()) => { const c = card(id); return !!c && (c.box || 0) === 0 && c.due <= t; };
+function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(16).padStart(8, "0"); }
+function rotation(items) {   // nunca vistas (orden fijo y mezclado) → las vistas hace más tiempo
+  if (!PROG.orden) { PROG.orden = String(Math.random()); saveProg(); }
+  const key = (e) => { const c = card(e.id); return c ? "1" + String(Math.round((c.t || 0) * 1000)).padStart(16, "0") : "0" + hashStr(PROG.orden + e.id); };
+  return items.map((e) => [key(e), e]).sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0)).map((x) => x[1]);
+}
 function grade(id, r) {
   const c = PROG.cards[id] || (PROG.cards[id] = { box: 0, due: 0, seen: 0, fails: 0, ok: 0 });
   c.seen++;
-  if (r === 0) { c.box = 0; c.fails++; }
-  else if (r === 1) c.box = Math.max(1, c.box);
-  else { c.box = Math.min(INTERVALS.length - 1, c.box + 1); c.ok++; }
-  const days = r ? INTERVALS[c.box] : 0;
-  if (days) { const s = new Date(); s.setHours(4, 0, 0, 0); s.setDate(s.getDate() + days); c.due = s.getTime() / 1000; }
-  else c.due = now() + 600;
+  const s = new Date(); s.setHours(4, 0, 0, 0);
+  if (r === 0) { c.box = 0; c.fails++; s.setDate(s.getDate() + 1); }            // fallo: vuelve mañana
+  else if (r === 1) { c.box = 0; s.setDate(s.getDate() + 2); }                  // duda: en 2 días
+  else { c.box = Math.min(INTERVALS.length - 1, c.box + 1); c.ok++; s.setDate(s.getDate() + 365); }   // acierto: al final
+  c.due = s.getTime() / 1000;
   c.last = today(); c.t = now();
   if (!PROG.days.includes(today())) PROG.days.push(today());
   saveProg();
@@ -491,7 +497,9 @@ function prepare(d) {
     e._n = norm([e.en, e.es, ...(e.ex || []).map(plain), e.apartado || "", e.sub || "", e.kana || "", e.romaji || ""].join(" "));
     e._ns = nospace(e._n); e._en = norm(e.en);
   }
-  d._byid = {}; for (const e of d.entries) d._byid[e.id] = e;
+  d._cards = d.entries.concat(d.extra || []);
+  for (const e of d.extra || []) e.clase = e.clase || [];
+  d._byid = {}; for (const e of d._cards) d._byid[e.id] = e;
   return d;
 }
 let loadedLang = null;
@@ -511,7 +519,7 @@ async function setLang(lang, manual) {
   DATA = CACHE[lang];
   const pv = CFG["pcVersion_" + lang];
   if (DATA.pc_progress && pv !== DATA.version) { PROG = merge(PROG, DATA.pc_progress); saveProg(); CFG["pcVersion_" + lang] = DATA.version; store(DKEY, CFG); }
-  ENTRIES = DATA.entries; BYID = DATA._byid; BLOQUES = DATA.bloques;
+  ENTRIES = DATA.entries; CARDS = DATA._cards; BYID = DATA._byid; BLOQUES = DATA.bloques;
   $("hsub").textContent = `${ENTRIES.length} entradas · Word del ${DATA.word_guardado}`;
   $("masLbl").textContent = JA ? "Más" : "Apuntes";
   $("masSeg").classList.toggle("hidden", !JA);
@@ -613,7 +621,7 @@ function renderReto() {
   // practicar por tema
   const t = now();
   $("retoCats").innerHTML = BLOQUES.map((bl) => {
-    const items = ENTRIES.filter((x) => x.es && x.bloque === bl); if (!items.length) return "";
+    const items = CARDS.filter((x) => x.es && x.bloque === bl); if (!items.length) return "";
     const due = items.filter((x) => isDue(x.id, t)).length, nw = items.filter((x) => !card(x.id)).length;
     return `<button class="cat" data-bl="${esc(bl)}"><b>${esc(bl)}</b><small>${items.length} tarjetas</small>
       <em class="${due || nw ? "" : "ok"}">${due ? due + " para hoy" : (nw ? nw + " nuevas" : "al día ✓")}</em></button>`;
@@ -668,7 +676,7 @@ function fillDecks() {
   $("cDir").value = CFG["dir_" + LANG] && LG.dirs.some(([v]) => v === CFG["dir_" + LANG]) ? CFG["dir_" + LANG] : "en";
 }
 function cardPool(deck) {
-  const es = ENTRIES.filter((e) => e.es);
+  const es = CARDS.filter((e) => e.es);
   if (deck === HARD) return es.filter((e) => (card(e.id) || {}).fails > 0);
   return es.filter((e) => deck === ALL || e.bloque === deck);
 }
@@ -688,14 +696,13 @@ function startCards(isReto, items, label, back) {
     const deck = isReto ? ALL : $("cDeck").value;
     const p = cardPool(deck), t = now();
     let due = p.filter((e) => isDue(e.id, t)).sort((a, b) => card(a.id).due - card(b.id).due);
-    let fresh = shuffle(p.filter((e) => !card(e.id)));
-    if (deck === HARD) { due = p.slice().sort((a, b) => card(b.id).fails - card(a.id).fails); fresh = []; }
-    if (isReto) {
-      const groups = {}, taken = new Set();
-      for (const e of [...due, ...fresh]) { (groups[e.bloque] = groups[e.bloque] || []).push(e); taken.add(e.id); }
-      for (const e of shuffle(p.filter((e) => !taken.has(e.id)))) (groups[e.bloque] = groups[e.bloque] || []).push(e);
-      q = spread(groups, RETO_CARDS);
-    } else q = [...due, ...fresh.slice(0, NEW_PER_SESSION)].slice(0, SESSION_MAX);
+    let rot = rotation(p.filter((e) => !isDue(e.id, t)));
+    if (deck === HARD) { due = p.slice().sort((a, b) => card(b.id).fails - card(a.id).fails); rot = []; }
+    if (isReto) {   // las falladas que vuelven hoy + 15 de la fila, de todos los bloques
+      const groups = {};
+      for (const e of rot) (groups[e.bloque] = groups[e.bloque] || []).push(e);
+      q = [...due.slice(0, 25), ...spread(groups, RETO_CARDS)];
+    } else q = [...due, ...rot].slice(0, SESSION_MAX);
     if (!q.length) { q = sample(p, 15); if (!q.length) return toast("No hay tarjetas en este mazo."); toast("Todo al día en este mazo. Te pongo un repaso libre."); }
     q = shuffle(q);
   }
@@ -711,11 +718,13 @@ function nextCard() {
   if (d === "mix") d = JA && e.kanji ? ["en", "es", "kana"][Math.floor(Math.random() * 3)] : (Math.random() < .5 ? "en" : "es");
   if (e.en.startsWith("❌")) d = "en";
   if (d === "kana" && !e.kanji) d = "en";
+  if (e.x === "hueco") d = "hueco";
   cs.side = d; cs.revealed = false;
   $("cPath").textContent = [e.bloque, e.apartado, e.sub].filter(Boolean).join(" › ") + claseTag(e) + (card(e.id) ? "" : "  ·  nueva");
-  $("cFront").textContent = d === "es" ? e.es : e.en;
+  if (e.x) $("cPath").textContent += e.x === "hueco" ? "  ·  ejercicio" : "  ·  frase nueva";
+  $("cFront").textContent = d === "hueco" ? e.q : d === "es" ? e.es : e.en;
   $("cFront").className = "front" + (d === "es" ? " es-side" : (JA ? " ja" : ""));
-  $("cAsk").textContent = d === "kana" ? "¿Cómo se lee?" : "";
+  $("cAsk").textContent = d === "kana" ? "¿Cómo se lee?" : d === "hueco" ? "Completa el hueco · " + e.es : "";
   $("cBackWrap").classList.add("hidden"); $("cSay").classList.toggle("hidden", d !== "en");
   $("cShow").classList.remove("hidden"); $("cGrades").classList.add("hidden");
   $("cCount").textContent = `${cs.done + 1} / ${cs.total}`; $("cBar").style.width = (cs.done / cs.total * 100) + "%";
@@ -728,6 +737,9 @@ function revealCard() {
     if (cs.side === "es") { $("cBack").innerHTML = `${rb(e.ja)}${rd ? `<div class="reading">${esc(rd)}</div>` : ""}`; $("cBack").className = "back ja-side"; }
     else { $("cBack").innerHTML = `${rd ? `<div class="reading">${esc(rd)}</div>` : ""}${esc(e.es)}`; $("cBack").className = "back"; }
     $("cEx").innerHTML = (e.ex || []).slice(0, 3).map((x) => `<div class="jp">→ ${rb(x)}</div>`).join("");
+  } else if (cs.side === "hueco") {
+    $("cBack").innerHTML = `<b>${esc(e.a)}</b><div class="small" style="margin-top:6px">${esc(e.en)}</div>`; $("cBack").className = "back en-side";
+    $("cEx").innerHTML = (e.ex || []).slice(0, 3).map((x) => "“" + esc(x) + "”").join("<br>");
   } else {
     $("cBack").textContent = cs.side === "en" ? e.es : e.en; $("cBack").className = "back" + (cs.side === "es" ? " en-side" : "");
     $("cEx").innerHTML = (e.ex || []).slice(0, 3).map((x) => "“" + esc(x) + "”").join("<br>");
@@ -773,18 +785,19 @@ $("tStart").onclick = () => startTest(false);
 function startTest(isReto) {
   ts.reto = isReto;
   const bl = isReto ? ALL : $("tDeck").value;
-  const pool = ENTRIES.filter((e) => e.es && !e.en.startsWith("❌") && (bl === ALL || e.bloque === bl));
+  const pool = CARDS.filter((e) => e.es && !e.en.startsWith("❌") && (bl === ALL || e.bloque === bl));
   if (pool.length < 4) return toast("No hay suficientes entradas en este bloque.");
   ts.pool = pool;
-  if (isReto) { const g = {}; for (const e of shuffle(pool.slice())) (g[e.bloque] = g[e.bloque] || []).push(e); ts.qs = shuffle(spread(g, RETO_TEST)); }
-  else ts.qs = sample(pool, TEST_N);
+  const order = rotation(pool);   // las que menos has visto primero; las acertadas van al final
+  if (isReto) { const g = {}; for (const e of order) (g[e.bloque] = g[e.bloque] || []).push(e); ts.qs = shuffle(spread(g, RETO_TEST)); }
+  else ts.qs = shuffle(order.slice(0, TEST_N));
   ts.i = 0; ts.score = 0;
   $("tSetup").classList.add("hidden"); $("tEnd").classList.add("hidden"); $("tRun").classList.remove("hidden");
   ask();
 }
 function distractors(e, f, pool) {
-  const same = shuffle(pool.filter((x) => x !== e && x.apartado === e.apartado && x[f] !== e[f]));
-  const rest = shuffle(pool.filter((x) => x !== e && x[f] !== e[f] && x.apartado !== e.apartado));
+  const same = shuffle(pool.filter((x) => x !== e && x[f] && x.apartado === e.apartado && x[f] !== e[f]));
+  const rest = shuffle(pool.filter((x) => x !== e && x[f] && x[f] !== e[f] && x.apartado !== e.apartado));
   const out = [];
   for (const x of [...same, ...rest]) { if (!out.some((o) => o[f] === x[f])) out.push(x); if (out.length === 3) break; }
   return out;
@@ -809,16 +822,16 @@ function kanjiDistractors(u) {
 }
 function ask() {
   const e = ts.cur = ts.qs[ts.i];
-  let fields = ["es", "en"];
+  let fields = e.x === "hueco" ? ["a"] : ["es", "en"];
   if (JA && e.kanji) fields = e.bloque === "Kanji" ? ["kana", "kana", "es"] : ["es", "en", "kana"];
   ts.field = fields[Math.floor(Math.random() * fields.length)]; ts.answered = false;
   ts.unit = null; ts.right = e;
   if (ts.field === "kana") { const mine = kanjiUnits([e]); if (mine.length) ts.unit = ts.right = mine[Math.floor(Math.random() * mine.length)]; else ts.field = Math.random() < .5 ? "es" : "en"; }
-  const shown = ts.unit ? ts.unit.k : (ts.field === "en" ? e.es : e.en);
+  const shown = ts.unit ? ts.unit.k : ts.field === "a" ? e.q : (ts.field === "en" ? e.es : e.en);
   $("tPrompt").textContent = shown; $("tPrompt").className = "qprompt grow" + (JA && ts.field !== "en" ? " ja" : "");
   $("tPrompt").style.fontSize = ts.unit ? "56px" : (shown.length > 60 ? "20px" : "");
   $("tSay").classList.toggle("hidden", ts.field !== "es");
-  const qt = { es: "¿Qué significa?", en: `¿Cómo se dice en ${LG.tongue}?`, kana: `¿Cómo se lee este kanji? (en «${e.en}»)` }[ts.field];
+  const qt = { a: `Completa el hueco (${e.es})`, es: "¿Qué significa?", en: `¿Cómo se dice en ${LG.tongue}?`, kana: `¿Cómo se lee este kanji? (en «${e.en}»)` }[ts.field];
   $("tLabel").textContent = `${ts.reto ? "RETO · " : ""}${ts.i + 1} de ${ts.qs.length} · ${qt}`;
   $("tScore").textContent = `Aciertos: ${ts.score}`; $("tBar").style.width = (ts.i / ts.qs.length * 100) + "%";
   const pool = ts.field === "kana" ? (ts.pool.filter((x) => x.kanji).length > 4 ? ts.pool.filter((x) => x.kanji) : ENTRIES.filter((x) => x.kanji)) : ts.pool;
@@ -837,8 +850,8 @@ function pick(i) {
   ts.score += ok ? 1 : 0;
   const bs = $("tOpts").querySelectorAll(".opt");
   bs[right].classList.add("right"); if (!ok) bs[i].classList.add("wrong");
-  if (!ok) grade(ts.cur.id, 0);
-  const e = ts.cur, ex = e.ex && e.ex[0];
+  grade(ts.cur.id, ok ? 2 : 0);   // acertada: al final de la fila; fallada: vuelve mañana
+  const e = ts.cur, ex = e.x === "hueco" ? e.en + " · " + e.es : e.ex && e.ex[0];
   const extra = JA ? (ts.unit ? `<div class="jp" style="margin-top:6px;font-size:18px"><b>${esc(ts.unit.k)} = ${esc(ts.unit.kana)}</b></div>` : "") + `<div class="jp" style="margin-top:6px">${rb(e.ja)} = ${esc(e.es)}${jdisp(e) ? ` <span class="muted small">(${esc(jdisp(e))})</span>` : ""}</div>` : "";
   $("tFb").innerHTML = `<b style="color:var(--${ok ? "ok" : "warn"})">${ok ? "¡Bien!" : "Casi."}</b>${extra}${ex ? `<div class="${JA ? "jp " : ""}muted" style="margin-top:4px">→ ${JA ? rb(ex) : esc(ex)}</div>` : ""}`;
   $("tScore").textContent = `Aciertos: ${ts.score}`;
@@ -854,7 +867,7 @@ $("tNext").onclick = () => {
     $("tEndM").textContent = "Paso 2 del reto: ¡hecho!" + (r.done ? " ¡Reto completado!" : "");
     $("tEndBtn").textContent = "Volver al reto"; $("tEndBtn").onclick = () => { resetTest(); show("reto"); };
   } else {
-    $("tEndM").textContent = "Las que has fallado ya están en tus tarjetas para repasar.";
+    $("tEndM").textContent = "Las que has fallado vuelven mañana en tus tarjetas.";
     $("tEndBtn").textContent = "Otro test"; $("tEndBtn").onclick = resetTest;
   }
 };
@@ -1119,7 +1132,7 @@ function renderDiario() {
 
 // ------------------------------------------------------------ PROGRESO / SINCRONIZAR
 async function openSheet() {
-  const es = ENTRIES.filter((e) => e.es);
+  const es = CARDS.filter((e) => e.es);
   const seen = es.filter((e) => card(e.id)).length, mast = es.filter((e) => (card(e.id) || {}).box >= MASTERED).length;
   $("sTitle").textContent = "Progreso · " + (JA ? "日本語" : "English");
   $("sStats").innerHTML = `<div><b>${retoStreak()}</b><span>racha de retos</span></div><div><b>${seen}</b><span>vistas de ${es.length}</span></div><div><b>${mast}</b><span>dominadas</span></div>`;
