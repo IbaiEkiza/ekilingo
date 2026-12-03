@@ -1125,8 +1125,10 @@ function axResult(r, second) {
   let h = r.ok ? `<div class="t" style="color:var(--ok)">✓ ¡Bien!${second ? " (a la segunda)" : ""}${r.typo ? " <span class='small'>(ojo a la ortografía)</span>" : ""}</div>`
                : `<div class="t" style="color:var(--err)">Respuesta</div>`;
   if (r.user.length && (!r.ok || r.typo)) h += `<div><span class="lab">TÚ</span>${axSpans(r.user, "bad")}</div>`;
-  h += `<div><span class="lab">${r.ok ? "INGLÉS" : "CORRECTO"}</span>${axSpans(r.ok ? r.marks.map(([w]) => [w, false]) : r.marks, "miss")}</div>`;
-  const others = (it.alts || []).filter((a) => a !== r.best);
+  // acertada: la frase de referencia (aunque la tuya sea otra forma válida)
+  h += `<div><span class="lab">CORRECTO</span>${axSpans(r.ok ? it.en.split(/\s+/).map((w) => [w, false]) : r.marks, "miss")}</div>`;
+  if (r.ok && axWords(r.best).join(" ") !== axWords(it.en).join(" ")) h += `<div class="alt" style="color:var(--ok);font-style:normal;font-weight:600">Tu forma también vale: ${esc(r.best)}</div>`;
+  const others = (it.alts || []).filter((a) => a !== r.best && a !== it.en);
   if (others.length) h += `<div class="alt">También vale: ${others.slice(0, 3).map(esc).join(" · ")}</div>`;
   $("axRes").innerHTML = h;
   $("axScore").textContent = `Llevas ${AX.good} bien de ${AX.i + 1}`;
