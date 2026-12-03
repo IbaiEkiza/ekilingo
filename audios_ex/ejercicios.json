@@ -12,7 +12,8 @@
     "alts": [
      "I'll do it when I can."
     ],
-    "clip": "clips/tl1/1.mp3"
+    "clip": "clips/tl1/1.mp3",
+    "clip_es": "clips/tl1/1_es.mp3"
    },
    {
     "n": 2,
@@ -21,7 +22,8 @@
     "alts": [
      "I'll see him as soon as I can."
     ],
-    "clip": "clips/tl1/2.mp3"
+    "clip": "clips/tl1/2.mp3",
+    "clip_es": "clips/tl1/2_es.mp3"
    },
    {
     "n": 3,
@@ -30,7 +32,8 @@
     "alts": [
      "When will they be here?"
     ],
-    "clip": "clips/tl1/3.mp3"
+    "clip": "clips/tl1/3.mp3",
+    "clip_es": "clips/tl1/3_es.mp3"
    },
    {
     "n": 4,
@@ -39,7 +42,8 @@
     "alts": [
      "I have no idea."
     ],
-    "clip": "clips/tl1/4.mp3"
+    "clip": "clips/tl1/4.mp3",
+    "clip_es": "clips/tl1/4_es.mp3"
    },
    {
     "n": 5,
@@ -48,7 +52,8 @@
     "alts": [
      "Don't you know when they're coming?"
     ],
-    "clip": "clips/tl1/5.mp3"
+    "clip": "clips/tl1/5.mp3",
+    "clip_es": "clips/tl1/5_es.mp3"
    },
    {
     "n": 6,
@@ -57,7 +62,8 @@
     "alts": [
      "They'll come when I call them."
     ],
-    "clip": "clips/tl1/6.mp3"
+    "clip": "clips/tl1/6.mp3",
+    "clip_es": "clips/tl1/6_es.mp3"
    },
    {
     "n": 7,
@@ -66,7 +72,8 @@
     "alts": [
      "When are you going to call them?"
     ],
-    "clip": "clips/tl1/7.mp3"
+    "clip": "clips/tl1/7.mp3",
+    "clip_es": "clips/tl1/7_es.mp3"
    },
    {
     "n": 8,
@@ -75,7 +82,8 @@
     "alts": [
      "I'll call them when I have time."
     ],
-    "clip": "clips/tl1/8.mp3"
+    "clip": "clips/tl1/8.mp3",
+    "clip_es": "clips/tl1/8_es.mp3"
    },
    {
     "n": 9,
@@ -85,7 +93,8 @@
      "Don't you have any time now?",
      "Don't you have time now?"
     ],
-    "clip": "clips/tl1/9.mp3"
+    "clip": "clips/tl1/9.mp3",
+    "clip_es": "clips/tl1/9_es.mp3"
    },
    {
     "n": 10,
@@ -94,7 +103,8 @@
     "alts": [
      "Of course I do."
     ],
-    "clip": "clips/tl1/10.mp3"
+    "clip": "clips/tl1/10.mp3",
+    "clip_es": "clips/tl1/10_es.mp3"
    },
    {
     "n": 11,
@@ -103,7 +113,8 @@
     "alts": [
      "Then, why don't you do it?"
     ],
-    "clip": "clips/tl1/11.mp3"
+    "clip": "clips/tl1/11.mp3",
+    "clip_es": "clips/tl1/11_es.mp3"
    },
    {
     "n": 12,
@@ -112,7 +123,8 @@
     "alts": [
      "All right; I'll do it."
     ],
-    "clip": "clips/tl1/12.mp3"
+    "clip": "clips/tl1/12.mp3",
+    "clip_es": "clips/tl1/12_es.mp3"
    },
    {
     "n": 13,
@@ -121,7 +133,8 @@
     "alts": [
      "We'll visit them tomorrow morning."
     ],
-    "clip": "clips/tl1/13.mp3"
+    "clip": "clips/tl1/13.mp3",
+    "clip_es": "clips/tl1/13_es.mp3"
    },
    {
     "n": 14,
@@ -130,7 +143,8 @@
     "alts": [
      "He'll be here a bit later."
     ],
-    "clip": "clips/tl1/14.mp3"
+    "clip": "clips/tl1/14.mp3",
+    "clip_es": "clips/tl1/14_es.mp3"
    },
    {
     "n": 15,
@@ -139,7 +153,8 @@
     "alts": [
      "Why don't you call back?"
     ],
-    "clip": "clips/tl1/15.mp3"
+    "clip": "clips/tl1/15.mp3",
+    "clip_es": "clips/tl1/15_es.mp3"
    },
    {
     "n": 16,
@@ -148,7 +163,8 @@
     "alts": [
      "Will they ask me a lot of questions?"
     ],
-    "clip": "clips/tl1/16.mp3"
+    "clip": "clips/tl1/16.mp3",
+    "clip_es": "clips/tl1/16_es.mp3"
    },
    {
     "n": 17,
@@ -157,7 +173,8 @@
     "alts": [
      "She'll come when she wants to."
     ],
-    "clip": "clips/tl1/17.mp3"
+    "clip": "clips/tl1/17.mp3",
+    "clip_es": "clips/tl1/17_es.mp3"
    },
    {
     "n": 18,
@@ -166,7 +183,8 @@
     "alts": [
      "When will they receive it?"
     ],
-    "clip": "clips/tl1/18.mp3"
+    "clip": "clips/tl1/18.mp3",
+    "clip_es": "clips/tl1/18_es.mp3"
    },
    {
     "n": 19,
@@ -175,7 +193,8 @@
     "alts": [
      "It'll probably take place here."
     ],
-    "clip": "clips/tl1/19.mp3"
+    "clip": "clips/tl1/19.mp3",
+    "clip_es": "clips/tl1/19_es.mp3"
    },
    {
     "n": 20,
@@ -184,7 +203,8 @@
     "alts": [
      "Things will change someday."
     ],
-    "clip": "clips/tl1/20.mp3"
+    "clip": "clips/tl1/20.mp3",
+    "clip_es": "clips/tl1/20_es.mp3"
    },
    {
     "n": 21,
@@ -193,7 +213,8 @@
     "alts": [
      "Things have to change."
     ],
-    "clip": "clips/tl1/21.mp3"
+    "clip": "clips/tl1/21.mp3",
+    "clip_es": "clips/tl1/21_es.mp3"
    },
    {
     "n": 22,
@@ -202,7 +223,8 @@
     "alts": [
      "When will it take place?"
     ],
-    "clip": "clips/tl1/22.mp3"
+    "clip": "clips/tl1/22.mp3",
+    "clip_es": "clips/tl1/22_es.mp3"
    },
    {
     "n": 23,
@@ -211,7 +233,8 @@
     "alts": [
      "When will the meeting begin?"
     ],
-    "clip": "clips/tl1/23.mp3"
+    "clip": "clips/tl1/23.mp3",
+    "clip_es": "clips/tl1/23_es.mp3"
    },
    {
     "n": 24,
@@ -220,7 +243,8 @@
     "alts": [
      "When will it be over?"
     ],
-    "clip": "clips/tl1/24.mp3"
+    "clip": "clips/tl1/24.mp3",
+    "clip_es": "clips/tl1/24_es.mp3"
    },
    {
     "n": 25,
@@ -230,7 +254,8 @@
      "When will you be through?",
      "When will you be finished?"
     ],
-    "clip": "clips/tl1/25.mp3"
+    "clip": "clips/tl1/25.mp3",
+    "clip_es": "clips/tl1/25_es.mp3"
    }
   ]
  },
@@ -247,7 +272,8 @@
     "alts": [
      "Nothing will happen."
     ],
-    "clip": "clips/tl2/1.mp3"
+    "clip": "clips/tl2/1.mp3",
+    "clip_es": "clips/tl2/1_es.mp3"
    },
    {
     "n": 2,
@@ -256,7 +282,8 @@
     "alts": [
      "How long will they be here?"
     ],
-    "clip": "clips/tl2/2.mp3"
+    "clip": "clips/tl2/2.mp3",
+    "clip_es": "clips/tl2/2_es.mp3"
    },
    {
     "n": 3,
@@ -265,7 +292,8 @@
     "alts": [
      "Where will they stay?"
     ],
-    "clip": "clips/tl2/3.mp3"
+    "clip": "clips/tl2/3.mp3",
+    "clip_es": "clips/tl2/3_es.mp3"
    },
    {
     "n": 4,
@@ -274,7 +302,8 @@
     "alts": [
      "Who will pick them up at the airport?"
     ],
-    "clip": "clips/tl2/4.mp3"
+    "clip": "clips/tl2/4.mp3",
+    "clip_es": "clips/tl2/4_es.mp3"
    },
    {
     "n": 5,
@@ -283,7 +312,8 @@
     "alts": [
      "Who will bring them here every day?"
     ],
-    "clip": "clips/tl2/5.mp3"
+    "clip": "clips/tl2/5.mp3",
+    "clip_es": "clips/tl2/5_es.mp3"
    },
    {
     "n": 6,
@@ -292,7 +322,8 @@
     "alts": [
      "Where will we take them on Sunday?"
     ],
-    "clip": "clips/tl2/6.mp3"
+    "clip": "clips/tl2/6.mp3",
+    "clip_es": "clips/tl2/6_es.mp3"
    },
    {
     "n": 7,
@@ -301,7 +332,8 @@
     "alts": [
      "What will we do if they don't like the food?"
     ],
-    "clip": "clips/tl2/7.mp3"
+    "clip": "clips/tl2/7.mp3",
+    "clip_es": "clips/tl2/7_es.mp3"
    },
    {
     "n": 8,
@@ -310,7 +342,8 @@
     "alts": [
      "How much money will they need?"
     ],
-    "clip": "clips/tl2/8.mp3"
+    "clip": "clips/tl2/8.mp3",
+    "clip_es": "clips/tl2/8_es.mp3"
    },
    {
     "n": 9,
@@ -319,7 +352,8 @@
     "alts": [
      "Don't worry; I'll do it."
     ],
-    "clip": "clips/tl2/9.mp3"
+    "clip": "clips/tl2/9.mp3",
+    "clip_es": "clips/tl2/9_es.mp3"
    },
    {
     "n": 10,
@@ -328,7 +362,8 @@
     "alts": [
      "Why do you want to do it?"
     ],
-    "clip": "clips/tl2/10.mp3"
+    "clip": "clips/tl2/10.mp3",
+    "clip_es": "clips/tl2/10_es.mp3"
    },
    {
     "n": 11,
@@ -337,7 +372,8 @@
     "alts": [
      "Because I'm the only one who knows how to do it."
     ],
-    "clip": "clips/tl2/11.mp3"
+    "clip": "clips/tl2/11.mp3",
+    "clip_es": "clips/tl2/11_es.mp3"
    },
    {
     "n": 12,
@@ -346,7 +382,8 @@
     "alts": [
      "Do you really know how to do it?"
     ],
-    "clip": "clips/tl2/12.mp3"
+    "clip": "clips/tl2/12.mp3",
+    "clip_es": "clips/tl2/12_es.mp3"
    },
    {
     "n": 13,
@@ -356,7 +393,8 @@
      "Nobody knows more than I do.",
      "Nobody knows more than me."
     ],
-    "clip": "clips/tl2/13.mp3"
+    "clip": "clips/tl2/13.mp3",
+    "clip_es": "clips/tl2/13_es.mp3"
    },
    {
     "n": 14,
@@ -365,7 +403,8 @@
     "alts": [
      "When are you going to do it?"
     ],
-    "clip": "clips/tl2/14.mp3"
+    "clip": "clips/tl2/14.mp3",
+    "clip_es": "clips/tl2/14_es.mp3"
    },
    {
     "n": 15,
@@ -374,7 +413,8 @@
     "alts": [
      "I'll do it when they let me."
     ],
-    "clip": "clips/tl2/15.mp3"
+    "clip": "clips/tl2/15.mp3",
+    "clip_es": "clips/tl2/15_es.mp3"
    },
    {
     "n": 16,
@@ -383,7 +423,8 @@
     "alts": [
      "When do you think they'll let you?"
     ],
-    "clip": "clips/tl2/16.mp3"
+    "clip": "clips/tl2/16.mp3",
+    "clip_es": "clips/tl2/16_es.mp3"
    },
    {
     "n": 17,
@@ -392,7 +433,8 @@
     "alts": [
      "They'll let me do it tonight."
     ],
-    "clip": "clips/tl2/17.mp3"
+    "clip": "clips/tl2/17.mp3",
+    "clip_es": "clips/tl2/17_es.mp3"
    },
    {
     "n": 18,
@@ -401,7 +443,8 @@
     "alts": [
      "Can you tell me what you're going to do?"
     ],
-    "clip": "clips/tl2/18.mp3"
+    "clip": "clips/tl2/18.mp3",
+    "clip_es": "clips/tl2/18_es.mp3"
    },
    {
     "n": 19,
@@ -410,7 +453,8 @@
     "alts": [
      "It's a secret I must keep."
     ],
-    "clip": "clips/tl2/19.mp3"
+    "clip": "clips/tl2/19.mp3",
+    "clip_es": "clips/tl2/19_es.mp3"
    },
    {
     "n": 20,
@@ -419,7 +463,8 @@
     "alts": [
      "What will happen if someone finds out?"
     ],
-    "clip": "clips/tl2/20.mp3"
+    "clip": "clips/tl2/20.mp3",
+    "clip_es": "clips/tl2/20_es.mp3"
    },
    {
     "n": 21,
@@ -428,7 +473,8 @@
     "alts": [
      "I prefer not to think about it."
     ],
-    "clip": "clips/tl2/21.mp3"
+    "clip": "clips/tl2/21.mp3",
+    "clip_es": "clips/tl2/21_es.mp3"
    },
    {
     "n": 22,
@@ -437,7 +483,8 @@
     "alts": [
      "What will happen if they catch you?"
     ],
-    "clip": "clips/tl2/22.mp3"
+    "clip": "clips/tl2/22.mp3",
+    "clip_es": "clips/tl2/22_es.mp3"
    },
    {
     "n": 23,
@@ -446,7 +493,8 @@
     "alts": [
      "They're not going to catch me."
     ],
-    "clip": "clips/tl2/23.mp3"
+    "clip": "clips/tl2/23.mp3",
+    "clip_es": "clips/tl2/23_es.mp3"
    },
    {
     "n": 24,
@@ -455,7 +503,8 @@
     "alts": [
      "What will you do if they see you?"
     ],
-    "clip": "clips/tl2/24.mp3"
+    "clip": "clips/tl2/24.mp3",
+    "clip_es": "clips/tl2/24_es.mp3"
    },
    {
     "n": 25,
@@ -464,7 +513,8 @@
     "alts": [
      "Stop asking me so many questions."
     ],
-    "clip": "clips/tl2/25.mp3"
+    "clip": "clips/tl2/25.mp3",
+    "clip_es": "clips/tl2/25_es.mp3"
    }
   ]
  },
@@ -481,7 +531,8 @@
     "alts": [
      "Who wants to go first?"
     ],
-    "clip": "clips/tl3/1.mp3"
+    "clip": "clips/tl3/1.mp3",
+    "clip_es": "clips/tl3/1_es.mp3"
    },
    {
     "n": 2,
@@ -490,7 +541,8 @@
     "alts": [
      "I'll go first."
     ],
-    "clip": "clips/tl3/2.mp3"
+    "clip": "clips/tl3/2.mp3",
+    "clip_es": "clips/tl3/2_es.mp3"
    },
    {
     "n": 3,
@@ -499,7 +551,8 @@
     "alts": [
      "You're not a member of this club."
     ],
-    "clip": "clips/tl3/3.mp3"
+    "clip": "clips/tl3/3.mp3",
+    "clip_es": "clips/tl3/3_es.mp3"
    },
    {
     "n": 4,
@@ -508,7 +561,8 @@
     "alts": [
      "What are you doing here?"
     ],
-    "clip": "clips/tl3/4.mp3"
+    "clip": "clips/tl3/4.mp3",
+    "clip_es": "clips/tl3/4_es.mp3"
    },
    {
     "n": 5,
@@ -517,7 +571,8 @@
     "alts": [
      "I want to become a member."
     ],
-    "clip": "clips/tl3/5.mp3"
+    "clip": "clips/tl3/5.mp3",
+    "clip_es": "clips/tl3/5_es.mp3"
    },
    {
     "n": 6,
@@ -526,7 +581,8 @@
     "alts": [
      "Do you know all the rules?"
     ],
-    "clip": "clips/tl3/6.mp3"
+    "clip": "clips/tl3/6.mp3",
+    "clip_es": "clips/tl3/6_es.mp3"
    },
    {
     "n": 7,
@@ -535,7 +591,8 @@
     "alts": [
      "I'll learn them; don't worry."
     ],
-    "clip": "clips/tl3/7.mp3"
+    "clip": "clips/tl3/7.mp3",
+    "clip_es": "clips/tl3/7_es.mp3"
    },
    {
     "n": 8,
@@ -544,7 +601,8 @@
     "alts": [
      "Do you agree with our rules?"
     ],
-    "clip": "clips/tl3/8.mp3"
+    "clip": "clips/tl3/8.mp3",
+    "clip_es": "clips/tl3/8_es.mp3"
    },
    {
     "n": 9,
@@ -553,7 +611,8 @@
     "alts": [
      "I promise that I'll obey them."
     ],
-    "clip": "clips/tl3/9.mp3"
+    "clip": "clips/tl3/9.mp3",
+    "clip_es": "clips/tl3/9_es.mp3"
    },
    {
     "n": 10,
@@ -562,7 +621,8 @@
     "alts": [
      "Then you can be a member if that's what you want."
     ],
-    "clip": "clips/tl3/10.mp3"
+    "clip": "clips/tl3/10.mp3",
+    "clip_es": "clips/tl3/10_es.mp3"
    },
    {
     "n": 11,
@@ -571,7 +631,8 @@
     "alts": [
      "You know what I want."
     ],
-    "clip": "clips/tl3/11.mp3"
+    "clip": "clips/tl3/11.mp3",
+    "clip_es": "clips/tl3/11_es.mp3"
    },
    {
     "n": 12,
@@ -580,7 +641,8 @@
     "alts": [
      "I don't know anything about you."
     ],
-    "clip": "clips/tl3/12.mp3"
+    "clip": "clips/tl3/12.mp3",
+    "clip_es": "clips/tl3/12_es.mp3"
    },
    {
     "n": 13,
@@ -589,7 +651,8 @@
     "alts": [
      "You'll learn a lot of things very soon."
     ],
-    "clip": "clips/tl3/13.mp3"
+    "clip": "clips/tl3/13.mp3",
+    "clip_es": "clips/tl3/13_es.mp3"
    },
    {
     "n": 14,
@@ -598,7 +661,8 @@
     "alts": [
      "There's nothing you can teach me."
     ],
-    "clip": "clips/tl3/14.mp3"
+    "clip": "clips/tl3/14.mp3",
+    "clip_es": "clips/tl3/14_es.mp3"
    },
    {
     "n": 15,
@@ -607,7 +671,8 @@
     "alts": [
      "Maybe not, but we'll see."
     ],
-    "clip": "clips/tl3/15.mp3"
+    "clip": "clips/tl3/15.mp3",
+    "clip_es": "clips/tl3/15_es.mp3"
    },
    {
     "n": 16,
@@ -616,7 +681,8 @@
     "alts": [
      "How long does the class last?"
     ],
-    "clip": "clips/tl3/16.mp3"
+    "clip": "clips/tl3/16.mp3",
+    "clip_es": "clips/tl3/16_es.mp3"
    },
    {
     "n": 17,
@@ -625,7 +691,8 @@
     "alts": [
      "It lasts until lunch time."
     ],
-    "clip": "clips/tl3/17.mp3"
+    "clip": "clips/tl3/17.mp3",
+    "clip_es": "clips/tl3/17_es.mp3"
    },
    {
     "n": 18,
@@ -634,7 +701,8 @@
     "alts": [
      "Why does it last so long?"
     ],
-    "clip": "clips/tl3/18.mp3"
+    "clip": "clips/tl3/18.mp3",
+    "clip_es": "clips/tl3/18_es.mp3"
    },
    {
     "n": 19,
@@ -643,7 +711,8 @@
     "alts": [
      "Because dance classes always last a long time."
     ],
-    "clip": "clips/tl3/19.mp3"
+    "clip": "clips/tl3/19.mp3",
+    "clip_es": "clips/tl3/19_es.mp3"
    },
    {
     "n": 20,
@@ -652,7 +721,8 @@
     "alts": [
      "Do you like the class?"
     ],
-    "clip": "clips/tl3/20.mp3"
+    "clip": "clips/tl3/20.mp3",
+    "clip_es": "clips/tl3/20_es.mp3"
    },
    {
     "n": 21,
@@ -661,7 +731,8 @@
     "alts": [
      "I like it more than anything else."
     ],
-    "clip": "clips/tl3/21.mp3"
+    "clip": "clips/tl3/21.mp3",
+    "clip_es": "clips/tl3/21_es.mp3"
    },
    {
     "n": 22,
@@ -670,7 +741,8 @@
     "alts": [
      "Why do you like it so much?"
     ],
-    "clip": "clips/tl3/22.mp3"
+    "clip": "clips/tl3/22.mp3",
+    "clip_es": "clips/tl3/22_es.mp3"
    },
    {
     "n": 23,
@@ -679,7 +751,8 @@
     "alts": [
      "Because I'm one of the best."
     ],
-    "clip": "clips/tl3/23.mp3"
+    "clip": "clips/tl3/23.mp3",
+    "clip_es": "clips/tl3/23_es.mp3"
    },
    {
     "n": 24,
@@ -688,7 +761,8 @@
     "alts": [
      "I won't do it."
     ],
-    "clip": "clips/tl3/24.mp3"
+    "clip": "clips/tl3/24.mp3",
+    "clip_es": "clips/tl3/24_es.mp3"
    },
    {
     "n": 25,
@@ -697,7 +771,8 @@
     "alts": [
      "They won't take you if you don't ask them."
     ],
-    "clip": "clips/tl3/25.mp3"
+    "clip": "clips/tl3/25.mp3",
+    "clip_es": "clips/tl3/25_es.mp3"
    }
   ]
  },
@@ -714,7 +789,8 @@
     "alts": [
      "I'm getting tired of making lists."
     ],
-    "clip": "clips/get13/1.mp3"
+    "clip": "clips/get13/1.mp3",
+    "clip_es": "clips/get13/1_es.mp3"
    },
    {
     "n": 2,
@@ -723,7 +799,8 @@
     "alts": [
      "I'm getting used to it."
     ],
-    "clip": "clips/get13/2.mp3"
+    "clip": "clips/get13/2.mp3",
+    "clip_es": "clips/get13/2_es.mp3"
    },
    {
     "n": 3,
@@ -732,7 +809,8 @@
     "alts": [
      "I'm going to get married soon."
     ],
-    "clip": "clips/get13/3.mp3"
+    "clip": "clips/get13/3.mp3",
+    "clip_es": "clips/get13/3_es.mp3"
    },
    {
     "n": 4,
@@ -741,7 +819,8 @@
     "alts": [
      "Get out of the car."
     ],
-    "clip": "clips/get13/4.mp3"
+    "clip": "clips/get13/4.mp3",
+    "clip_es": "clips/get13/4_es.mp3"
    },
    {
     "n": 5,
@@ -750,7 +829,8 @@
     "alts": [
      "Get off the bus."
     ],
-    "clip": "clips/get13/5.mp3"
+    "clip": "clips/get13/5.mp3",
+    "clip_es": "clips/get13/5_es.mp3"
    },
    {
     "n": 6,
@@ -759,7 +839,8 @@
     "alts": [
      "Get on the bus."
     ],
-    "clip": "clips/get13/6.mp3"
+    "clip": "clips/get13/6.mp3",
+    "clip_es": "clips/get13/6_es.mp3"
    },
    {
     "n": 7,
@@ -769,7 +850,8 @@
      "Get into the car.",
      "Get in the car."
     ],
-    "clip": "clips/get13/7.mp3"
+    "clip": "clips/get13/7.mp3",
+    "clip_es": "clips/get13/7_es.mp3"
    },
    {
     "n": 8,
@@ -779,7 +861,8 @@
      "I got ill during the trip.",
      "I got sick during the trip."
     ],
-    "clip": "clips/get13/8.mp3"
+    "clip": "clips/get13/8.mp3",
+    "clip_es": "clips/get13/8_es.mp3"
    },
    {
     "n": 9,
@@ -788,7 +871,8 @@
     "alts": [
      "I got back last night."
     ],
-    "clip": "clips/get13/9.mp3"
+    "clip": "clips/get13/9.mp3",
+    "clip_es": "clips/get13/9_es.mp3"
    },
    {
     "n": 10,
@@ -797,7 +881,8 @@
     "alts": [
      "I got up early."
     ],
-    "clip": "clips/get13/10.mp3"
+    "clip": "clips/get13/10.mp3",
+    "clip_es": "clips/get13/10_es.mp3"
    },
    {
     "n": 11,
@@ -806,7 +891,8 @@
     "alts": [
      "He got discouraged."
     ],
-    "clip": "clips/get13/11.mp3"
+    "clip": "clips/get13/11.mp3",
+    "clip_es": "clips/get13/11_es.mp3"
    },
    {
     "n": 12,
@@ -815,7 +901,8 @@
     "alts": [
      "It gets dark early in the winter."
     ],
-    "clip": "clips/get13/12.mp3"
+    "clip": "clips/get13/12.mp3",
+    "clip_es": "clips/get13/12_es.mp3"
    },
    {
     "n": 13,
@@ -824,7 +911,8 @@
     "alts": [
      "Water gets hot if you boil it."
     ],
-    "clip": "clips/get13/13.mp3"
+    "clip": "clips/get13/13.mp3",
+    "clip_es": "clips/get13/13_es.mp3"
    },
    {
     "n": 14,
@@ -833,7 +921,8 @@
     "alts": [
      "Don't get angry."
     ],
-    "clip": "clips/get13/14.mp3"
+    "clip": "clips/get13/14.mp3",
+    "clip_es": "clips/get13/14_es.mp3"
    },
    {
     "n": 15,
@@ -842,7 +931,8 @@
     "alts": [
      "Don't get sad."
     ],
-    "clip": "clips/get13/15.mp3"
+    "clip": "clips/get13/15.mp3",
+    "clip_es": "clips/get13/15_es.mp3"
    },
    {
     "n": 16,
@@ -851,7 +941,8 @@
     "alts": [
      "I got lost in that part of the city."
     ],
-    "clip": "clips/get13/16.mp3"
+    "clip": "clips/get13/16.mp3",
+    "clip_es": "clips/get13/16_es.mp3"
    },
    {
     "n": 17,
@@ -860,7 +951,8 @@
     "alts": [
      "They got dressed for the party."
     ],
-    "clip": "clips/get13/17.mp3"
+    "clip": "clips/get13/17.mp3",
+    "clip_es": "clips/get13/17_es.mp3"
    },
    {
     "n": 18,
@@ -869,7 +961,8 @@
     "alts": [
      "It's getting cloudy."
     ],
-    "clip": "clips/get13/18.mp3"
+    "clip": "clips/get13/18.mp3",
+    "clip_es": "clips/get13/18_es.mp3"
    },
    {
     "n": 19,
@@ -878,7 +971,8 @@
     "alts": [
      "If you go out now, you'll get wet."
     ],
-    "clip": "clips/get13/19.mp3"
+    "clip": "clips/get13/19.mp3",
+    "clip_es": "clips/get13/19_es.mp3"
    },
    {
     "n": 20,
@@ -887,7 +981,8 @@
     "alts": [
      "Your health is getting worse."
     ],
-    "clip": "clips/get13/20.mp3"
+    "clip": "clips/get13/20.mp3",
+    "clip_es": "clips/get13/20_es.mp3"
    },
    {
     "n": 21,
@@ -896,7 +991,8 @@
     "alts": [
      "Your English is getting better."
     ],
-    "clip": "clips/get13/21.mp3"
+    "clip": "clips/get13/21.mp3",
+    "clip_es": "clips/get13/21_es.mp3"
    },
    {
     "n": 22,
@@ -905,7 +1001,8 @@
     "alts": [
      "I got home very late."
     ],
-    "clip": "clips/get13/22.mp3"
+    "clip": "clips/get13/22.mp3",
+    "clip_es": "clips/get13/22_es.mp3"
    },
    {
     "n": 23,
@@ -914,7 +1011,8 @@
     "alts": [
      "The dog got loose."
     ],
-    "clip": "clips/get13/23.mp3"
+    "clip": "clips/get13/23.mp3",
+    "clip_es": "clips/get13/23_es.mp3"
    },
    {
     "n": 24,
@@ -923,7 +1021,8 @@
     "alts": [
      "Things are getting difficult."
     ],
-    "clip": "clips/get13/24.mp3"
+    "clip": "clips/get13/24.mp3",
+    "clip_es": "clips/get13/24_es.mp3"
    },
    {
     "n": 25,
@@ -932,7 +1031,8 @@
     "alts": [
      "They get along very well."
     ],
-    "clip": "clips/get13/25.mp3"
+    "clip": "clips/get13/25.mp3",
+    "clip_es": "clips/get13/25_es.mp3"
    }
   ]
  },
@@ -949,7 +1049,8 @@
     "alts": [
      "You'll get over the illness."
     ],
-    "clip": "clips/get14/1.mp3"
+    "clip": "clips/get14/1.mp3",
+    "clip_es": "clips/get14/1_es.mp3"
    },
    {
     "n": 2,
@@ -958,7 +1059,8 @@
     "alts": [
      "He got well quickly."
     ],
-    "clip": "clips/get14/2.mp3"
+    "clip": "clips/get14/2.mp3",
+    "clip_es": "clips/get14/2_es.mp3"
    },
    {
     "n": 3,
@@ -967,7 +1069,8 @@
     "alts": [
      "I'm getting fat."
     ],
-    "clip": "clips/get14/3.mp3"
+    "clip": "clips/get14/3.mp3",
+    "clip_es": "clips/get14/3_es.mp3"
    },
    {
     "n": 4,
@@ -976,7 +1079,8 @@
     "alts": [
      "I got irritated when I heard it."
     ],
-    "clip": "clips/get14/4.mp3"
+    "clip": "clips/get14/4.mp3",
+    "clip_es": "clips/get14/4_es.mp3"
    },
    {
     "n": 5,
@@ -985,7 +1089,8 @@
     "alts": [
      "They got to the airport at night."
     ],
-    "clip": "clips/get14/5.mp3"
+    "clip": "clips/get14/5.mp3",
+    "clip_es": "clips/get14/5_es.mp3"
    },
    {
     "n": 6,
@@ -994,7 +1099,8 @@
     "alts": [
      "Let's all get together in the bar."
     ],
-    "clip": "clips/get14/6.mp3"
+    "clip": "clips/get14/6.mp3",
+    "clip_es": "clips/get14/6_es.mp3"
    },
    {
     "n": 7,
@@ -1003,7 +1109,8 @@
     "alts": [
      "I can get by with my English."
     ],
-    "clip": "clips/get14/7.mp3"
+    "clip": "clips/get14/7.mp3",
+    "clip_es": "clips/get14/7_es.mp3"
    },
    {
     "n": 8,
@@ -1012,7 +1119,8 @@
     "alts": [
      "He knows enough to get by."
     ],
-    "clip": "clips/get14/8.mp3"
+    "clip": "clips/get14/8.mp3",
+    "clip_es": "clips/get14/8_es.mp3"
    },
    {
     "n": 9,
@@ -1021,7 +1129,8 @@
     "alts": [
      "Can you get me a pencil?"
     ],
-    "clip": "clips/get14/9.mp3"
+    "clip": "clips/get14/9.mp3",
+    "clip_es": "clips/get14/9_es.mp3"
    },
    {
     "n": 10,
@@ -1030,7 +1139,8 @@
     "alts": [
      "I want to get away from the noise."
     ],
-    "clip": "clips/get14/10.mp3"
+    "clip": "clips/get14/10.mp3",
+    "clip_es": "clips/get14/10_es.mp3"
    },
    {
     "n": 11,
@@ -1039,7 +1149,8 @@
     "alts": [
      "When did you get my letter?"
     ],
-    "clip": "clips/get14/11.mp3"
+    "clip": "clips/get14/11.mp3",
+    "clip_es": "clips/get14/11_es.mp3"
    },
    {
     "n": 12,
@@ -1048,7 +1159,8 @@
     "alts": [
      "Can you get them to come here?"
     ],
-    "clip": "clips/get14/12.mp3"
+    "clip": "clips/get14/12.mp3",
+    "clip_es": "clips/get14/12_es.mp3"
    },
    {
     "n": 13,
@@ -1057,7 +1169,8 @@
     "alts": [
      "I have a secret."
     ],
-    "clip": "clips/get14/13.mp3"
+    "clip": "clips/get14/13.mp3",
+    "clip_es": "clips/get14/13_es.mp3"
    },
    {
     "n": 14,
@@ -1067,7 +1180,8 @@
      "I'll go get the book.",
      "I'll go and get the book."
     ],
-    "clip": "clips/get14/14.mp3"
+    "clip": "clips/get14/14.mp3",
+    "clip_es": "clips/get14/14_es.mp3"
    },
    {
     "n": 15,
@@ -1076,7 +1190,8 @@
     "alts": [
      "I couldn't get through to him."
     ],
-    "clip": "clips/get14/15.mp3"
+    "clip": "clips/get14/15.mp3",
+    "clip_es": "clips/get14/15_es.mp3"
    },
    {
     "n": 16,
@@ -1085,7 +1200,8 @@
     "alts": [
      "We have to get this to the post office."
     ],
-    "clip": "clips/get14/16.mp3"
+    "clip": "clips/get14/16.mp3",
+    "clip_es": "clips/get14/16_es.mp3"
    },
    {
     "n": 17,
@@ -1094,7 +1210,8 @@
     "alts": [
      "I'll get fired if I do that."
     ],
-    "clip": "clips/get14/17.mp3"
+    "clip": "clips/get14/17.mp3",
+    "clip_es": "clips/get14/17_es.mp3"
    },
    {
     "n": 18,
@@ -1103,7 +1220,8 @@
     "alts": [
      "Get in touch with me as soon as possible."
     ],
-    "clip": "clips/get14/18.mp3"
+    "clip": "clips/get14/18.mp3",
+    "clip_es": "clips/get14/18_es.mp3"
    },
    {
     "n": 19,
@@ -1112,7 +1230,8 @@
     "alts": [
      "I'm getting old."
     ],
-    "clip": "clips/get14/19.mp3"
+    "clip": "clips/get14/19.mp3",
+    "clip_es": "clips/get14/19_es.mp3"
    },
    {
     "n": 20,
@@ -1121,7 +1240,8 @@
     "alts": [
      "It takes me a long time to get ready for work every morning."
     ],
-    "clip": "clips/get14/20.mp3"
+    "clip": "clips/get14/20.mp3",
+    "clip_es": "clips/get14/20_es.mp3"
    },
    {
     "n": 21,
@@ -1130,7 +1250,8 @@
     "alts": [
      "This floor gets dirty easily."
     ],
-    "clip": "clips/get14/21.mp3"
+    "clip": "clips/get14/21.mp3",
+    "clip_es": "clips/get14/21_es.mp3"
    },
    {
     "n": 22,
@@ -1139,7 +1260,8 @@
     "alts": [
      "It'll get cold if you put it in the refrigerator."
     ],
-    "clip": "clips/get14/22.mp3"
+    "clip": "clips/get14/22.mp3",
+    "clip_es": "clips/get14/22_es.mp3"
    },
    {
     "n": 23,
@@ -1148,7 +1270,8 @@
     "alts": [
      "We did it!"
     ],
-    "clip": "clips/get14/23.mp3"
+    "clip": "clips/get14/23.mp3",
+    "clip_es": "clips/get14/23_es.mp3"
    },
    {
     "n": 24,
@@ -1157,7 +1280,8 @@
     "alts": [
      "The situation got embarrassing."
     ],
-    "clip": "clips/get14/24.mp3"
+    "clip": "clips/get14/24.mp3",
+    "clip_es": "clips/get14/24_es.mp3"
    },
    {
     "n": 25,
@@ -1167,7 +1291,8 @@
      "My son got good grades.",
      "My son got good marks."
     ],
-    "clip": "clips/get14/25.mp3"
+    "clip": "clips/get14/25.mp3",
+    "clip_es": "clips/get14/25_es.mp3"
    }
   ]
  },
@@ -1184,7 +1309,8 @@
     "alts": [
      "I attend a lot of meetings."
     ],
-    "clip": "clips/asisto/1.mp3"
+    "clip": "clips/asisto/1.mp3",
+    "clip_es": "clips/asisto/1_es.mp3"
    },
    {
     "n": 2,
@@ -1193,7 +1319,8 @@
     "alts": [
      "I'm going to attend one tomorrow."
     ],
-    "clip": "clips/asisto/2.mp3"
+    "clip": "clips/asisto/2.mp3",
+    "clip_es": "clips/asisto/2_es.mp3"
    },
    {
     "n": 3,
@@ -1202,7 +1329,8 @@
     "alts": [
      "What are you going to do?"
     ],
-    "clip": "clips/asisto/3.mp3"
+    "clip": "clips/asisto/3.mp3",
+    "clip_es": "clips/asisto/3_es.mp3"
    },
    {
     "n": 4,
@@ -1211,7 +1339,8 @@
     "alts": [
      "I'm not going to answer that."
     ],
-    "clip": "clips/asisto/4.mp3"
+    "clip": "clips/asisto/4.mp3",
+    "clip_es": "clips/asisto/4_es.mp3"
    },
    {
     "n": 5,
@@ -1220,7 +1349,8 @@
     "alts": [
      "They come here quite often."
     ],
-    "clip": "clips/asisto/5.mp3"
+    "clip": "clips/asisto/5.mp3",
+    "clip_es": "clips/asisto/5_es.mp3"
    },
    {
     "n": 6,
@@ -1229,7 +1359,8 @@
     "alts": [
      "I always make an effort."
     ],
-    "clip": "clips/asisto/6.mp3"
+    "clip": "clips/asisto/6.mp3",
+    "clip_es": "clips/asisto/6_es.mp3"
    },
    {
     "n": 7,
@@ -1238,7 +1369,8 @@
     "alts": [
      "I'm planning to give you a job."
     ],
-    "clip": "clips/asisto/7.mp3"
+    "clip": "clips/asisto/7.mp3",
+    "clip_es": "clips/asisto/7_es.mp3"
    },
    {
     "n": 8,
@@ -1247,7 +1379,8 @@
     "alts": [
      "Why do you want to do that?"
     ],
-    "clip": "clips/asisto/8.mp3"
+    "clip": "clips/asisto/8.mp3",
+    "clip_es": "clips/asisto/8_es.mp3"
    },
    {
     "n": 9,
@@ -1256,7 +1389,8 @@
     "alts": [
      "I don't know yet."
     ],
-    "clip": "clips/asisto/9.mp3"
+    "clip": "clips/asisto/9.mp3",
+    "clip_es": "clips/asisto/9_es.mp3"
    },
    {
     "n": 10,
@@ -1265,7 +1399,8 @@
     "alts": [
      "I'm still thinking about it."
     ],
-    "clip": "clips/asisto/10.mp3"
+    "clip": "clips/asisto/10.mp3",
+    "clip_es": "clips/asisto/10_es.mp3"
    },
    {
     "n": 11,
@@ -1274,7 +1409,8 @@
     "alts": [
      "Don't wait too long."
     ],
-    "clip": "clips/asisto/11.mp3"
+    "clip": "clips/asisto/11.mp3",
+    "clip_es": "clips/asisto/11_es.mp3"
    },
    {
     "n": 12,
@@ -1283,7 +1419,8 @@
     "alts": [
      "Don't worry."
     ],
-    "clip": "clips/asisto/12.mp3"
+    "clip": "clips/asisto/12.mp3",
+    "clip_es": "clips/asisto/12_es.mp3"
    },
    {
     "n": 13,
@@ -1292,7 +1429,8 @@
     "alts": [
      "You worry too much."
     ],
-    "clip": "clips/asisto/13.mp3"
+    "clip": "clips/asisto/13.mp3",
+    "clip_es": "clips/asisto/13_es.mp3"
    },
    {
     "n": 14,
@@ -1301,7 +1439,8 @@
     "alts": [
      "Why do you worry so much?"
     ],
-    "clip": "clips/asisto/14.mp3"
+    "clip": "clips/asisto/14.mp3",
+    "clip_es": "clips/asisto/14_es.mp3"
    },
    {
     "n": 15,
@@ -1310,7 +1449,8 @@
     "alts": [
      "He walks like a monkey."
     ],
-    "clip": "clips/asisto/15.mp3"
+    "clip": "clips/asisto/15.mp3",
+    "clip_es": "clips/asisto/15_es.mp3"
    },
    {
     "n": 16,
@@ -1319,7 +1459,8 @@
     "alts": [
      "He talks like a parrot."
     ],
-    "clip": "clips/asisto/16.mp3"
+    "clip": "clips/asisto/16.mp3",
+    "clip_es": "clips/asisto/16_es.mp3"
    },
    {
     "n": 17,
@@ -1329,7 +1470,8 @@
      "He works hard.",
      "He works a lot."
     ],
-    "clip": "clips/asisto/17.mp3"
+    "clip": "clips/asisto/17.mp3",
+    "clip_es": "clips/asisto/17_es.mp3"
    },
    {
     "n": 18,
@@ -1338,7 +1480,8 @@
     "alts": [
      "He likes to work hard."
     ],
-    "clip": "clips/asisto/18.mp3"
+    "clip": "clips/asisto/18.mp3",
+    "clip_es": "clips/asisto/18_es.mp3"
    },
    {
     "n": 19,
@@ -1347,7 +1490,8 @@
     "alts": [
      "He does a lot of important jobs."
     ],
-    "clip": "clips/asisto/19.mp3"
+    "clip": "clips/asisto/19.mp3",
+    "clip_es": "clips/asisto/19_es.mp3"
    },
    {
     "n": 20,
@@ -1357,7 +1501,8 @@
      "He gets sick when he sees me.",
      "He gets ill when he sees me."
     ],
-    "clip": "clips/asisto/20.mp3"
+    "clip": "clips/asisto/20.mp3",
+    "clip_es": "clips/asisto/20_es.mp3"
    },
    {
     "n": 21,
@@ -1366,7 +1511,8 @@
     "alts": [
      "He loses control of himself."
     ],
-    "clip": "clips/asisto/21.mp3"
+    "clip": "clips/asisto/21.mp3",
+    "clip_es": "clips/asisto/21_es.mp3"
    },
    {
     "n": 22,
@@ -1375,7 +1521,8 @@
     "alts": [
      "He takes too much medicine."
     ],
-    "clip": "clips/asisto/22.mp3"
+    "clip": "clips/asisto/22.mp3",
+    "clip_es": "clips/asisto/22_es.mp3"
    },
    {
     "n": 23,
@@ -1384,7 +1531,8 @@
     "alts": [
      "He forgets important appointments."
     ],
-    "clip": "clips/asisto/23.mp3"
+    "clip": "clips/asisto/23.mp3",
+    "clip_es": "clips/asisto/23_es.mp3"
    },
    {
     "n": 24,
@@ -1393,7 +1541,8 @@
     "alts": [
      "He reads a lot but learns very little."
     ],
-    "clip": "clips/asisto/24.mp3"
+    "clip": "clips/asisto/24.mp3",
+    "clip_es": "clips/asisto/24_es.mp3"
    },
    {
     "n": 25,
@@ -1402,7 +1551,8 @@
     "alts": [
      "He teaches Greek at night."
     ],
-    "clip": "clips/asisto/25.mp3"
+    "clip": "clips/asisto/25.mp3",
+    "clip_es": "clips/asisto/25_es.mp3"
    }
   ]
  },
@@ -1419,7 +1569,8 @@
     "alts": [
      "I have three meetings on Tuesday."
     ],
-    "clip": "clips/inonat/1.mp3"
+    "clip": "clips/inonat/1.mp3",
+    "clip_es": "clips/inonat/1_es.mp3"
    },
    {
     "n": 2,
@@ -1428,7 +1579,8 @@
     "alts": [
      "It always rains in April."
     ],
-    "clip": "clips/inonat/2.mp3"
+    "clip": "clips/inonat/2.mp3",
+    "clip_es": "clips/inonat/2_es.mp3"
    },
    {
     "n": 3,
@@ -1437,7 +1589,8 @@
     "alts": [
      "I'll be there at half past five."
     ],
-    "clip": "clips/inonat/3.mp3"
+    "clip": "clips/inonat/3.mp3",
+    "clip_es": "clips/inonat/3_es.mp3"
    },
    {
     "n": 4,
@@ -1446,7 +1599,8 @@
     "alts": [
      "She'll graduate in 2025."
     ],
-    "clip": "clips/inonat/4.mp3"
+    "clip": "clips/inonat/4.mp3",
+    "clip_es": "clips/inonat/4_es.mp3"
    },
    {
     "n": 5,
@@ -1455,7 +1609,8 @@
     "alts": [
      "The party is on the 4th of May."
     ],
-    "clip": "clips/inonat/5.mp3"
+    "clip": "clips/inonat/5.mp3",
+    "clip_es": "clips/inonat/5_es.mp3"
    },
    {
     "n": 6,
@@ -1464,7 +1619,8 @@
     "alts": [
      "The appointment is at 11 o'clock."
     ],
-    "clip": "clips/inonat/6.mp3"
+    "clip": "clips/inonat/6.mp3",
+    "clip_es": "clips/inonat/6_es.mp3"
    },
    {
     "n": 7,
@@ -1473,7 +1629,8 @@
     "alts": [
      "It's very cold here in November."
     ],
-    "clip": "clips/inonat/7.mp3"
+    "clip": "clips/inonat/7.mp3",
+    "clip_es": "clips/inonat/7_es.mp3"
    },
    {
     "n": 8,
@@ -1482,7 +1639,8 @@
     "alts": [
      "I go to the gym on Mondays."
     ],
-    "clip": "clips/inonat/8.mp3"
+    "clip": "clips/inonat/8.mp3",
+    "clip_es": "clips/inonat/8_es.mp3"
    },
    {
     "n": 9,
@@ -1491,7 +1649,8 @@
     "alts": [
      "We're going to open three new offices in 2023."
     ],
-    "clip": "clips/inonat/9.mp3"
+    "clip": "clips/inonat/9.mp3",
+    "clip_es": "clips/inonat/9_es.mp3"
    },
    {
     "n": 10,
@@ -1500,7 +1659,8 @@
     "alts": [
      "See you on Thursday!"
     ],
-    "clip": "clips/inonat/10.mp3"
+    "clip": "clips/inonat/10.mp3",
+    "clip_es": "clips/inonat/10_es.mp3"
    },
    {
     "n": 11,
@@ -1509,7 +1669,8 @@
     "alts": [
      "My birthday is on the 28th of March."
     ],
-    "clip": "clips/inonat/11.mp3"
+    "clip": "clips/inonat/11.mp3",
+    "clip_es": "clips/inonat/11_es.mp3"
    },
    {
     "n": 12,
@@ -1519,7 +1680,8 @@
      "It's very sunny there in the spring.",
      "It's very sunny there in spring."
     ],
-    "clip": "clips/inonat/12.mp3"
+    "clip": "clips/inonat/12.mp3",
+    "clip_es": "clips/inonat/12_es.mp3"
    },
    {
     "n": 13,
@@ -1528,7 +1690,8 @@
     "alts": [
      "The Olympic Games will take place in 2024."
     ],
-    "clip": "clips/inonat/13.mp3"
+    "clip": "clips/inonat/13.mp3",
+    "clip_es": "clips/inonat/13_es.mp3"
    },
    {
     "n": 14,
@@ -1537,7 +1700,8 @@
     "alts": [
      "New Year's Eve is on the 31st of December."
     ],
-    "clip": "clips/inonat/14.mp3"
+    "clip": "clips/inonat/14.mp3",
+    "clip_es": "clips/inonat/14_es.mp3"
    },
    {
     "n": 15,
@@ -1546,7 +1710,8 @@
     "alts": [
      "I don't work on Fridays."
     ],
-    "clip": "clips/inonat/15.mp3"
+    "clip": "clips/inonat/15.mp3",
+    "clip_es": "clips/inonat/15_es.mp3"
    },
    {
     "n": 16,
@@ -1555,7 +1720,8 @@
     "alts": [
      "Are you going to visit us in July or August?"
     ],
-    "clip": "clips/inonat/16.mp3"
+    "clip": "clips/inonat/16.mp3",
+    "clip_es": "clips/inonat/16_es.mp3"
    },
    {
     "n": 17,
@@ -1565,7 +1731,8 @@
      "I have a doctor's appointment at a quarter to nine.",
      "I have a doctor's appointment at quarter to nine."
     ],
-    "clip": "clips/inonat/17.mp3"
+    "clip": "clips/inonat/17.mp3",
+    "clip_es": "clips/inonat/17_es.mp3"
    },
    {
     "n": 18,
@@ -1575,7 +1742,8 @@
      "I'll get home at a quarter past eight.",
      "I'll get home at quarter past eight."
     ],
-    "clip": "clips/inonat/18.mp3"
+    "clip": "clips/inonat/18.mp3",
+    "clip_es": "clips/inonat/18_es.mp3"
    },
    {
     "n": 19,
@@ -1584,7 +1752,8 @@
     "alts": [
      "Our wedding anniversary is on the 14th of June."
     ],
-    "clip": "clips/inonat/19.mp3"
+    "clip": "clips/inonat/19.mp3",
+    "clip_es": "clips/inonat/19_es.mp3"
    },
    {
     "n": 20,
@@ -1594,7 +1763,8 @@
      "We usually go on holiday in the autumn.",
      "We usually go on holiday in autumn."
     ],
-    "clip": "clips/inonat/20.mp3"
+    "clip": "clips/inonat/20.mp3",
+    "clip_es": "clips/inonat/20_es.mp3"
    },
    {
     "n": "A",
@@ -1605,6 +1775,7 @@
      "The conference will take place in twenty twenty-six."
     ],
     "clip": "clips/inonat/A.mp3",
+    "clip_es": "clips/inonat/A_es.mp3",
     "del_audio": true
    },
    {
@@ -1615,6 +1786,7 @@
      "See you on Wednesday."
     ],
     "clip": "clips/inonat/B.mp3",
+    "clip_es": "clips/inonat/B_es.mp3",
     "del_audio": true
    },
    {
@@ -1625,6 +1797,7 @@
      "The film starts at quarter to ten."
     ],
     "clip": "clips/inonat/C.mp3",
+    "clip_es": "clips/inonat/C_es.mp3",
     "del_audio": true
    },
    {
@@ -1635,6 +1808,7 @@
      "Is his birthday in July? Yes, it's on the 31st of July."
     ],
     "clip": "clips/inonat/D.mp3",
+    "clip_es": "clips/inonat/D_es.mp3",
     "del_audio": true
    },
    {
@@ -1645,6 +1819,7 @@
      "It's very cold here in winter."
     ],
     "clip": "clips/inonat/E.mp3",
+    "clip_es": "clips/inonat/E_es.mp3",
     "del_audio": true
    },
    {
@@ -1655,6 +1830,7 @@
      "They'll get home at half past three."
     ],
     "clip": "clips/inonat/F.mp3",
+    "clip_es": "clips/inonat/F_es.mp3",
     "del_audio": true
    },
    {
@@ -1665,6 +1841,7 @@
      "I don't usually go on holiday in autumn."
     ],
     "clip": "clips/inonat/G.mp3",
+    "clip_es": "clips/inonat/G_es.mp3",
     "del_audio": true
    }
   ]
@@ -1682,7 +1859,8 @@
     "alts": [
      "I got my brother to do my homework."
     ],
-    "clip": "clips/getsb/1.mp3"
+    "clip": "clips/getsb/1.mp3",
+    "clip_es": "clips/getsb/1_es.mp3"
    },
    {
     "n": 2,
@@ -1691,7 +1869,8 @@
     "alts": [
      "She got her parents to buy her a laptop."
     ],
-    "clip": "clips/getsb/2.mp3"
+    "clip": "clips/getsb/2.mp3",
+    "clip_es": "clips/getsb/2_es.mp3"
    },
    {
     "n": 3,
@@ -1700,7 +1879,8 @@
     "alts": [
      "The local council got the cleaning company to handle the rubbish."
     ],
-    "clip": "clips/getsb/3.mp3"
+    "clip": "clips/getsb/3.mp3",
+    "clip_es": "clips/getsb/3_es.mp3"
    },
    {
     "n": 4,
@@ -1709,7 +1889,8 @@
     "alts": [
      "Did you get Danny to send you the documents?"
     ],
-    "clip": "clips/getsb/4.mp3"
+    "clip": "clips/getsb/4.mp3",
+    "clip_es": "clips/getsb/4_es.mp3"
    },
    {
     "n": 5,
@@ -1718,7 +1899,8 @@
     "alts": [
      "Did you get your sister to lend you the money?"
     ],
-    "clip": "clips/getsb/5.mp3"
+    "clip": "clips/getsb/5.mp3",
+    "clip_es": "clips/getsb/5_es.mp3"
    },
    {
     "n": 6,
@@ -1727,7 +1909,8 @@
     "alts": [
      "I eventually got Brian to drive me to the airport."
     ],
-    "clip": "clips/getsb/6.mp3"
+    "clip": "clips/getsb/6.mp3",
+    "clip_es": "clips/getsb/6_es.mp3"
    },
    {
     "n": 7,
@@ -1736,7 +1919,8 @@
     "alts": [
      "If you get them to accept the offer, you deserve a raise."
     ],
-    "clip": "clips/getsb/7.mp3"
+    "clip": "clips/getsb/7.mp3",
+    "clip_es": "clips/getsb/7_es.mp3"
    },
    {
     "n": 8,
@@ -1745,7 +1929,8 @@
     "alts": [
      "I got her to change her mind."
     ],
-    "clip": "clips/getsb/8.mp3"
+    "clip": "clips/getsb/8.mp3",
+    "clip_es": "clips/getsb/8_es.mp3"
    },
    {
     "n": 9,
@@ -1754,7 +1939,8 @@
     "alts": [
      "How did you get him to change his mind?"
     ],
-    "clip": "clips/getsb/9.mp3"
+    "clip": "clips/getsb/9.mp3",
+    "clip_es": "clips/getsb/9_es.mp3"
    },
    {
     "n": 10,
@@ -1763,7 +1949,8 @@
     "alts": [
      "I got the kids to do the washing-up in the end."
     ],
-    "clip": "clips/getsb/10.mp3"
+    "clip": "clips/getsb/10.mp3",
+    "clip_es": "clips/getsb/10_es.mp3"
    },
    {
     "n": 11,
@@ -1772,7 +1959,8 @@
     "alts": [
      "I'm really busy. Can't you get someone else to do it?"
     ],
-    "clip": "clips/getsb/11.mp3"
+    "clip": "clips/getsb/11.mp3",
+    "clip_es": null
    },
    {
     "n": 12,
@@ -1781,7 +1969,8 @@
     "alts": [
      "I'm not sure you'll get him to listen to you."
     ],
-    "clip": "clips/getsb/12.mp3"
+    "clip": "clips/getsb/12.mp3",
+    "clip_es": "clips/getsb/12_es.mp3"
    },
    {
     "n": 13,
@@ -1790,7 +1979,8 @@
     "alts": [
      "I don't think you'll get them to give you a discount."
     ],
-    "clip": "clips/getsb/13.mp3"
+    "clip": "clips/getsb/13.mp3",
+    "clip_es": "clips/getsb/13_es.mp3"
    },
    {
     "n": 14,
@@ -1799,7 +1989,8 @@
     "alts": [
      "He got them to sing in front of the judges."
     ],
-    "clip": "clips/getsb/14.mp3"
+    "clip": "clips/getsb/14.mp3",
+    "clip_es": "clips/getsb/14_es.mp3"
    },
    {
     "n": 15,
@@ -1808,7 +1999,8 @@
     "alts": [
      "I'll get them to take care of it."
     ],
-    "clip": "clips/getsb/15.mp3"
+    "clip": "clips/getsb/15.mp3",
+    "clip_es": "clips/getsb/15_es.mp3"
    },
    {
     "n": 16,
@@ -1817,7 +2009,8 @@
     "alts": [
      "You'll never get her to apologise in writing."
     ],
-    "clip": "clips/getsb/16.mp3"
+    "clip": "clips/getsb/16.mp3",
+    "clip_es": "clips/getsb/16_es.mp3"
    },
    {
     "n": 17,
@@ -1826,7 +2019,8 @@
     "alts": [
      "I eventually got Ben to give the opening speech."
     ],
-    "clip": "clips/getsb/17.mp3"
+    "clip": "clips/getsb/17.mp3",
+    "clip_es": "clips/getsb/17_es.mp3"
    },
    {
     "n": 18,
@@ -1835,7 +2029,8 @@
     "alts": [
      "We eventually got them to do it again."
     ],
-    "clip": "clips/getsb/18.mp3"
+    "clip": "clips/getsb/18.mp3",
+    "clip_es": "clips/getsb/18_es.mp3"
    },
    {
     "n": 19,
@@ -1844,7 +2039,8 @@
     "alts": [
      "You'll never get them to accept the deal."
     ],
-    "clip": "clips/getsb/19.mp3"
+    "clip": "clips/getsb/19.mp3",
+    "clip_es": "clips/getsb/19_es.mp3"
    },
    {
     "n": 20,
@@ -1853,7 +2049,8 @@
     "alts": [
      "She eventually got her friend to translate her CV."
     ],
-    "clip": "clips/getsb/20.mp3"
+    "clip": "clips/getsb/20.mp3",
+    "clip_es": "clips/getsb/20_es.mp3"
    },
    {
     "n": "A",
@@ -1863,6 +2060,7 @@
      "She got him to do all his homework last night."
     ],
     "clip": "clips/getsb/A.mp3",
+    "clip_es": "clips/getsb/A_es.mp3",
     "del_audio": true
    },
    {
@@ -1873,6 +2071,7 @@
      "Did you get them to sign the contract?"
     ],
     "clip": "clips/getsb/B.mp3",
+    "clip_es": "clips/getsb/B_es.mp3",
     "del_audio": true
    },
    {
@@ -1883,6 +2082,7 @@
      "Mark is busy, so I'll get someone else to do it."
     ],
     "clip": "clips/getsb/C.mp3",
+    "clip_es": "clips/getsb/C_es.mp3",
     "del_audio": true
    },
    {
@@ -1893,6 +2093,7 @@
      "We'll never get him to accept the offer."
     ],
     "clip": "clips/getsb/D.mp3",
+    "clip_es": "clips/getsb/D_es.mp3",
     "del_audio": true
    },
    {
@@ -1903,6 +2104,7 @@
      "If she gets Tim to change his mind, she deserves a raise."
     ],
     "clip": "clips/getsb/E.mp3",
+    "clip_es": "clips/getsb/E_es.mp3",
     "del_audio": true
    },
    {
@@ -1913,6 +2115,7 @@
      "I got Sarah to take care of the drinks."
     ],
     "clip": "clips/getsb/F.mp3",
+    "clip_es": "clips/getsb/F_es.mp3",
     "del_audio": true
    },
    {
@@ -1923,6 +2126,7 @@
      "We eventually got her to listen to the doctors."
     ],
     "clip": "clips/getsb/G.mp3",
+    "clip_es": "clips/getsb/G_es.mp3",
     "del_audio": true
    }
   ]
@@ -1940,7 +2144,8 @@
     "alts": [
      "Last week I got my car fixed."
     ],
-    "clip": "clips/getdone/1.mp3"
+    "clip": "clips/getdone/1.mp3",
+    "clip_es": "clips/getdone/1_es.mp3"
    },
    {
     "n": 2,
@@ -1949,7 +2154,8 @@
     "alts": [
      "I got my hair cut yesterday."
     ],
-    "clip": "clips/getdone/2.mp3"
+    "clip": "clips/getdone/2.mp3",
+    "clip_es": "clips/getdone/2_es.mp3"
    },
    {
     "n": 3,
@@ -1958,7 +2164,8 @@
     "alts": [
      "I'll get my eyes checked tomorrow."
     ],
-    "clip": "clips/getdone/3.mp3"
+    "clip": "clips/getdone/3.mp3",
+    "clip_es": "clips/getdone/3_es.mp3"
    },
    {
     "n": 4,
@@ -1967,7 +2174,8 @@
     "alts": [
      "We have to get our house painted."
     ],
-    "clip": "clips/getdone/4.mp3"
+    "clip": "clips/getdone/4.mp3",
+    "clip_es": "clips/getdone/4_es.mp3"
    },
    {
     "n": 5,
@@ -1976,7 +2184,8 @@
     "alts": [
      "Where do you get your nails done?"
     ],
-    "clip": "clips/getdone/5.mp3"
+    "clip": "clips/getdone/5.mp3",
+    "clip_es": "clips/getdone/5_es.mp3"
    },
    {
     "n": 6,
@@ -1985,7 +2194,8 @@
     "alts": [
      "I'm going to get my nails done for the wedding."
     ],
-    "clip": "clips/getdone/6.mp3"
+    "clip": "clips/getdone/6.mp3",
+    "clip_es": "clips/getdone/6_es.mp3"
    },
    {
     "n": 7,
@@ -1994,7 +2204,8 @@
     "alts": [
      "Are you going to get your hair cut as well?"
     ],
-    "clip": "clips/getdone/7.mp3"
+    "clip": "clips/getdone/7.mp3",
+    "clip_es": "clips/getdone/7_es.mp3"
    },
    {
     "n": 8,
@@ -2003,7 +2214,8 @@
     "alts": [
      "I always get my hair cut by Josie."
     ],
-    "clip": "clips/getdone/8.mp3"
+    "clip": "clips/getdone/8.mp3",
+    "clip_es": "clips/getdone/8_es.mp3"
    },
    {
     "n": 9,
@@ -2012,7 +2224,8 @@
     "alts": [
      "Last month I got my bike fixed."
     ],
-    "clip": "clips/getdone/9.mp3"
+    "clip": "clips/getdone/9.mp3",
+    "clip_es": "clips/getdone/9_es.mp3"
    },
    {
     "n": 10,
@@ -2021,7 +2234,8 @@
     "alts": [
      "Where did you get it fixed?"
     ],
-    "clip": "clips/getdone/10.mp3"
+    "clip": "clips/getdone/10.mp3",
+    "clip_es": "clips/getdone/10_es.mp3"
    },
    {
     "n": 11,
@@ -2030,7 +2244,8 @@
     "alts": [
      "My doctor told me to get this mole removed."
     ],
-    "clip": "clips/getdone/11.mp3"
+    "clip": "clips/getdone/11.mp3",
+    "clip_es": "clips/getdone/11_es.mp3"
    },
    {
     "n": 12,
@@ -2039,7 +2254,8 @@
     "alts": [
      "We need to get the contract signed by both parties."
     ],
-    "clip": "clips/getdone/12.mp3"
+    "clip": "clips/getdone/12.mp3",
+    "clip_es": "clips/getdone/12_es.mp3"
    },
    {
     "n": 13,
@@ -2048,7 +2264,8 @@
     "alts": [
      "I need to get it done by Friday."
     ],
-    "clip": "clips/getdone/13.mp3"
+    "clip": "clips/getdone/13.mp3",
+    "clip_es": "clips/getdone/13_es.mp3"
    },
    {
     "n": 14,
@@ -2057,7 +2274,8 @@
     "alts": [
      "I couldn't get it done in time."
     ],
-    "clip": "clips/getdone/14.mp3"
+    "clip": "clips/getdone/14.mp3",
+    "clip_es": "clips/getdone/14_es.mp3"
    },
    {
     "n": 15,
@@ -2066,7 +2284,8 @@
     "alts": [
      "Did you get the report done in time?"
     ],
-    "clip": "clips/getdone/15.mp3"
+    "clip": "clips/getdone/15.mp3",
+    "clip_es": "clips/getdone/15_es.mp3"
    },
    {
     "n": 16,
@@ -2075,7 +2294,8 @@
     "alts": [
      "I have my eyes checked every three years."
     ],
-    "clip": "clips/getdone/16.mp3"
+    "clip": "clips/getdone/16.mp3",
+    "clip_es": "clips/getdone/16_es.mp3"
    },
    {
     "n": 17,
@@ -2084,7 +2304,8 @@
     "alts": [
      "My neighbours are having their bathroom renovated."
     ],
-    "clip": "clips/getdone/17.mp3"
+    "clip": "clips/getdone/17.mp3",
+    "clip_es": "clips/getdone/17_es.mp3"
    },
    {
     "n": 18,
@@ -2093,7 +2314,8 @@
     "alts": [
      "We need to have our car fixed."
     ],
-    "clip": "clips/getdone/18.mp3"
+    "clip": "clips/getdone/18.mp3",
+    "clip_es": "clips/getdone/18_es.mp3"
    },
    {
     "n": 19,
@@ -2102,7 +2324,8 @@
     "alts": [
      "He has his shirts cleaned at the dry cleaner's."
     ],
-    "clip": "clips/getdone/19.mp3"
+    "clip": "clips/getdone/19.mp3",
+    "clip_es": "clips/getdone/19_es.mp3"
    },
    {
     "n": 20,
@@ -2111,7 +2334,8 @@
     "alts": [
      "For the wedding, she'll have her hair done by a stylist."
     ],
-    "clip": "clips/getdone/20.mp3"
+    "clip": "clips/getdone/20.mp3",
+    "clip_es": "clips/getdone/20_es.mp3"
    },
    {
     "n": "A",
@@ -2121,6 +2345,7 @@
      "I got my eyes checked last month."
     ],
     "clip": "clips/getdone/A.mp3",
+    "clip_es": "clips/getdone/A_es.mp3",
     "del_audio": true
    },
    {
@@ -2131,6 +2356,7 @@
      "When are you going to get the kitchen renovated?"
     ],
     "clip": "clips/getdone/B.mp3",
+    "clip_es": "clips/getdone/B_es.mp3",
     "del_audio": true
    },
    {
@@ -2141,6 +2367,7 @@
      "I have to get this mole removed."
     ],
     "clip": "clips/getdone/C.mp3",
+    "clip_es": "clips/getdone/C_es.mp3",
     "del_audio": true
    },
    {
@@ -2151,6 +2378,7 @@
      "We didn't get the house painted in the end."
     ],
     "clip": "clips/getdone/D.mp3",
+    "clip_es": "clips/getdone/D_es.mp3",
     "del_audio": true
    },
    {
@@ -2161,6 +2389,7 @@
      "He got his hair cut by a stylist."
     ],
     "clip": "clips/getdone/E.mp3",
+    "clip_es": "clips/getdone/E_es.mp3",
     "del_audio": true
    },
    {
@@ -2171,6 +2400,7 @@
      "I'll get the shower fixed next week."
     ],
     "clip": "clips/getdone/F.mp3",
+    "clip_es": "clips/getdone/F_es.mp3",
     "del_audio": true
    },
    {
@@ -2181,6 +2411,7 @@
      "We got everything done before my parents got home."
     ],
     "clip": "clips/getdone/G.mp3",
+    "clip_es": "clips/getdone/G_es.mp3",
     "del_audio": true
    }
   ]
@@ -2198,7 +2429,8 @@
     "alts": [
      "Where are the trolleys in this supermarket?"
     ],
-    "clip": "clips/super/1.mp3"
+    "clip": "clips/super/1.mp3",
+    "clip_es": "clips/super/1_es.mp3"
    },
    {
     "n": 2,
@@ -2207,7 +2439,8 @@
     "alts": [
      "The shopping carts are over there."
     ],
-    "clip": "clips/super/2.mp3"
+    "clip": "clips/super/2.mp3",
+    "clip_es": "clips/super/2_es.mp3"
    },
    {
     "n": 3,
@@ -2216,7 +2449,8 @@
     "alts": [
      "Where are the baskets?"
     ],
-    "clip": "clips/super/3.mp3"
+    "clip": "clips/super/3.mp3",
+    "clip_es": "clips/super/3_es.mp3"
    },
    {
     "n": 4,
@@ -2225,7 +2459,8 @@
     "alts": [
      "The beans are on the top shelf."
     ],
-    "clip": "clips/super/4.mp3"
+    "clip": "clips/super/4.mp3",
+    "clip_es": "clips/super/4_es.mp3"
    },
    {
     "n": 5,
@@ -2234,7 +2469,8 @@
     "alts": [
      "I don't have any cash."
     ],
-    "clip": "clips/super/5.mp3"
+    "clip": "clips/super/5.mp3",
+    "clip_es": "clips/super/5_es.mp3"
    },
    {
     "n": 6,
@@ -2243,7 +2479,8 @@
     "alts": [
      "But I have a credit card."
     ],
-    "clip": "clips/super/6.mp3"
+    "clip": "clips/super/6.mp3",
+    "clip_es": "clips/super/6_es.mp3"
    },
    {
     "n": 7,
@@ -2252,7 +2489,8 @@
     "alts": [
      "Excuse me, where's the fruit aisle?"
     ],
-    "clip": "clips/super/7.mp3"
+    "clip": "clips/super/7.mp3",
+    "clip_es": "clips/super/7_es.mp3"
    },
    {
     "n": 8,
@@ -2261,7 +2499,8 @@
     "alts": [
      "Which aisle is it in?"
     ],
-    "clip": "clips/super/8.mp3"
+    "clip": "clips/super/8.mp3",
+    "clip_es": "clips/super/8_es.mp3"
    },
    {
     "n": 9,
@@ -2270,7 +2509,8 @@
     "alts": [
      "The trolley was by the entrance."
     ],
-    "clip": "clips/super/9.mp3"
+    "clip": "clips/super/9.mp3",
+    "clip_es": "clips/super/9_es.mp3"
    },
    {
     "n": 10,
@@ -2279,7 +2519,8 @@
     "alts": [
      "I can't find the dairy section."
     ],
-    "clip": "clips/super/10.mp3"
+    "clip": "clips/super/10.mp3",
+    "clip_es": "clips/super/10_es.mp3"
    },
    {
     "n": 11,
@@ -2288,7 +2529,8 @@
     "alts": [
      "The flour is in the next aisle, on the bottom shelf."
     ],
-    "clip": "clips/super/11.mp3"
+    "clip": "clips/super/11.mp3",
+    "clip_es": "clips/super/11_es.mp3"
    },
    {
     "n": 12,
@@ -2297,7 +2539,8 @@
     "alts": [
      "There are a lot of people at the checkout."
     ],
-    "clip": "clips/super/12.mp3"
+    "clip": "clips/super/12.mp3",
+    "clip_es": "clips/super/12_es.mp3"
    },
    {
     "n": 13,
@@ -2306,7 +2549,8 @@
     "alts": [
      "There's a problem with this till."
     ],
-    "clip": "clips/super/13.mp3"
+    "clip": "clips/super/13.mp3",
+    "clip_es": "clips/super/13_es.mp3"
    },
    {
     "n": 14,
@@ -2315,7 +2559,8 @@
     "alts": [
      "Stop running in the aisles!"
     ],
-    "clip": "clips/super/14.mp3"
+    "clip": "clips/super/14.mp3",
+    "clip_es": "clips/super/14_es.mp3"
    },
    {
     "n": 15,
@@ -2324,7 +2569,8 @@
     "alts": [
      "There was a long queue at the supermarket today."
     ],
-    "clip": "clips/super/15.mp3"
+    "clip": "clips/super/15.mp3",
+    "clip_es": "clips/super/15_es.mp3"
    },
    {
     "n": 16,
@@ -2333,7 +2579,8 @@
     "alts": [
      "Are you going to pay in cash or by card?"
     ],
-    "clip": "clips/super/16.mp3"
+    "clip": "clips/super/16.mp3",
+    "clip_es": "clips/super/16_es.mp3"
    },
    {
     "n": 17,
@@ -2342,7 +2589,8 @@
     "alts": [
      "The baskets were by the checkout."
     ],
-    "clip": "clips/super/17.mp3"
+    "clip": "clips/super/17.mp3",
+    "clip_es": "clips/super/17_es.mp3"
    },
    {
     "n": 18,
@@ -2351,7 +2599,8 @@
     "alts": [
      "There's a long queue because one of the tills isn't working."
     ],
-    "clip": "clips/super/18.mp3"
+    "clip": "clips/super/18.mp3",
+    "clip_es": "clips/super/18_es.mp3"
    },
    {
     "n": 19,
@@ -2360,7 +2609,8 @@
     "alts": [
      "There isn't any milk on the shelves."
     ],
-    "clip": "clips/super/19.mp3"
+    "clip": "clips/super/19.mp3",
+    "clip_es": "clips/super/19_es.mp3"
    },
    {
     "n": 20,
@@ -2369,7 +2619,8 @@
     "alts": [
      "Do you want a plastic bag or a reusable bag?"
     ],
-    "clip": "clips/super/20.mp3"
+    "clip": "clips/super/20.mp3",
+    "clip_es": "clips/super/20_es.mp3"
    },
    {
     "n": "A",
@@ -2379,6 +2630,7 @@
      "There isn't a long queue at the checkout."
     ],
     "clip": "clips/super/A.mp3",
+    "clip_es": "clips/super/A_es.mp3",
     "del_audio": true
    },
    {
@@ -2389,6 +2641,7 @@
      "Do you need a basket or a trolley?"
     ],
     "clip": "clips/super/B.mp3",
+    "clip_es": "clips/super/B_es.mp3",
     "del_audio": true
    },
    {
@@ -2399,6 +2652,7 @@
      "You can pay in cash or by card."
     ],
     "clip": "clips/super/C.mp3",
+    "clip_es": "clips/super/C_es.mp3",
     "del_audio": true
    },
    {
@@ -2409,6 +2663,7 @@
      "Is the flour in this aisle or in the next one?"
     ],
     "clip": "clips/super/D.mp3",
+    "clip_es": "clips/super/D_es.mp3",
     "del_audio": true
    },
    {
@@ -2419,6 +2674,7 @@
      "Are the beans on the top shelf or the bottom shelf?"
     ],
     "clip": "clips/super/E.mp3",
+    "clip_es": "clips/super/E_es.mp3",
     "del_audio": true
    },
    {
@@ -2429,6 +2685,7 @@
      "Excuse me, where's the dairy section?"
     ],
     "clip": "clips/super/F.mp3",
+    "clip_es": "clips/super/F_es.mp3",
     "del_audio": true
    },
    {
@@ -2439,6 +2696,7 @@
      "I don't usually use plastic bags because I have reusable bags."
     ],
     "clip": "clips/super/G.mp3",
+    "clip_es": "clips/super/G_es.mp3",
     "del_audio": true
    }
   ]
@@ -2456,7 +2714,8 @@
     "alts": [
      "Turn left at the roundabout."
     ],
-    "clip": "clips/direc/1.mp3"
+    "clip": "clips/direc/1.mp3",
+    "clip_es": "clips/direc/1_es.mp3"
    },
    {
     "n": 2,
@@ -2465,7 +2724,8 @@
     "alts": [
      "Turn right at the traffic lights."
     ],
-    "clip": "clips/direc/2.mp3"
+    "clip": "clips/direc/2.mp3",
+    "clip_es": "clips/direc/2_es.mp3"
    },
    {
     "n": 3,
@@ -2474,7 +2734,8 @@
     "alts": [
      "Turn left at the end of the street."
     ],
-    "clip": "clips/direc/3.mp3"
+    "clip": "clips/direc/3.mp3",
+    "clip_es": "clips/direc/3_es.mp3"
    },
    {
     "n": 4,
@@ -2483,7 +2744,8 @@
     "alts": [
      "Do I have to turn left or right?"
     ],
-    "clip": "clips/direc/4.mp3"
+    "clip": "clips/direc/4.mp3",
+    "clip_es": "clips/direc/4_es.mp3"
    },
    {
     "n": 5,
@@ -2492,7 +2754,8 @@
     "alts": [
      "Turn right when you get to the cinema."
     ],
-    "clip": "clips/direc/5.mp3"
+    "clip": "clips/direc/5.mp3",
+    "clip_es": "clips/direc/5_es.mp3"
    },
    {
     "n": 6,
@@ -2501,7 +2764,8 @@
     "alts": [
      "Go straight until you get to the main square."
     ],
-    "clip": "clips/direc/6.mp3"
+    "clip": "clips/direc/6.mp3",
+    "clip_es": "clips/direc/6_es.mp3"
    },
    {
     "n": 7,
@@ -2510,7 +2774,8 @@
     "alts": [
      "Go through the park and turn right at the traffic lights."
     ],
-    "clip": "clips/direc/7.mp3"
+    "clip": "clips/direc/7.mp3",
+    "clip_es": "clips/direc/7_es.mp3"
    },
    {
     "n": 8,
@@ -2519,7 +2784,8 @@
     "alts": [
      "Go over the bridge and then turn left."
     ],
-    "clip": "clips/direc/8.mp3"
+    "clip": "clips/direc/8.mp3",
+    "clip_es": "clips/direc/8_es.mp3"
    },
    {
     "n": 9,
@@ -2528,7 +2794,8 @@
     "alts": [
      "Go straight until you see a church, then turn left."
     ],
-    "clip": "clips/direc/9.mp3"
+    "clip": "clips/direc/9.mp3",
+    "clip_es": "clips/direc/9_es.mp3"
    },
    {
     "n": 10,
@@ -2537,7 +2804,8 @@
     "alts": [
      "Go through the tunnel and then turn right."
     ],
-    "clip": "clips/direc/10.mp3"
+    "clip": "clips/direc/10.mp3",
+    "clip_es": "clips/direc/10_es.mp3"
    },
    {
     "n": 11,
@@ -2546,7 +2814,8 @@
     "alts": [
      "When you get to the church, turn left."
     ],
-    "clip": "clips/direc/11.mp3"
+    "clip": "clips/direc/11.mp3",
+    "clip_es": "clips/direc/11_es.mp3"
    },
    {
     "n": 12,
@@ -2555,7 +2824,8 @@
     "alts": [
      "Go past the supermarket and then turn left."
     ],
-    "clip": "clips/direc/12.mp3"
+    "clip": "clips/direc/12.mp3",
+    "clip_es": "clips/direc/12_es.mp3"
    },
    {
     "n": 13,
@@ -2564,7 +2834,8 @@
     "alts": [
      "Turn left at the next crossroads."
     ],
-    "clip": "clips/direc/13.mp3"
+    "clip": "clips/direc/13.mp3",
+    "clip_es": "clips/direc/13_es.mp3"
    },
    {
     "n": 14,
@@ -2573,7 +2844,8 @@
     "alts": [
      "How far is it to the main square?"
     ],
-    "clip": "clips/direc/14.mp3"
+    "clip": "clips/direc/14.mp3",
+    "clip_es": "clips/direc/14_es.mp3"
    },
    {
     "n": 15,
@@ -2582,7 +2854,8 @@
     "alts": [
      "How far is it from your house to the airport?"
     ],
-    "clip": "clips/direc/15.mp3"
+    "clip": "clips/direc/15.mp3",
+    "clip_es": "clips/direc/15_es.mp3"
    },
    {
     "n": 16,
@@ -2591,7 +2864,8 @@
     "alts": [
      "How do I get to the train station?"
     ],
-    "clip": "clips/direc/16.mp3"
+    "clip": "clips/direc/16.mp3",
+    "clip_es": "clips/direc/16_es.mp3"
    },
    {
     "n": 17,
@@ -2600,7 +2874,8 @@
     "alts": [
      "Go past the museum and then turn right."
     ],
-    "clip": "clips/direc/17.mp3"
+    "clip": "clips/direc/17.mp3",
+    "clip_es": "clips/direc/17_es.mp3"
    },
    {
     "n": 18,
@@ -2609,7 +2884,8 @@
     "alts": [
      "Turn left and go over the bridge."
     ],
-    "clip": "clips/direc/18.mp3"
+    "clip": "clips/direc/18.mp3",
+    "clip_es": "clips/direc/18_es.mp3"
    },
    {
     "n": 19,
@@ -2618,7 +2894,8 @@
     "alts": [
      "How do I get to the city centre?"
     ],
-    "clip": "clips/direc/19.mp3"
+    "clip": "clips/direc/19.mp3",
+    "clip_es": "clips/direc/19_es.mp3"
    },
    {
     "n": 20,
@@ -2627,7 +2904,8 @@
     "alts": [
      "Go past the library and then turn left."
     ],
-    "clip": "clips/direc/20.mp3"
+    "clip": "clips/direc/20.mp3",
+    "clip_es": "clips/direc/20_es.mp3"
    },
    {
     "n": "A",
@@ -2637,6 +2915,7 @@
      "Go straight until you see the library."
     ],
     "clip": "clips/direc/A.mp3",
+    "clip_es": "clips/direc/A_es.mp3",
     "del_audio": true
    },
    {
@@ -2647,6 +2926,7 @@
      "Go through the tunnel and then turn left."
     ],
     "clip": "clips/direc/B.mp3",
+    "clip_es": "clips/direc/B_es.mp3",
     "del_audio": true
    },
    {
@@ -2657,6 +2937,7 @@
      "Go past the church and turn right at the traffic lights."
     ],
     "clip": "clips/direc/C.mp3",
+    "clip_es": "clips/direc/C_es.mp3",
     "del_audio": true
    },
    {
@@ -2667,6 +2948,7 @@
      "How far is it from your house to the supermarket?"
     ],
     "clip": "clips/direc/D.mp3",
+    "clip_es": "clips/direc/D_es.mp3",
     "del_audio": true
    },
    {
@@ -2677,6 +2959,7 @@
      "How far is it from the hotel to the centre?"
     ],
     "clip": "clips/direc/E.mp3",
+    "clip_es": "clips/direc/E_es.mp3",
     "del_audio": true
    },
    {
@@ -2687,6 +2970,7 @@
      "How do I get to the main square?"
     ],
     "clip": "clips/direc/F.mp3",
+    "clip_es": "clips/direc/F_es.mp3",
     "del_audio": true
    },
    {
@@ -2697,6 +2981,7 @@
      "Do I have to go straight or turn right?"
     ],
     "clip": "clips/direc/G.mp3",
+    "clip_es": "clips/direc/G_es.mp3",
     "del_audio": true
    }
   ]
@@ -2714,7 +2999,8 @@
     "alts": [
      "What's your destination?"
     ],
-    "clip": "clips/vuelo/1.mp3"
+    "clip": "clips/vuelo/1.mp3",
+    "clip_es": "clips/vuelo/1_es.mp3"
    },
    {
     "n": 2,
@@ -2723,7 +3009,8 @@
     "alts": [
      "What dates would you like to fly?"
     ],
-    "clip": "clips/vuelo/2.mp3"
+    "clip": "clips/vuelo/2.mp3",
+    "clip_es": "clips/vuelo/2_es.mp3"
    },
    {
     "n": 3,
@@ -2732,7 +3019,8 @@
     "alts": [
      "Are you flying round trip or just one way?"
     ],
-    "clip": "clips/vuelo/3.mp3"
+    "clip": "clips/vuelo/3.mp3",
+    "clip_es": "clips/vuelo/3_es.mp3"
    },
    {
     "n": 4,
@@ -2741,7 +3029,8 @@
     "alts": [
      "How many layovers are there?"
     ],
-    "clip": "clips/vuelo/4.mp3"
+    "clip": "clips/vuelo/4.mp3",
+    "clip_es": "clips/vuelo/4_es.mp3"
    },
    {
     "n": 5,
@@ -2750,7 +3039,8 @@
     "alts": [
      "How long is the layover?"
     ],
-    "clip": "clips/vuelo/5.mp3"
+    "clip": "clips/vuelo/5.mp3",
+    "clip_es": "clips/vuelo/5_es.mp3"
    },
    {
     "n": 6,
@@ -2759,7 +3049,8 @@
     "alts": [
      "Do you prefer to fly direct?"
     ],
-    "clip": "clips/vuelo/6.mp3"
+    "clip": "clips/vuelo/6.mp3",
+    "clip_es": "clips/vuelo/6_es.mp3"
    },
    {
     "n": 7,
@@ -2768,7 +3059,8 @@
     "alts": [
      "How much luggage are you bringing?"
     ],
-    "clip": "clips/vuelo/7.mp3"
+    "clip": "clips/vuelo/7.mp3",
+    "clip_es": "clips/vuelo/7_es.mp3"
    },
    {
     "n": 8,
@@ -2777,7 +3069,8 @@
     "alts": [
      "What's the number of your party?"
     ],
-    "clip": "clips/vuelo/8.mp3"
+    "clip": "clips/vuelo/8.mp3",
+    "clip_es": "clips/vuelo/8_es.mp3"
    },
    {
     "n": 9,
@@ -2786,7 +3079,8 @@
     "alts": [
      "What's your budget?"
     ],
-    "clip": "clips/vuelo/9.mp3"
+    "clip": "clips/vuelo/9.mp3",
+    "clip_es": "clips/vuelo/9_es.mp3"
    },
    {
     "n": 10,
@@ -2795,7 +3089,8 @@
     "alts": [
      "What's your itinerary?"
     ],
-    "clip": "clips/vuelo/10.mp3"
+    "clip": "clips/vuelo/10.mp3",
+    "clip_es": "clips/vuelo/10_es.mp3"
    },
    {
     "n": 11,
@@ -2804,7 +3099,8 @@
     "alts": [
      "Are you going to book the flight and hotel, or just the flight?"
     ],
-    "clip": "clips/vuelo/11.mp3"
+    "clip": "clips/vuelo/11.mp3",
+    "clip_es": "clips/vuelo/11_es.mp3"
    },
    {
     "n": 12,
@@ -2813,7 +3109,8 @@
     "alts": [
      "What type of accommodation are you looking for?"
     ],
-    "clip": "clips/vuelo/12.mp3"
+    "clip": "clips/vuelo/12.mp3",
+    "clip_es": "clips/vuelo/12_es.mp3"
    }
   ]
  },
@@ -2830,7 +3127,8 @@
     "alts": [
      "Online"
     ],
-    "clip": "clips/viajevoc/1.mp3"
+    "clip": "clips/viajevoc/1.mp3",
+    "clip_es": "clips/viajevoc/1_es.mp3"
    },
    {
     "n": 2,
@@ -2839,7 +3137,8 @@
     "alts": [
      "Destination"
     ],
-    "clip": "clips/viajevoc/2.mp3"
+    "clip": "clips/viajevoc/2.mp3",
+    "clip_es": "clips/viajevoc/2_es.mp3"
    },
    {
     "n": 3,
@@ -2848,7 +3147,8 @@
     "alts": [
      "Accommodation"
     ],
-    "clip": "clips/viajevoc/3.mp3"
+    "clip": "clips/viajevoc/3.mp3",
+    "clip_es": "clips/viajevoc/3_es.mp3"
    },
    {
     "n": 4,
@@ -2857,7 +3157,8 @@
     "alts": [
      "Round trip"
     ],
-    "clip": "clips/viajevoc/4.mp3"
+    "clip": "clips/viajevoc/4.mp3",
+    "clip_es": "clips/viajevoc/4_es.mp3"
    },
    {
     "n": 5,
@@ -2866,7 +3167,8 @@
     "alts": [
      "One way"
     ],
-    "clip": "clips/viajevoc/5.mp3"
+    "clip": "clips/viajevoc/5.mp3",
+    "clip_es": "clips/viajevoc/5_es.mp3"
    },
    {
     "n": 6,
@@ -2875,7 +3177,8 @@
     "alts": [
      "Luggage"
     ],
-    "clip": "clips/viajevoc/6.mp3"
+    "clip": "clips/viajevoc/6.mp3",
+    "clip_es": "clips/viajevoc/6_es.mp3"
    },
    {
     "n": 7,
@@ -2884,7 +3187,8 @@
     "alts": [
      "Flight"
     ],
-    "clip": "clips/viajevoc/7.mp3"
+    "clip": "clips/viajevoc/7.mp3",
+    "clip_es": "clips/viajevoc/7_es.mp3"
    },
    {
     "n": 8,
@@ -2893,7 +3197,8 @@
     "alts": [
      "Low cost"
     ],
-    "clip": "clips/viajevoc/8.mp3"
+    "clip": "clips/viajevoc/8.mp3",
+    "clip_es": "clips/viajevoc/8_es.mp3"
    },
    {
     "n": 9,
@@ -2902,7 +3207,8 @@
     "alts": [
      "To book"
     ],
-    "clip": "clips/viajevoc/9.mp3"
+    "clip": "clips/viajevoc/9.mp3",
+    "clip_es": "clips/viajevoc/9_es.mp3"
    },
    {
     "n": 10,
@@ -2911,7 +3217,8 @@
     "alts": [
      "Direct"
     ],
-    "clip": "clips/viajevoc/10.mp3"
+    "clip": "clips/viajevoc/10.mp3",
+    "clip_es": "clips/viajevoc/10_es.mp3"
    },
    {
     "n": 11,
@@ -2920,7 +3227,8 @@
     "alts": [
      "Layover"
     ],
-    "clip": "clips/viajevoc/11.mp3"
+    "clip": "clips/viajevoc/11.mp3",
+    "clip_es": "clips/viajevoc/11_es.mp3"
    },
    {
     "n": 12,
@@ -2929,7 +3237,8 @@
     "alts": [
      "Itinerary"
     ],
-    "clip": "clips/viajevoc/12.mp3"
+    "clip": "clips/viajevoc/12.mp3",
+    "clip_es": "clips/viajevoc/12_es.mp3"
    }
   ]
  },
@@ -2947,7 +3256,8 @@
      "ATM",
      "cash machine"
     ],
-    "clip": "clips/bancovoc/1.mp3"
+    "clip": "clips/bancovoc/1.mp3",
+    "clip_es": "clips/bancovoc/1_es.mp3"
    },
    {
     "n": 2,
@@ -2956,7 +3266,8 @@
     "alts": [
      "Cashier"
     ],
-    "clip": "clips/bancovoc/2.mp3"
+    "clip": "clips/bancovoc/2.mp3",
+    "clip_es": "clips/bancovoc/2_es.mp3"
    },
    {
     "n": 3,
@@ -2965,7 +3276,8 @@
     "alts": [
      "Currency"
     ],
-    "clip": "clips/bancovoc/3.mp3"
+    "clip": "clips/bancovoc/3.mp3",
+    "clip_es": "clips/bancovoc/3_es.mp3"
    },
    {
     "n": 4,
@@ -2974,7 +3286,8 @@
     "alts": [
      "Credit card"
     ],
-    "clip": "clips/bancovoc/4.mp3"
+    "clip": "clips/bancovoc/4.mp3",
+    "clip_es": "clips/bancovoc/4_es.mp3"
    },
    {
     "n": 5,
@@ -2983,7 +3296,8 @@
     "alts": [
      "Debit card"
     ],
-    "clip": "clips/bancovoc/5.mp3"
+    "clip": "clips/bancovoc/5.mp3",
+    "clip_es": "clips/bancovoc/5_es.mp3"
    },
    {
     "n": 6,
@@ -2992,7 +3306,8 @@
     "alts": [
      "Check"
     ],
-    "clip": "clips/bancovoc/6.mp3"
+    "clip": "clips/bancovoc/6.mp3",
+    "clip_es": "clips/bancovoc/6_es.mp3"
    },
    {
     "n": 7,
@@ -3001,7 +3316,8 @@
     "alts": [
      "Cash"
     ],
-    "clip": "clips/bancovoc/7.mp3"
+    "clip": "clips/bancovoc/7.mp3",
+    "clip_es": "clips/bancovoc/7_es.mp3"
    },
    {
     "n": 8,
@@ -3010,7 +3326,8 @@
     "alts": [
      "To take money out"
     ],
-    "clip": "clips/bancovoc/8.mp3"
+    "clip": "clips/bancovoc/8.mp3",
+    "clip_es": "clips/bancovoc/8_es.mp3"
    },
    {
     "n": 9,
@@ -3019,7 +3336,8 @@
     "alts": [
      "To exchange"
     ],
-    "clip": "clips/bancovoc/9.mp3"
+    "clip": "clips/bancovoc/9.mp3",
+    "clip_es": "clips/bancovoc/9_es.mp3"
    },
    {
     "n": 10,
@@ -3028,7 +3346,8 @@
     "alts": [
      "Conversion rate"
     ],
-    "clip": "clips/bancovoc/10.mp3"
+    "clip": "clips/bancovoc/10.mp3",
+    "clip_es": "clips/bancovoc/10_es.mp3"
    }
   ]
  },
@@ -3045,7 +3364,8 @@
     "alts": [
      "I'd like to take money out."
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 2,
@@ -3054,7 +3374,8 @@
     "alts": [
      "Would you like to take money out?"
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 3,
@@ -3063,7 +3384,8 @@
     "alts": [
      "Would you like cash or traveler cheques?"
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 4,
@@ -3072,7 +3394,8 @@
     "alts": [
      "I'd like to take out $2,000."
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 5,
@@ -3081,7 +3404,8 @@
     "alts": [
      "Would you like to know the conversion rate?"
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 6,
@@ -3090,7 +3414,8 @@
     "alts": [
      "I'd like to know my current balance."
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 7,
@@ -3099,7 +3424,8 @@
     "alts": [
      "I'd like to speak with the manager."
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 8,
@@ -3108,7 +3434,8 @@
     "alts": [
      "Would you like to open an account with us?"
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 9,
@@ -3117,7 +3444,8 @@
     "alts": [
      "I'd like to exchange euros for dollars."
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 10,
@@ -3126,7 +3454,8 @@
     "alts": [
      "Would you like to exchange euros for pounds?"
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 11,
@@ -3135,7 +3464,8 @@
     "alts": [
      "I'll pay for the drinks."
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 12,
@@ -3144,7 +3474,8 @@
     "alts": [
      "I'll pay for the drinks."
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 13,
@@ -3153,7 +3484,8 @@
     "alts": [
      "He won't pay for everything."
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 14,
@@ -3162,7 +3494,8 @@
     "alts": [
      "The company will pay for lunch."
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 15,
@@ -3171,7 +3504,8 @@
     "alts": [
      "She'll pay for dinner."
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 16,
@@ -3180,7 +3514,8 @@
     "alts": [
      "We won't pay for the tickets."
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 17,
@@ -3189,7 +3524,8 @@
     "alts": [
      "I'd like to go with you."
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 18,
@@ -3198,7 +3534,8 @@
     "alts": [
      "Would you like to have a coffee?"
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 19,
@@ -3207,7 +3544,8 @@
     "alts": [
      "Would you like to sit down?"
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 20,
@@ -3216,7 +3554,8 @@
     "alts": [
      "I'd like to say something."
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 21,
@@ -3225,7 +3564,8 @@
     "alts": [
      "Would you like to stop by later?"
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 22,
@@ -3234,7 +3574,8 @@
     "alts": [
      "Would you like to pick it up tomorrow?"
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 23,
@@ -3243,7 +3584,8 @@
     "alts": [
      "I'd like to book a table."
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 24,
@@ -3252,7 +3594,8 @@
     "alts": [
      "I'd like to pay for the drinks."
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 25,
@@ -3261,7 +3604,8 @@
     "alts": [
      "I'd like to help her with the preparations."
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    },
    {
     "n": 26,
@@ -3270,7 +3614,8 @@
     "alts": [
      "Would you like to make an appointment?"
     ],
-    "clip": null
+    "clip": null,
+    "clip_es": null
    }
   ]
  }
