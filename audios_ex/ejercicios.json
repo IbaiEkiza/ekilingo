@@ -872,7 +872,7 @@
      "I got back last night."
     ],
     "clip": "clips/get13/9.mp3",
-    "clip_es": null
+    "clip_es": "clips/get13/9_es.mp3"
    },
    {
     "n": 10,
@@ -992,7 +992,7 @@
      "Your English is getting better."
     ],
     "clip": "clips/get13/21.mp3",
-    "clip_es": null
+    "clip_es": "clips/get13/21_es.mp3"
    },
    {
     "n": 22,
@@ -1670,7 +1670,7 @@
      "My birthday is on the 28th of March."
     ],
     "clip": "clips/inonat/11.mp3",
-    "clip_es": null
+    "clip_es": "clips/inonat/11_es.mp3"
    },
    {
     "n": 12,
@@ -1950,7 +1950,7 @@
      "I got the kids to do the washing-up in the end."
     ],
     "clip": "clips/getsb/10.mp3",
-    "clip_es": null
+    "clip_es": "clips/getsb/10_es.mp3"
    },
    {
     "n": 11,
@@ -2540,7 +2540,7 @@
      "There are a lot of people at the checkout."
     ],
     "clip": "clips/super/12.mp3",
-    "clip_es": null
+    "clip_es": "clips/super/12_es.mp3"
    },
    {
     "n": 13,
@@ -2610,7 +2610,7 @@
      "There isn't any milk on the shelves."
     ],
     "clip": "clips/super/19.mp3",
-    "clip_es": null
+    "clip_es": "clips/super/19_es.mp3"
    },
    {
     "n": 20,
@@ -2855,7 +2855,7 @@
      "How far is it from your house to the airport?"
     ],
     "clip": "clips/direc/15.mp3",
-    "clip_es": null
+    "clip_es": "clips/direc/15_es.mp3"
    },
    {
     "n": 16,
@@ -3168,7 +3168,7 @@
      "One way"
     ],
     "clip": "clips/viajevoc/5.mp3",
-    "clip_es": null
+    "clip_es": "clips/viajevoc/5_es.mp3"
    },
    {
     "n": 6,
@@ -3228,7 +3228,7 @@
      "Layover"
     ],
     "clip": "clips/viajevoc/11.mp3",
-    "clip_es": null
+    "clip_es": "clips/viajevoc/11_es.mp3"
    },
    {
     "n": 12,
@@ -3238,7 +3238,7 @@
      "Itinerary"
     ],
     "clip": "clips/viajevoc/12.mp3",
-    "clip_es": null
+    "clip_es": "clips/viajevoc/12_es.mp3"
    }
   ]
  },
