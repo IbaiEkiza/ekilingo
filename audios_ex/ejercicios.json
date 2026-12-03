@@ -10,20 +10,28 @@
     "es": "Lo haré cuando pueda.",
     "en": "I'll do it when I can.",
     "alts": [
-     "I'll do it when I can."
+     "I'll do it when I can.",
+     "I'll do it as soon as I can."
     ],
     "clip": "clips/tl1/1.mp3",
-    "clip_es": "clips/tl1/1_es.mp3"
+    "clip_es": "clips/tl1/1_es.mp3",
+    "notas": {
+     "I'll do it as soon as I can.": "Vale igual (lo dice la profe): «cuando» = when · «en cuanto» = as soon as. No pasa nada por usar una u otra."
+    }
    },
    {
     "n": 2,
     "es": "Le veré en cuanto pueda.",
     "en": "I'll see him as soon as I can.",
     "alts": [
-     "I'll see him as soon as I can."
+     "I'll see him as soon as I can.",
+     "I'll see him when I can."
     ],
     "clip": "clips/tl1/2.mp3",
-    "clip_es": "clips/tl1/2_es.mp3"
+    "clip_es": "clips/tl1/2_es.mp3",
+    "notas": {
+     "I'll see him when I can.": "Vale igual (lo dice la profe): «cuando» = when · «en cuanto» = as soon as. No pasa nada por usar una u otra."
+    }
    },
    {
     "n": 3,
@@ -60,10 +68,14 @@
     "es": "Vendrán cuando yo les llame.",
     "en": "They'll come when I call them.",
     "alts": [
-     "They'll come when I call them."
+     "They'll come when I call them.",
+     "They'll come as soon as I call them."
     ],
     "clip": "clips/tl1/6.mp3",
-    "clip_es": "clips/tl1/6_es.mp3"
+    "clip_es": "clips/tl1/6_es.mp3",
+    "notas": {
+     "They'll come as soon as I call them.": "Vale igual (lo dice la profe): «cuando» = when · «en cuanto» = as soon as. No pasa nada por usar una u otra."
+    }
    },
    {
     "n": 7,
@@ -80,10 +92,14 @@
     "es": "Les llamaré cuando tenga tiempo.",
     "en": "I'll call them when I have time.",
     "alts": [
-     "I'll call them when I have time."
+     "I'll call them when I have time.",
+     "I'll call them as soon as I have time."
     ],
     "clip": "clips/tl1/8.mp3",
-    "clip_es": "clips/tl1/8_es.mp3"
+    "clip_es": "clips/tl1/8_es.mp3",
+    "notas": {
+     "I'll call them as soon as I have time.": "Vale igual (lo dice la profe): «cuando» = when · «en cuanto» = as soon as. No pasa nada por usar una u otra."
+    }
    },
    {
     "n": 9,
@@ -171,10 +187,14 @@
     "es": "Ella vendrá cuando quiera.",
     "en": "She'll come when she wants to.",
     "alts": [
-     "She'll come when she wants to."
+     "She'll come when she wants to.",
+     "She'll come as soon as she wants to."
     ],
     "clip": "clips/tl1/17.mp3",
-    "clip_es": "clips/tl1/17_es.mp3"
+    "clip_es": "clips/tl1/17_es.mp3",
+    "notas": {
+     "She'll come as soon as she wants to.": "Vale igual (lo dice la profe): «cuando» = when · «en cuanto» = as soon as. No pasa nada por usar una u otra."
+    }
    },
    {
     "n": 18,
@@ -411,10 +431,14 @@
     "es": "Lo haré cuando me dejen.",
     "en": "I'll do it when they let me.",
     "alts": [
-     "I'll do it when they let me."
+     "I'll do it when they let me.",
+     "I'll do it as soon as they let me."
     ],
     "clip": "clips/tl2/15.mp3",
-    "clip_es": "clips/tl2/15_es.mp3"
+    "clip_es": "clips/tl2/15_es.mp3",
+    "notas": {
+     "I'll do it as soon as they let me.": "Vale igual (lo dice la profe): «cuando» = when · «en cuanto» = as soon as. No pasa nada por usar una u otra."
+    }
    },
    {
     "n": 16,
@@ -1077,10 +1101,14 @@
     "es": "Me irrité cuando lo oí.",
     "en": "I got irritated when I heard it.",
     "alts": [
-     "I got irritated when I heard it."
+     "I got irritated when I heard it.",
+     "I got irritated as soon as I heard it."
     ],
     "clip": "clips/get14/4.mp3",
-    "clip_es": "clips/get14/4_es.mp3"
+    "clip_es": "clips/get14/4_es.mp3",
+    "notas": {
+     "I got irritated as soon as I heard it.": "Vale igual (lo dice la profe): «cuando» = when · «en cuanto» = as soon as. No pasa nada por usar una u otra."
+    }
    },
    {
     "n": 5,
@@ -1499,10 +1527,16 @@
     "en": "He gets sick / ill when he sees me.",
     "alts": [
      "He gets sick when he sees me.",
-     "He gets ill when he sees me."
+     "He gets ill when he sees me.",
+     "He gets sick as soon as he sees me.",
+     "He gets ill as soon as he sees me."
     ],
     "clip": "clips/asisto/20.mp3",
-    "clip_es": "clips/asisto/20_es.mp3"
+    "clip_es": "clips/asisto/20_es.mp3",
+    "notas": {
+     "He gets sick as soon as he sees me.": "Vale igual (lo dice la profe): «cuando» = when · «en cuanto» = as soon as. No pasa nada por usar una u otra.",
+     "He gets ill as soon as he sees me.": "Vale igual (lo dice la profe): «cuando» = when · «en cuanto» = as soon as. No pasa nada por usar una u otra."
+    }
    },
    {
     "n": 21,
@@ -2752,10 +2786,14 @@
     "es": "Gira a la derecha cuando llegues al cine.",
     "en": "Turn right when you get to the cinema.",
     "alts": [
-     "Turn right when you get to the cinema."
+     "Turn right when you get to the cinema.",
+     "Turn right as soon as you get to the cinema."
     ],
     "clip": "clips/direc/5.mp3",
-    "clip_es": "clips/direc/5_es.mp3"
+    "clip_es": "clips/direc/5_es.mp3",
+    "notas": {
+     "Turn right as soon as you get to the cinema.": "Vale igual (lo dice la profe): «cuando» = when · «en cuanto» = as soon as. No pasa nada por usar una u otra."
+    }
    },
    {
     "n": 6,
@@ -2812,10 +2850,14 @@
     "es": "Cuando llegues a la iglesia, gira a la izquierda.",
     "en": "When you get to the church, turn left.",
     "alts": [
-     "When you get to the church, turn left."
+     "When you get to the church, turn left.",
+     "As soon as you get to the church, turn left."
     ],
     "clip": "clips/direc/11.mp3",
-    "clip_es": "clips/direc/11_es.mp3"
+    "clip_es": "clips/direc/11_es.mp3",
+    "notas": {
+     "As soon as you get to the church, turn left.": "Vale igual (lo dice la profe): «cuando» = when · «en cuanto» = as soon as. No pasa nada por usar una u otra."
+    }
    },
    {
     "n": 12,
