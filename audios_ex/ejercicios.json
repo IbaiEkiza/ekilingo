@@ -1,0 +1,3277 @@
+[
+ {
+  "id": "tl1",
+  "titulo": "Translation list 1 · Will / cuando",
+  "carpeta": "01",
+  "audio": "01/Translation list 1.mpeg",
+  "items": [
+   {
+    "n": 1,
+    "es": "Lo haré cuando pueda.",
+    "en": "I'll do it when I can.",
+    "alts": [
+     "I'll do it when I can."
+    ],
+    "clip": "clips/tl1/1.mp3"
+   },
+   {
+    "n": 2,
+    "es": "Le veré en cuanto pueda.",
+    "en": "I'll see him as soon as I can.",
+    "alts": [
+     "I'll see him as soon as I can."
+    ],
+    "clip": "clips/tl1/2.mp3"
+   },
+   {
+    "n": 3,
+    "es": "¿Cuándo estarán aquí?",
+    "en": "When will they be here?",
+    "alts": [
+     "When will they be here?"
+    ],
+    "clip": "clips/tl1/3.mp3"
+   },
+   {
+    "n": 4,
+    "es": "No tengo ni idea.",
+    "en": "I have no idea.",
+    "alts": [
+     "I have no idea."
+    ],
+    "clip": "clips/tl1/4.mp3"
+   },
+   {
+    "n": 5,
+    "es": "¿No sabes cuándo vienen?",
+    "en": "Don't you know when they're coming?",
+    "alts": [
+     "Don't you know when they're coming?"
+    ],
+    "clip": "clips/tl1/5.mp3"
+   },
+   {
+    "n": 6,
+    "es": "Vendrán cuando yo les llame.",
+    "en": "They'll come when I call them.",
+    "alts": [
+     "They'll come when I call them."
+    ],
+    "clip": "clips/tl1/6.mp3"
+   },
+   {
+    "n": 7,
+    "es": "¿Cuándo vas a llamarles?",
+    "en": "When are you going to call them?",
+    "alts": [
+     "When are you going to call them?"
+    ],
+    "clip": "clips/tl1/7.mp3"
+   },
+   {
+    "n": 8,
+    "es": "Les llamaré cuando tenga tiempo.",
+    "en": "I'll call them when I have time.",
+    "alts": [
+     "I'll call them when I have time."
+    ],
+    "clip": "clips/tl1/8.mp3"
+   },
+   {
+    "n": 9,
+    "es": "¿No tienes tiempo ahora?",
+    "en": "Don't you have (any) time now?",
+    "alts": [
+     "Don't you have any time now?",
+     "Don't you have time now?"
+    ],
+    "clip": "clips/tl1/9.mp3"
+   },
+   {
+    "n": 10,
+    "es": "Por supuesto que sí.",
+    "en": "Of course I do.",
+    "alts": [
+     "Of course I do."
+    ],
+    "clip": "clips/tl1/10.mp3"
+   },
+   {
+    "n": 11,
+    "es": "Entonces, ¿por qué no lo haces?",
+    "en": "Then, why don't you do it?",
+    "alts": [
+     "Then, why don't you do it?"
+    ],
+    "clip": "clips/tl1/11.mp3"
+   },
+   {
+    "n": 12,
+    "es": "Vale, lo haré.",
+    "en": "All right; I'll do it.",
+    "alts": [
+     "All right; I'll do it."
+    ],
+    "clip": "clips/tl1/12.mp3"
+   },
+   {
+    "n": 13,
+    "es": "Les visitaremos mañana por la mañana.",
+    "en": "We'll visit them tomorrow morning.",
+    "alts": [
+     "We'll visit them tomorrow morning."
+    ],
+    "clip": "clips/tl1/13.mp3"
+   },
+   {
+    "n": 14,
+    "es": "Él estará aquí un poco más tarde.",
+    "en": "He'll be here a bit later.",
+    "alts": [
+     "He'll be here a bit later."
+    ],
+    "clip": "clips/tl1/14.mp3"
+   },
+   {
+    "n": 15,
+    "es": "¿Por qué no vuelves a llamar?",
+    "en": "Why don't you call back?",
+    "alts": [
+     "Why don't you call back?"
+    ],
+    "clip": "clips/tl1/15.mp3"
+   },
+   {
+    "n": 16,
+    "es": "¿Me harán muchas preguntas?",
+    "en": "Will they ask me a lot of questions?",
+    "alts": [
+     "Will they ask me a lot of questions?"
+    ],
+    "clip": "clips/tl1/16.mp3"
+   },
+   {
+    "n": 17,
+    "es": "Ella vendrá cuando quiera.",
+    "en": "She'll come when she wants to.",
+    "alts": [
+     "She'll come when she wants to."
+    ],
+    "clip": "clips/tl1/17.mp3"
+   },
+   {
+    "n": 18,
+    "es": "¿Cuándo lo recibirán?",
+    "en": "When will they receive it?",
+    "alts": [
+     "When will they receive it?"
+    ],
+    "clip": "clips/tl1/18.mp3"
+   },
+   {
+    "n": 19,
+    "es": "Probablemente tendrá lugar aquí.",
+    "en": "It'll probably take place here.",
+    "alts": [
+     "It'll probably take place here."
+    ],
+    "clip": "clips/tl1/19.mp3"
+   },
+   {
+    "n": 20,
+    "es": "Las cosas cambiarán algún día.",
+    "en": "Things will change someday.",
+    "alts": [
+     "Things will change someday."
+    ],
+    "clip": "clips/tl1/20.mp3"
+   },
+   {
+    "n": 21,
+    "es": "Las cosas tienen que cambiar.",
+    "en": "Things have to change.",
+    "alts": [
+     "Things have to change."
+    ],
+    "clip": "clips/tl1/21.mp3"
+   },
+   {
+    "n": 22,
+    "es": "¿Cuándo tendrá lugar?",
+    "en": "When will it take place?",
+    "alts": [
+     "When will it take place?"
+    ],
+    "clip": "clips/tl1/22.mp3"
+   },
+   {
+    "n": 23,
+    "es": "¿Cuándo empezará la reunión?",
+    "en": "When will the meeting begin?",
+    "alts": [
+     "When will the meeting begin?"
+    ],
+    "clip": "clips/tl1/23.mp3"
+   },
+   {
+    "n": 24,
+    "es": "¿Cuándo terminará?",
+    "en": "When will it be over?",
+    "alts": [
+     "When will it be over?"
+    ],
+    "clip": "clips/tl1/24.mp3"
+   },
+   {
+    "n": 25,
+    "es": "¿Cuándo terminarás?",
+    "en": "When will you be through / be finished?",
+    "alts": [
+     "When will you be through?",
+     "When will you be finished?"
+    ],
+    "clip": "clips/tl1/25.mp3"
+   }
+  ]
+ },
+ {
+  "id": "tl2",
+  "titulo": "Translation list 2",
+  "carpeta": "02",
+  "audio": "02/Translation list 2.mpeg",
+  "items": [
+   {
+    "n": 1,
+    "es": "No pasará nada.",
+    "en": "Nothing will happen.",
+    "alts": [
+     "Nothing will happen."
+    ],
+    "clip": "clips/tl2/1.mp3"
+   },
+   {
+    "n": 2,
+    "es": "¿Cuánto tiempo estarán aquí?",
+    "en": "How long will they be here?",
+    "alts": [
+     "How long will they be here?"
+    ],
+    "clip": "clips/tl2/2.mp3"
+   },
+   {
+    "n": 3,
+    "es": "¿Dónde se alojarán?",
+    "en": "Where will they stay?",
+    "alts": [
+     "Where will they stay?"
+    ],
+    "clip": "clips/tl2/3.mp3"
+   },
+   {
+    "n": 4,
+    "es": "¿Quién les recogerá en el aeropuerto?",
+    "en": "Who will pick them up at the airport?",
+    "alts": [
+     "Who will pick them up at the airport?"
+    ],
+    "clip": "clips/tl2/4.mp3"
+   },
+   {
+    "n": 5,
+    "es": "¿Quién les traerá aquí cada día?",
+    "en": "Who will bring them here every day?",
+    "alts": [
+     "Who will bring them here every day?"
+    ],
+    "clip": "clips/tl2/5.mp3"
+   },
+   {
+    "n": 6,
+    "es": "¿Adónde les llevaremos el domingo?",
+    "en": "Where will we take them on Sunday?",
+    "alts": [
+     "Where will we take them on Sunday?"
+    ],
+    "clip": "clips/tl2/6.mp3"
+   },
+   {
+    "n": 7,
+    "es": "¿Qué haremos si no les gusta la comida?",
+    "en": "What will we do if they don't like the food?",
+    "alts": [
+     "What will we do if they don't like the food?"
+    ],
+    "clip": "clips/tl2/7.mp3"
+   },
+   {
+    "n": 8,
+    "es": "¿Cuánto dinero necesitarán?",
+    "en": "How much money will they need?",
+    "alts": [
+     "How much money will they need?"
+    ],
+    "clip": "clips/tl2/8.mp3"
+   },
+   {
+    "n": 9,
+    "es": "No te preocupes; yo lo haré.",
+    "en": "Don't worry; I'll do it.",
+    "alts": [
+     "Don't worry; I'll do it."
+    ],
+    "clip": "clips/tl2/9.mp3"
+   },
+   {
+    "n": 10,
+    "es": "¿Por qué lo quieres hacer tú?",
+    "en": "Why do you want to do it?",
+    "alts": [
+     "Why do you want to do it?"
+    ],
+    "clip": "clips/tl2/10.mp3"
+   },
+   {
+    "n": 11,
+    "es": "Porque soy el único que sabe hacerlo.",
+    "en": "Because I'm the only one who knows how to do it.",
+    "alts": [
+     "Because I'm the only one who knows how to do it."
+    ],
+    "clip": "clips/tl2/11.mp3"
+   },
+   {
+    "n": 12,
+    "es": "¿Sabes hacerlo de verdad?",
+    "en": "Do you really know how to do it?",
+    "alts": [
+     "Do you really know how to do it?"
+    ],
+    "clip": "clips/tl2/12.mp3"
+   },
+   {
+    "n": 13,
+    "es": "Nadie sabe más que yo.",
+    "en": "Nobody knows more than I do / me.",
+    "alts": [
+     "Nobody knows more than I do.",
+     "Nobody knows more than me."
+    ],
+    "clip": "clips/tl2/13.mp3"
+   },
+   {
+    "n": 14,
+    "es": "¿Cuándo vas a hacerlo?",
+    "en": "When are you going to do it?",
+    "alts": [
+     "When are you going to do it?"
+    ],
+    "clip": "clips/tl2/14.mp3"
+   },
+   {
+    "n": 15,
+    "es": "Lo haré cuando me dejen.",
+    "en": "I'll do it when they let me.",
+    "alts": [
+     "I'll do it when they let me."
+    ],
+    "clip": "clips/tl2/15.mp3"
+   },
+   {
+    "n": 16,
+    "es": "¿Cuándo crees que te dejarán?",
+    "en": "When do you think they'll let you?",
+    "alts": [
+     "When do you think they'll let you?"
+    ],
+    "clip": "clips/tl2/16.mp3"
+   },
+   {
+    "n": 17,
+    "es": "Me dejarán hacerlo esta noche.",
+    "en": "They'll let me do it tonight.",
+    "alts": [
+     "They'll let me do it tonight."
+    ],
+    "clip": "clips/tl2/17.mp3"
+   },
+   {
+    "n": 18,
+    "es": "¿Puedes decirme lo que vas a hacer?",
+    "en": "Can you tell me what you're going to do?",
+    "alts": [
+     "Can you tell me what you're going to do?"
+    ],
+    "clip": "clips/tl2/18.mp3"
+   },
+   {
+    "n": 19,
+    "es": "Es un secreto que debo guardar.",
+    "en": "It's a secret I must keep.",
+    "alts": [
+     "It's a secret I must keep."
+    ],
+    "clip": "clips/tl2/19.mp3"
+   },
+   {
+    "n": 20,
+    "es": "¿Qué pasará si alguien se entera?",
+    "en": "What will happen if someone finds out?",
+    "alts": [
+     "What will happen if someone finds out?"
+    ],
+    "clip": "clips/tl2/20.mp3"
+   },
+   {
+    "n": 21,
+    "es": "Prefiero no pensar en ello.",
+    "en": "I prefer not to think about it.",
+    "alts": [
+     "I prefer not to think about it."
+    ],
+    "clip": "clips/tl2/21.mp3"
+   },
+   {
+    "n": 22,
+    "es": "¿Qué pasará si te cogen?",
+    "en": "What will happen if they catch you?",
+    "alts": [
+     "What will happen if they catch you?"
+    ],
+    "clip": "clips/tl2/22.mp3"
+   },
+   {
+    "n": 23,
+    "es": "No me van a coger.",
+    "en": "They're not going to catch me.",
+    "alts": [
+     "They're not going to catch me."
+    ],
+    "clip": "clips/tl2/23.mp3"
+   },
+   {
+    "n": 24,
+    "es": "¿Qué harás si te ven?",
+    "en": "What will you do if they see you?",
+    "alts": [
+     "What will you do if they see you?"
+    ],
+    "clip": "clips/tl2/24.mp3"
+   },
+   {
+    "n": 25,
+    "es": "Deja de hacerme tantas preguntas.",
+    "en": "Stop asking me so many questions.",
+    "alts": [
+     "Stop asking me so many questions."
+    ],
+    "clip": "clips/tl2/25.mp3"
+   }
+  ]
+ },
+ {
+  "id": "tl3",
+  "titulo": "Translation list 3 · ¿Quién quiere hacerlo primero?",
+  "carpeta": "3_QUIEN QUIERE HACERLO PRIMERO",
+  "audio": "3_QUIEN QUIERE HACERLO PRIMERO/WhatsApp Audio 2026-11-25 at 12.14.20.mpeg",
+  "items": [
+   {
+    "n": 1,
+    "es": "¿Quién quiere hacerlo primero?",
+    "en": "Who wants to go first?",
+    "alts": [
+     "Who wants to go first?"
+    ],
+    "clip": "clips/tl3/1.mp3"
+   },
+   {
+    "n": 2,
+    "es": "Yo lo haré primero.",
+    "en": "I'll go first.",
+    "alts": [
+     "I'll go first."
+    ],
+    "clip": "clips/tl3/2.mp3"
+   },
+   {
+    "n": 3,
+    "es": "Tú no eres socio de este club.",
+    "en": "You're not a member of this club.",
+    "alts": [
+     "You're not a member of this club."
+    ],
+    "clip": "clips/tl3/3.mp3"
+   },
+   {
+    "n": 4,
+    "es": "¿Qué haces aquí?",
+    "en": "What are you doing here?",
+    "alts": [
+     "What are you doing here?"
+    ],
+    "clip": "clips/tl3/4.mp3"
+   },
+   {
+    "n": 5,
+    "es": "Quiero hacerme socio.",
+    "en": "I want to become a member.",
+    "alts": [
+     "I want to become a member."
+    ],
+    "clip": "clips/tl3/5.mp3"
+   },
+   {
+    "n": 6,
+    "es": "¿Conoces todas las reglas?",
+    "en": "Do you know all the rules?",
+    "alts": [
+     "Do you know all the rules?"
+    ],
+    "clip": "clips/tl3/6.mp3"
+   },
+   {
+    "n": 7,
+    "es": "Las aprenderé; no te preocupes.",
+    "en": "I'll learn them; don't worry.",
+    "alts": [
+     "I'll learn them; don't worry."
+    ],
+    "clip": "clips/tl3/7.mp3"
+   },
+   {
+    "n": 8,
+    "es": "¿Estás de acuerdo con nuestras normas?",
+    "en": "Do you agree with our rules?",
+    "alts": [
+     "Do you agree with our rules?"
+    ],
+    "clip": "clips/tl3/8.mp3"
+   },
+   {
+    "n": 9,
+    "es": "Prometo que las acataré.",
+    "en": "I promise that I'll obey them.",
+    "alts": [
+     "I promise that I'll obey them."
+    ],
+    "clip": "clips/tl3/9.mp3"
+   },
+   {
+    "n": 10,
+    "es": "Entonces puedes ser socio si eso es lo que quieres.",
+    "en": "Then you can be a member if that's what you want.",
+    "alts": [
+     "Then you can be a member if that's what you want."
+    ],
+    "clip": "clips/tl3/10.mp3"
+   },
+   {
+    "n": 11,
+    "es": "Tú sabes lo que quiero.",
+    "en": "You know what I want.",
+    "alts": [
+     "You know what I want."
+    ],
+    "clip": "clips/tl3/11.mp3"
+   },
+   {
+    "n": 12,
+    "es": "No sé nada acerca de ti.",
+    "en": "I don't know anything about you.",
+    "alts": [
+     "I don't know anything about you."
+    ],
+    "clip": "clips/tl3/12.mp3"
+   },
+   {
+    "n": 13,
+    "es": "Aprenderás muchas cosas muy pronto.",
+    "en": "You'll learn a lot of things very soon.",
+    "alts": [
+     "You'll learn a lot of things very soon."
+    ],
+    "clip": "clips/tl3/13.mp3"
+   },
+   {
+    "n": 14,
+    "es": "No hay nada que tú me puedas enseñar.",
+    "en": "There's nothing you can teach me.",
+    "alts": [
+     "There's nothing you can teach me."
+    ],
+    "clip": "clips/tl3/14.mp3"
+   },
+   {
+    "n": 15,
+    "es": "Tal vez no, pero ya veremos.",
+    "en": "Maybe not, but we'll see.",
+    "alts": [
+     "Maybe not, but we'll see."
+    ],
+    "clip": "clips/tl3/15.mp3"
+   },
+   {
+    "n": 16,
+    "es": "¿Cuánto tiempo dura la clase?",
+    "en": "How long does the class last?",
+    "alts": [
+     "How long does the class last?"
+    ],
+    "clip": "clips/tl3/16.mp3"
+   },
+   {
+    "n": 17,
+    "es": "Dura hasta la hora de comer.",
+    "en": "It lasts until lunch time.",
+    "alts": [
+     "It lasts until lunch time."
+    ],
+    "clip": "clips/tl3/17.mp3"
+   },
+   {
+    "n": 18,
+    "es": "¿Por qué dura tanto tiempo?",
+    "en": "Why does it last so long?",
+    "alts": [
+     "Why does it last so long?"
+    ],
+    "clip": "clips/tl3/18.mp3"
+   },
+   {
+    "n": 19,
+    "es": "Porque las clases de danza siempre duran mucho tiempo.",
+    "en": "Because dance classes always last a long time.",
+    "alts": [
+     "Because dance classes always last a long time."
+    ],
+    "clip": "clips/tl3/19.mp3"
+   },
+   {
+    "n": 20,
+    "es": "¿Te gusta la clase?",
+    "en": "Do you like the class?",
+    "alts": [
+     "Do you like the class?"
+    ],
+    "clip": "clips/tl3/20.mp3"
+   },
+   {
+    "n": 21,
+    "es": "Me gusta más que ninguna otra cosa.",
+    "en": "I like it more than anything else.",
+    "alts": [
+     "I like it more than anything else."
+    ],
+    "clip": "clips/tl3/21.mp3"
+   },
+   {
+    "n": 22,
+    "es": "¿Por qué te gusta tanto?",
+    "en": "Why do you like it so much?",
+    "alts": [
+     "Why do you like it so much?"
+    ],
+    "clip": "clips/tl3/22.mp3"
+   },
+   {
+    "n": 23,
+    "es": "Porque soy uno de los mejores.",
+    "en": "Because I'm one of the best.",
+    "alts": [
+     "Because I'm one of the best."
+    ],
+    "clip": "clips/tl3/23.mp3"
+   },
+   {
+    "n": 24,
+    "es": "No lo haré.",
+    "en": "I won't do it.",
+    "alts": [
+     "I won't do it."
+    ],
+    "clip": "clips/tl3/24.mp3"
+   },
+   {
+    "n": 25,
+    "es": "No te llevarán si no se lo pides.",
+    "en": "They won't take you if you don't ask them.",
+    "alts": [
+     "They won't take you if you don't ask them."
+    ],
+    "clip": "clips/tl3/25.mp3"
+   }
+  ]
+ },
+ {
+  "id": "get13",
+  "titulo": "List 13 · Get",
+  "carpeta": "13_GET",
+  "audio": "13_GET/WhatsApp Audio 2026-07-30 at 11.19.30.mpeg",
+  "items": [
+   {
+    "n": 1,
+    "es": "Me estoy cansando de hacer listas.",
+    "en": "I'm getting tired of making lists.",
+    "alts": [
+     "I'm getting tired of making lists."
+    ],
+    "clip": "clips/get13/1.mp3"
+   },
+   {
+    "n": 2,
+    "es": "Me estoy acostumbrando a ello.",
+    "en": "I'm getting used to it.",
+    "alts": [
+     "I'm getting used to it."
+    ],
+    "clip": "clips/get13/2.mp3"
+   },
+   {
+    "n": 3,
+    "es": "Me voy a casar pronto.",
+    "en": "I'm going to get married soon.",
+    "alts": [
+     "I'm going to get married soon."
+    ],
+    "clip": "clips/get13/3.mp3"
+   },
+   {
+    "n": 4,
+    "es": "Bájate del coche.",
+    "en": "Get out of the car.",
+    "alts": [
+     "Get out of the car."
+    ],
+    "clip": "clips/get13/4.mp3"
+   },
+   {
+    "n": 5,
+    "es": "Bájate del autobús.",
+    "en": "Get off the bus.",
+    "alts": [
+     "Get off the bus."
+    ],
+    "clip": "clips/get13/5.mp3"
+   },
+   {
+    "n": 6,
+    "es": "Súbete al autobús.",
+    "en": "Get on the bus.",
+    "alts": [
+     "Get on the bus."
+    ],
+    "clip": "clips/get13/6.mp3"
+   },
+   {
+    "n": 7,
+    "es": "Súbete al coche.",
+    "en": "Get in the car.",
+    "alts": [
+     "Get into the car.",
+     "Get in the car."
+    ],
+    "clip": "clips/get13/7.mp3"
+   },
+   {
+    "n": 8,
+    "es": "Enfermé durante el viaje.",
+    "en": "I got sick during the trip.",
+    "alts": [
+     "I got ill during the trip.",
+     "I got sick during the trip."
+    ],
+    "clip": "clips/get13/8.mp3"
+   },
+   {
+    "n": 9,
+    "es": "Llegué de vuelta anoche.",
+    "en": "I got back last night.",
+    "alts": [
+     "I got back last night."
+    ],
+    "clip": "clips/get13/9.mp3"
+   },
+   {
+    "n": 10,
+    "es": "Me levanté temprano.",
+    "en": "I got up early.",
+    "alts": [
+     "I got up early."
+    ],
+    "clip": "clips/get13/10.mp3"
+   },
+   {
+    "n": 11,
+    "es": "Él se desanimó.",
+    "en": "He got discouraged.",
+    "alts": [
+     "He got discouraged."
+    ],
+    "clip": "clips/get13/11.mp3"
+   },
+   {
+    "n": 12,
+    "es": "Oscurece pronto en invierno.",
+    "en": "It gets dark early in the winter.",
+    "alts": [
+     "It gets dark early in the winter."
+    ],
+    "clip": "clips/get13/12.mp3"
+   },
+   {
+    "n": 13,
+    "es": "El agua se pone caliente si la hierves.",
+    "en": "Water gets hot if you boil it.",
+    "alts": [
+     "Water gets hot if you boil it."
+    ],
+    "clip": "clips/get13/13.mp3"
+   },
+   {
+    "n": 14,
+    "es": "No te enfades.",
+    "en": "Don't get angry.",
+    "alts": [
+     "Don't get angry."
+    ],
+    "clip": "clips/get13/14.mp3"
+   },
+   {
+    "n": 15,
+    "es": "No te pongas triste.",
+    "en": "Don't get sad.",
+    "alts": [
+     "Don't get sad."
+    ],
+    "clip": "clips/get13/15.mp3"
+   },
+   {
+    "n": 16,
+    "es": "Me perdí en esa parte de la ciudad.",
+    "en": "I got lost in that part of the city.",
+    "alts": [
+     "I got lost in that part of the city."
+    ],
+    "clip": "clips/get13/16.mp3"
+   },
+   {
+    "n": 17,
+    "es": "Se vistieron para la fiesta.",
+    "en": "They got dressed for the party.",
+    "alts": [
+     "They got dressed for the party."
+    ],
+    "clip": "clips/get13/17.mp3"
+   },
+   {
+    "n": 18,
+    "es": "Se está nublando.",
+    "en": "It's getting cloudy.",
+    "alts": [
+     "It's getting cloudy."
+    ],
+    "clip": "clips/get13/18.mp3"
+   },
+   {
+    "n": 19,
+    "es": "Si sales ahora, te mojarás.",
+    "en": "If you go out now, you'll get wet.",
+    "alts": [
+     "If you go out now, you'll get wet."
+    ],
+    "clip": "clips/get13/19.mp3"
+   },
+   {
+    "n": 20,
+    "es": "Tu salud está empeorando.",
+    "en": "Your health is getting worse.",
+    "alts": [
+     "Your health is getting worse."
+    ],
+    "clip": "clips/get13/20.mp3"
+   },
+   {
+    "n": 21,
+    "es": "Tu inglés está mejorando.",
+    "en": "Your English is getting better.",
+    "alts": [
+     "Your English is getting better."
+    ],
+    "clip": "clips/get13/21.mp3"
+   },
+   {
+    "n": 22,
+    "es": "Llegué a casa muy tarde.",
+    "en": "I got home very late.",
+    "alts": [
+     "I got home very late."
+    ],
+    "clip": "clips/get13/22.mp3"
+   },
+   {
+    "n": 23,
+    "es": "El perro se soltó.",
+    "en": "The dog got loose.",
+    "alts": [
+     "The dog got loose."
+    ],
+    "clip": "clips/get13/23.mp3"
+   },
+   {
+    "n": 24,
+    "es": "Las cosas se están poniendo difíciles.",
+    "en": "Things are getting difficult.",
+    "alts": [
+     "Things are getting difficult."
+    ],
+    "clip": "clips/get13/24.mp3"
+   },
+   {
+    "n": 25,
+    "es": "Se llevan muy bien.",
+    "en": "They get along very well.",
+    "alts": [
+     "They get along very well."
+    ],
+    "clip": "clips/get13/25.mp3"
+   }
+  ]
+ },
+ {
+  "id": "get14",
+  "titulo": "List 14 · Ya superarás la enfermedad (get)",
+  "carpeta": "SUPERARÁS LA ENFERMEDAD",
+  "audio": "SUPERARÁS LA ENFERMEDAD/WhatsApp Audio 2026-08-18 at 12.36.24.mpeg",
+  "items": [
+   {
+    "n": 1,
+    "es": "Ya superarás la enfermedad.",
+    "en": "You'll get over the illness.",
+    "alts": [
+     "You'll get over the illness."
+    ],
+    "clip": "clips/get14/1.mp3"
+   },
+   {
+    "n": 2,
+    "es": "Él se puso bien rápidamente.",
+    "en": "He got well quickly.",
+    "alts": [
+     "He got well quickly."
+    ],
+    "clip": "clips/get14/2.mp3"
+   },
+   {
+    "n": 3,
+    "es": "Estoy engordando.",
+    "en": "I'm getting fat.",
+    "alts": [
+     "I'm getting fat."
+    ],
+    "clip": "clips/get14/3.mp3"
+   },
+   {
+    "n": 4,
+    "es": "Me irrité cuando lo oí.",
+    "en": "I got irritated when I heard it.",
+    "alts": [
+     "I got irritated when I heard it."
+    ],
+    "clip": "clips/get14/4.mp3"
+   },
+   {
+    "n": 5,
+    "es": "Llegaron al aeropuerto de noche.",
+    "en": "They got to the airport at night.",
+    "alts": [
+     "They got to the airport at night."
+    ],
+    "clip": "clips/get14/5.mp3"
+   },
+   {
+    "n": 6,
+    "es": "Reunámonos todos en el bar.",
+    "en": "Let's all get together in the bar.",
+    "alts": [
+     "Let's all get together in the bar."
+    ],
+    "clip": "clips/get14/6.mp3"
+   },
+   {
+    "n": 7,
+    "es": "Puedo apañarme con mi inglés.",
+    "en": "I can get by with my English.",
+    "alts": [
+     "I can get by with my English."
+    ],
+    "clip": "clips/get14/7.mp3"
+   },
+   {
+    "n": 8,
+    "es": "Él sabe lo suficiente para salir del paso.",
+    "en": "He knows enough to get by.",
+    "alts": [
+     "He knows enough to get by."
+    ],
+    "clip": "clips/get14/8.mp3"
+   },
+   {
+    "n": 9,
+    "es": "¿Puedes conseguirme un lápiz?",
+    "en": "Can you get me a pencil?",
+    "alts": [
+     "Can you get me a pencil?"
+    ],
+    "clip": "clips/get14/9.mp3"
+   },
+   {
+    "n": 10,
+    "es": "Quiero alejarme del ruido.",
+    "en": "I want to get away from the noise.",
+    "alts": [
+     "I want to get away from the noise."
+    ],
+    "clip": "clips/get14/10.mp3"
+   },
+   {
+    "n": 11,
+    "es": "¿Cuándo recibiste mi carta?",
+    "en": "When did you get my letter?",
+    "alts": [
+     "When did you get my letter?"
+    ],
+    "clip": "clips/get14/11.mp3"
+   },
+   {
+    "n": 12,
+    "es": "¿Puedes conseguir que vengan aquí?",
+    "en": "Can you get them to come here?",
+    "alts": [
+     "Can you get them to come here?"
+    ],
+    "clip": "clips/get14/12.mp3"
+   },
+   {
+    "n": 13,
+    "es": "Tengo un secreto.",
+    "en": "I have a secret.",
+    "alts": [
+     "I have a secret."
+    ],
+    "clip": "clips/get14/13.mp3"
+   },
+   {
+    "n": 14,
+    "es": "Iré a por el libro.",
+    "en": "I'll go (and) get the book.",
+    "alts": [
+     "I'll go get the book.",
+     "I'll go and get the book."
+    ],
+    "clip": "clips/get14/14.mp3"
+   },
+   {
+    "n": 15,
+    "es": "No pude contactar con él por teléfono.",
+    "en": "I couldn't get through to him.",
+    "alts": [
+     "I couldn't get through to him."
+    ],
+    "clip": "clips/get14/15.mp3"
+   },
+   {
+    "n": 16,
+    "es": "Tenemos que hacer llegar esto a Correos.",
+    "en": "We have to get this to the post office.",
+    "alts": [
+     "We have to get this to the post office."
+    ],
+    "clip": "clips/get14/16.mp3"
+   },
+   {
+    "n": 17,
+    "es": "Seré despedido si hago eso.",
+    "en": "I'll get fired if I do that.",
+    "alts": [
+     "I'll get fired if I do that."
+    ],
+    "clip": "clips/get14/17.mp3"
+   },
+   {
+    "n": 18,
+    "es": "Ponte en contacto conmigo lo antes posible.",
+    "en": "Get in touch with me as soon as possible.",
+    "alts": [
+     "Get in touch with me as soon as possible."
+    ],
+    "clip": "clips/get14/18.mp3"
+   },
+   {
+    "n": 19,
+    "es": "Estoy envejeciendo.",
+    "en": "I'm getting old.",
+    "alts": [
+     "I'm getting old."
+    ],
+    "clip": "clips/get14/19.mp3"
+   },
+   {
+    "n": 20,
+    "es": "Tardo mucho en prepararme para el trabajo cada mañana.",
+    "en": "It takes me a long time to get ready for work every morning.",
+    "alts": [
+     "It takes me a long time to get ready for work every morning."
+    ],
+    "clip": "clips/get14/20.mp3"
+   },
+   {
+    "n": 21,
+    "es": "Este suelo se ensucia fácilmente.",
+    "en": "This floor gets dirty easily.",
+    "alts": [
+     "This floor gets dirty easily."
+    ],
+    "clip": "clips/get14/21.mp3"
+   },
+   {
+    "n": 22,
+    "es": "Se enfriará si lo metes en la nevera.",
+    "en": "It'll get cold if you put it in the refrigerator.",
+    "alts": [
+     "It'll get cold if you put it in the refrigerator."
+    ],
+    "clip": "clips/get14/22.mp3"
+   },
+   {
+    "n": 23,
+    "es": "¡Lo hemos conseguido!",
+    "en": "We did it!",
+    "alts": [
+     "We did it!"
+    ],
+    "clip": "clips/get14/23.mp3"
+   },
+   {
+    "n": 24,
+    "es": "La situación se hizo violenta.",
+    "en": "The situation got embarrassing.",
+    "alts": [
+     "The situation got embarrassing."
+    ],
+    "clip": "clips/get14/24.mp3"
+   },
+   {
+    "n": 25,
+    "es": "Mi hijo consiguió buenas notas.",
+    "en": "My son got good grades / marks.",
+    "alts": [
+     "My son got good grades.",
+     "My son got good marks."
+    ],
+    "clip": "clips/get14/25.mp3"
+   }
+  ]
+ },
+ {
+  "id": "asisto",
+  "titulo": "Asisto a muchas reuniones",
+  "carpeta": "21_ASISTO A MUCHAS REUNIONES",
+  "audio": "21_ASISTO A MUCHAS REUNIONES/WhatsApp Audio 2026-10-29 at 21.43.18.mpeg",
+  "items": [
+   {
+    "n": 1,
+    "es": "Asisto a muchas reuniones.",
+    "en": "I attend a lot of meetings.",
+    "alts": [
+     "I attend a lot of meetings."
+    ],
+    "clip": "clips/asisto/1.mp3"
+   },
+   {
+    "n": 2,
+    "es": "Voy a asistir a una mañana.",
+    "en": "I'm going to attend one tomorrow.",
+    "alts": [
+     "I'm going to attend one tomorrow."
+    ],
+    "clip": "clips/asisto/2.mp3"
+   },
+   {
+    "n": 3,
+    "es": "¿Qué vas a hacer?",
+    "en": "What are you going to do?",
+    "alts": [
+     "What are you going to do?"
+    ],
+    "clip": "clips/asisto/3.mp3"
+   },
+   {
+    "n": 4,
+    "es": "No voy a contestar a eso.",
+    "en": "I'm not going to answer that.",
+    "alts": [
+     "I'm not going to answer that."
+    ],
+    "clip": "clips/asisto/4.mp3"
+   },
+   {
+    "n": 5,
+    "es": "Vienen aquí bastante a menudo.",
+    "en": "They come here quite often.",
+    "alts": [
+     "They come here quite often."
+    ],
+    "clip": "clips/asisto/5.mp3"
+   },
+   {
+    "n": 6,
+    "es": "Siempre hago un esfuerzo.",
+    "en": "I always make an effort.",
+    "alts": [
+     "I always make an effort."
+    ],
+    "clip": "clips/asisto/6.mp3"
+   },
+   {
+    "n": 7,
+    "es": "Pienso darte un trabajo.",
+    "en": "I'm planning to give you a job.",
+    "alts": [
+     "I'm planning to give you a job."
+    ],
+    "clip": "clips/asisto/7.mp3"
+   },
+   {
+    "n": 8,
+    "es": "¿Por qué quieres hacer eso?",
+    "en": "Why do you want to do that?",
+    "alts": [
+     "Why do you want to do that?"
+    ],
+    "clip": "clips/asisto/8.mp3"
+   },
+   {
+    "n": 9,
+    "es": "No sé todavía.",
+    "en": "I don't know yet.",
+    "alts": [
+     "I don't know yet."
+    ],
+    "clip": "clips/asisto/9.mp3"
+   },
+   {
+    "n": 10,
+    "es": "Todavía estoy pensando en ello.",
+    "en": "I'm still thinking about it.",
+    "alts": [
+     "I'm still thinking about it."
+    ],
+    "clip": "clips/asisto/10.mp3"
+   },
+   {
+    "n": 11,
+    "es": "No esperes demasiado.",
+    "en": "Don't wait too long.",
+    "alts": [
+     "Don't wait too long."
+    ],
+    "clip": "clips/asisto/11.mp3"
+   },
+   {
+    "n": 12,
+    "es": "No te preocupes.",
+    "en": "Don't worry.",
+    "alts": [
+     "Don't worry."
+    ],
+    "clip": "clips/asisto/12.mp3"
+   },
+   {
+    "n": 13,
+    "es": "Te preocupas demasiado.",
+    "en": "You worry too much.",
+    "alts": [
+     "You worry too much."
+    ],
+    "clip": "clips/asisto/13.mp3"
+   },
+   {
+    "n": 14,
+    "es": "¿Por qué te preocupas tanto?",
+    "en": "Why do you worry so much?",
+    "alts": [
+     "Why do you worry so much?"
+    ],
+    "clip": "clips/asisto/14.mp3"
+   },
+   {
+    "n": 15,
+    "es": "Él camina como un mono.",
+    "en": "He walks like a monkey.",
+    "alts": [
+     "He walks like a monkey."
+    ],
+    "clip": "clips/asisto/15.mp3"
+   },
+   {
+    "n": 16,
+    "es": "Habla como un loro.",
+    "en": "He talks like a parrot.",
+    "alts": [
+     "He talks like a parrot."
+    ],
+    "clip": "clips/asisto/16.mp3"
+   },
+   {
+    "n": 17,
+    "es": "Trabaja mucho.",
+    "en": "He works hard / a lot.",
+    "alts": [
+     "He works hard.",
+     "He works a lot."
+    ],
+    "clip": "clips/asisto/17.mp3"
+   },
+   {
+    "n": 18,
+    "es": "Le gusta trabajar mucho.",
+    "en": "He likes to work hard.",
+    "alts": [
+     "He likes to work hard."
+    ],
+    "clip": "clips/asisto/18.mp3"
+   },
+   {
+    "n": 19,
+    "es": "Hace muchos trabajos importantes.",
+    "en": "He does a lot of important jobs.",
+    "alts": [
+     "He does a lot of important jobs."
+    ],
+    "clip": "clips/asisto/19.mp3"
+   },
+   {
+    "n": 20,
+    "es": "Se pone enfermo cuando me ve.",
+    "en": "He gets sick / ill when he sees me.",
+    "alts": [
+     "He gets sick when he sees me.",
+     "He gets ill when he sees me."
+    ],
+    "clip": "clips/asisto/20.mp3"
+   },
+   {
+    "n": 21,
+    "es": "Pierde el control de sí mismo.",
+    "en": "He loses control of himself.",
+    "alts": [
+     "He loses control of himself."
+    ],
+    "clip": "clips/asisto/21.mp3"
+   },
+   {
+    "n": 22,
+    "es": "Toma demasiadas medicinas.",
+    "en": "He takes too much medicine.",
+    "alts": [
+     "He takes too much medicine."
+    ],
+    "clip": "clips/asisto/22.mp3"
+   },
+   {
+    "n": 23,
+    "es": "Se le olvidan citas importantes.",
+    "en": "He forgets important appointments.",
+    "alts": [
+     "He forgets important appointments."
+    ],
+    "clip": "clips/asisto/23.mp3"
+   },
+   {
+    "n": 24,
+    "es": "Lee mucho pero aprende muy poco.",
+    "en": "He reads a lot but learns very little.",
+    "alts": [
+     "He reads a lot but learns very little."
+    ],
+    "clip": "clips/asisto/24.mp3"
+   },
+   {
+    "n": 25,
+    "es": "Enseña griego por las noches.",
+    "en": "He teaches Greek at night.",
+    "alts": [
+     "He teaches Greek at night."
+    ],
+    "clip": "clips/asisto/25.mp3"
+   }
+  ]
+ },
+ {
+  "id": "inonat",
+  "titulo": "Prepositions of time: in, on & at",
+  "carpeta": "20_IN_ON_AT",
+  "audio": "20_IN_ON_AT/WhatsApp Audio 2026-04-17 at 19.35.22.mpeg",
+  "items": [
+   {
+    "n": 1,
+    "es": "Tengo tres reuniones el martes.",
+    "en": "I have three meetings on Tuesday.",
+    "alts": [
+     "I have three meetings on Tuesday."
+    ],
+    "clip": "clips/inonat/1.mp3"
+   },
+   {
+    "n": 2,
+    "es": "Siempre llueve en abril.",
+    "en": "It always rains in April.",
+    "alts": [
+     "It always rains in April."
+    ],
+    "clip": "clips/inonat/2.mp3"
+   },
+   {
+    "n": 3,
+    "es": "Estaré allí a las cinco y media.",
+    "en": "I'll be there at half past five.",
+    "alts": [
+     "I'll be there at half past five."
+    ],
+    "clip": "clips/inonat/3.mp3"
+   },
+   {
+    "n": 4,
+    "es": "Ella se graduará en 2025.",
+    "en": "She'll graduate in 2025.",
+    "alts": [
+     "She'll graduate in 2025."
+    ],
+    "clip": "clips/inonat/4.mp3"
+   },
+   {
+    "n": 5,
+    "es": "La fiesta es el 4 de mayo.",
+    "en": "The party is on the 4th of May.",
+    "alts": [
+     "The party is on the 4th of May."
+    ],
+    "clip": "clips/inonat/5.mp3"
+   },
+   {
+    "n": 6,
+    "es": "La cita es a las 11:00.",
+    "en": "The appointment is at 11 o'clock.",
+    "alts": [
+     "The appointment is at 11 o'clock."
+    ],
+    "clip": "clips/inonat/6.mp3"
+   },
+   {
+    "n": 7,
+    "es": "Hace mucho frío aquí en noviembre.",
+    "en": "It's very cold here in November.",
+    "alts": [
+     "It's very cold here in November."
+    ],
+    "clip": "clips/inonat/7.mp3"
+   },
+   {
+    "n": 8,
+    "es": "Voy al gimnasio los lunes.",
+    "en": "I go to the gym on Mondays.",
+    "alts": [
+     "I go to the gym on Mondays."
+    ],
+    "clip": "clips/inonat/8.mp3"
+   },
+   {
+    "n": 9,
+    "es": "Vamos a abrir tres nuevas oficinas en 2023.",
+    "en": "We're going to open three new offices in 2023.",
+    "alts": [
+     "We're going to open three new offices in 2023."
+    ],
+    "clip": "clips/inonat/9.mp3"
+   },
+   {
+    "n": 10,
+    "es": "¡Te veo el jueves!",
+    "en": "See you on Thursday!",
+    "alts": [
+     "See you on Thursday!"
+    ],
+    "clip": "clips/inonat/10.mp3"
+   },
+   {
+    "n": 11,
+    "es": "Mi cumpleaños es el 28 de marzo.",
+    "en": "My birthday is on the 28th of March.",
+    "alts": [
+     "My birthday is on the 28th of March."
+    ],
+    "clip": "clips/inonat/11.mp3"
+   },
+   {
+    "n": 12,
+    "es": "Hace mucho sol allí en primavera.",
+    "en": "It's very sunny there in (the) spring.",
+    "alts": [
+     "It's very sunny there in the spring.",
+     "It's very sunny there in spring."
+    ],
+    "clip": "clips/inonat/12.mp3"
+   },
+   {
+    "n": 13,
+    "es": "Los Juegos Olímpicos tendrán lugar en 2024.",
+    "en": "The Olympic Games will take place in 2024.",
+    "alts": [
+     "The Olympic Games will take place in 2024."
+    ],
+    "clip": "clips/inonat/13.mp3"
+   },
+   {
+    "n": 14,
+    "es": "Nochevieja es el 31 de diciembre.",
+    "en": "New Year's Eve is on the 31st of December.",
+    "alts": [
+     "New Year's Eve is on the 31st of December."
+    ],
+    "clip": "clips/inonat/14.mp3"
+   },
+   {
+    "n": 15,
+    "es": "No trabajo los viernes.",
+    "en": "I don't work on Fridays.",
+    "alts": [
+     "I don't work on Fridays."
+    ],
+    "clip": "clips/inonat/15.mp3"
+   },
+   {
+    "n": 16,
+    "es": "¿Vas a visitarnos en julio o agosto?",
+    "en": "Are you going to visit us in July or August?",
+    "alts": [
+     "Are you going to visit us in July or August?"
+    ],
+    "clip": "clips/inonat/16.mp3"
+   },
+   {
+    "n": 17,
+    "es": "Tengo una cita médica a las nueve menos cuarto.",
+    "en": "I have a doctor's appointment at (a) quarter to nine.",
+    "alts": [
+     "I have a doctor's appointment at a quarter to nine.",
+     "I have a doctor's appointment at quarter to nine."
+    ],
+    "clip": "clips/inonat/17.mp3"
+   },
+   {
+    "n": 18,
+    "es": "Llegaré a casa a las ocho y cuarto.",
+    "en": "I'll get home at (a) quarter past eight.",
+    "alts": [
+     "I'll get home at a quarter past eight.",
+     "I'll get home at quarter past eight."
+    ],
+    "clip": "clips/inonat/18.mp3"
+   },
+   {
+    "n": 19,
+    "es": "Nuestro aniversario de boda es el 14 de junio.",
+    "en": "Our wedding anniversary is on the 14th of June.",
+    "alts": [
+     "Our wedding anniversary is on the 14th of June."
+    ],
+    "clip": "clips/inonat/19.mp3"
+   },
+   {
+    "n": 20,
+    "es": "Solemos irnos de vacaciones en otoño.",
+    "en": "We usually go on holiday in (the) autumn.",
+    "alts": [
+     "We usually go on holiday in the autumn.",
+     "We usually go on holiday in autumn."
+    ],
+    "clip": "clips/inonat/20.mp3"
+   },
+   {
+    "n": "A",
+    "es": "La conferencia tendrá lugar en 2026.",
+    "en": "The conference will take place in 2026.",
+    "alts": [
+     "The conference will take place in 2026.",
+     "The conference will take place in twenty twenty-six."
+    ],
+    "clip": "clips/inonat/A.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "B",
+    "es": "¡Te veo el miércoles!",
+    "en": "See you on Wednesday.",
+    "alts": [
+     "See you on Wednesday."
+    ],
+    "clip": "clips/inonat/B.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "C",
+    "es": "La película empieza a las diez menos cuarto.",
+    "en": "The film starts at quarter to ten.",
+    "alts": [
+     "The film starts at quarter to ten."
+    ],
+    "clip": "clips/inonat/C.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "D",
+    "es": "-¿Su cumpleaños (de él) es en julio? -Sí, es el 31 de julio.",
+    "en": "Is his birthday in July? Yes, it's on the 31st of July.",
+    "alts": [
+     "Is his birthday in July? Yes, it's on the 31st of July."
+    ],
+    "clip": "clips/inonat/D.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "E",
+    "es": "Hace mucho frío aquí en invierno.",
+    "en": "It's very cold here in winter.",
+    "alts": [
+     "It's very cold here in winter."
+    ],
+    "clip": "clips/inonat/E.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "F",
+    "es": "Llegarán a casa a las tres y media.",
+    "en": "They'll get home at half past three.",
+    "alts": [
+     "They'll get home at half past three."
+    ],
+    "clip": "clips/inonat/F.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "G",
+    "es": "No suelo irme de vacaciones en otoño.",
+    "en": "I don't usually go on holiday in autumn.",
+    "alts": [
+     "I don't usually go on holiday in autumn."
+    ],
+    "clip": "clips/inonat/G.mp3",
+    "del_audio": true
+   }
+  ]
+ },
+ {
+  "id": "getsb",
+  "titulo": "To get someone to do something",
+  "carpeta": "20_TO GET SB TO DO STH",
+  "audio": "20_TO GET SB TO DO STH/WhatsApp Audio 2026-05-01 at 13.48.13.mpeg",
+  "items": [
+   {
+    "n": 1,
+    "es": "Conseguí que mi hermano hiciera mis deberes.",
+    "en": "I got my brother to do my homework.",
+    "alts": [
+     "I got my brother to do my homework."
+    ],
+    "clip": "clips/getsb/1.mp3"
+   },
+   {
+    "n": 2,
+    "es": "Ella consiguió que sus padres le compraran un portátil.",
+    "en": "She got her parents to buy her a laptop.",
+    "alts": [
+     "She got her parents to buy her a laptop."
+    ],
+    "clip": "clips/getsb/2.mp3"
+   },
+   {
+    "n": 3,
+    "es": "El ayuntamiento consiguió que la empresa de limpieza se ocupara de la basura.",
+    "en": "The local council got the cleaning company to handle the rubbish.",
+    "alts": [
+     "The local council got the cleaning company to handle the rubbish."
+    ],
+    "clip": "clips/getsb/3.mp3"
+   },
+   {
+    "n": 4,
+    "es": "¿Conseguiste que Danny te mandara los documentos?",
+    "en": "Did you get Danny to send you the documents?",
+    "alts": [
+     "Did you get Danny to send you the documents?"
+    ],
+    "clip": "clips/getsb/4.mp3"
+   },
+   {
+    "n": 5,
+    "es": "¿Conseguiste que tu hermana te prestara el dinero?",
+    "en": "Did you get your sister to lend you the money?",
+    "alts": [
+     "Did you get your sister to lend you the money?"
+    ],
+    "clip": "clips/getsb/5.mp3"
+   },
+   {
+    "n": 6,
+    "es": "Finalmente conseguí que Brian me llevara al aeropuerto.",
+    "en": "I eventually got Brian to drive me to the airport.",
+    "alts": [
+     "I eventually got Brian to drive me to the airport."
+    ],
+    "clip": "clips/getsb/6.mp3"
+   },
+   {
+    "n": 7,
+    "es": "Si consigues que acepten la oferta, mereces una subida de sueldo.",
+    "en": "If you get them to accept the offer, you deserve a raise.",
+    "alts": [
+     "If you get them to accept the offer, you deserve a raise."
+    ],
+    "clip": "clips/getsb/7.mp3"
+   },
+   {
+    "n": 8,
+    "es": "Conseguí que ella cambiara de opinión.",
+    "en": "I got her to change her mind.",
+    "alts": [
+     "I got her to change her mind."
+    ],
+    "clip": "clips/getsb/8.mp3"
+   },
+   {
+    "n": 9,
+    "es": "¿Cómo conseguiste que él cambiara de opinión?",
+    "en": "How did you get him to change his mind?",
+    "alts": [
+     "How did you get him to change his mind?"
+    ],
+    "clip": "clips/getsb/9.mp3"
+   },
+   {
+    "n": 10,
+    "es": "Conseguí que los niños fregaran los platos al final.",
+    "en": "I got the kids to do the washing-up in the end.",
+    "alts": [
+     "I got the kids to do the washing-up in the end."
+    ],
+    "clip": "clips/getsb/10.mp3"
+   },
+   {
+    "n": 11,
+    "es": "Estoy muy ocupado. ¿No puedes conseguir que otra persona lo haga?",
+    "en": "I'm really busy. Can't you get someone else to do it?",
+    "alts": [
+     "I'm really busy. Can't you get someone else to do it?"
+    ],
+    "clip": "clips/getsb/11.mp3"
+   },
+   {
+    "n": 12,
+    "es": "No estoy seguro de que consigas que él te escuche.",
+    "en": "I'm not sure you'll get him to listen to you.",
+    "alts": [
+     "I'm not sure you'll get him to listen to you."
+    ],
+    "clip": "clips/getsb/12.mp3"
+   },
+   {
+    "n": 13,
+    "es": "No creo que consigas que te den un descuento.",
+    "en": "I don't think you'll get them to give you a discount.",
+    "alts": [
+     "I don't think you'll get them to give you a discount."
+    ],
+    "clip": "clips/getsb/13.mp3"
+   },
+   {
+    "n": 14,
+    "es": "Él consiguió que cantaran delante del jurado.",
+    "en": "He got them to sing in front of the judges.",
+    "alts": [
+     "He got them to sing in front of the judges."
+    ],
+    "clip": "clips/getsb/14.mp3"
+   },
+   {
+    "n": 15,
+    "es": "Haré que se encarguen ellos.",
+    "en": "I'll get them to take care of it.",
+    "alts": [
+     "I'll get them to take care of it."
+    ],
+    "clip": "clips/getsb/15.mp3"
+   },
+   {
+    "n": 16,
+    "es": "Nunca conseguirás que ella se disculpe por escrito.",
+    "en": "You'll never get her to apologise in writing.",
+    "alts": [
+     "You'll never get her to apologise in writing."
+    ],
+    "clip": "clips/getsb/16.mp3"
+   },
+   {
+    "n": 17,
+    "es": "Finalmente conseguí que Ben hiciera el discurso inaugural.",
+    "en": "I eventually got Ben to give the opening speech.",
+    "alts": [
+     "I eventually got Ben to give the opening speech."
+    ],
+    "clip": "clips/getsb/17.mp3"
+   },
+   {
+    "n": 18,
+    "es": "Finalmente conseguimos que volvieran a hacerlo.",
+    "en": "We eventually got them to do it again.",
+    "alts": [
+     "We eventually got them to do it again."
+    ],
+    "clip": "clips/getsb/18.mp3"
+   },
+   {
+    "n": 19,
+    "es": "Nunca conseguirás que acepten el acuerdo.",
+    "en": "You'll never get them to accept the deal.",
+    "alts": [
+     "You'll never get them to accept the deal."
+    ],
+    "clip": "clips/getsb/19.mp3"
+   },
+   {
+    "n": 20,
+    "es": "Finalmente ella consiguió que su amigo tradujera su currículo.",
+    "en": "She eventually got her friend to translate her CV.",
+    "alts": [
+     "She eventually got her friend to translate her CV."
+    ],
+    "clip": "clips/getsb/20.mp3"
+   },
+   {
+    "n": "A",
+    "es": "Ella consiguió que él hiciera todos sus deberes anoche.",
+    "en": "She got him to do all his homework last night.",
+    "alts": [
+     "She got him to do all his homework last night."
+    ],
+    "clip": "clips/getsb/A.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "B",
+    "es": "¿Conseguiste que firmaran el contrato?",
+    "en": "Did you get them to sign the contract?",
+    "alts": [
+     "Did you get them to sign the contract?"
+    ],
+    "clip": "clips/getsb/B.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "C",
+    "es": "Mark está ocupado, así que conseguiré que lo haga otra persona.",
+    "en": "Mark is busy, so I'll get someone else to do it.",
+    "alts": [
+     "Mark is busy, so I'll get someone else to do it."
+    ],
+    "clip": "clips/getsb/C.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "D",
+    "es": "Nunca conseguiremos que él acepte la oferta.",
+    "en": "We'll never get him to accept the offer.",
+    "alts": [
+     "We'll never get him to accept the offer."
+    ],
+    "clip": "clips/getsb/D.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "E",
+    "es": "Si ella consigue que Tim cambie de opinión, merece una subida de sueldo.",
+    "en": "If she gets Tim to change his mind, she deserves a raise.",
+    "alts": [
+     "If she gets Tim to change his mind, she deserves a raise."
+    ],
+    "clip": "clips/getsb/E.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "F",
+    "es": "Conseguí que Sarah se encargase de las bebidas.",
+    "en": "I got Sarah to take care of the drinks.",
+    "alts": [
+     "I got Sarah to take care of the drinks."
+    ],
+    "clip": "clips/getsb/F.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "G",
+    "es": "Finalmente conseguimos que ella escuchara a los médicos.",
+    "en": "We eventually got her to listen to the doctors.",
+    "alts": [
+     "We eventually got her to listen to the doctors."
+    ],
+    "clip": "clips/getsb/G.mp3",
+    "del_audio": true
+   }
+  ]
+ },
+ {
+  "id": "getdone",
+  "titulo": "To get / have something done",
+  "carpeta": "TO GET HAVE STH DONE",
+  "audio": "TO GET HAVE STH DONE/WhatsApp Audio 2026-05-01 at 13.50.34.mpeg",
+  "items": [
+   {
+    "n": 1,
+    "es": "La semana pasada me arreglaron el coche.",
+    "en": "Last week I got my car fixed.",
+    "alts": [
+     "Last week I got my car fixed."
+    ],
+    "clip": "clips/getdone/1.mp3"
+   },
+   {
+    "n": 2,
+    "es": "Me corté el pelo ayer.",
+    "en": "I got my hair cut yesterday.",
+    "alts": [
+     "I got my hair cut yesterday."
+    ],
+    "clip": "clips/getdone/2.mp3"
+   },
+   {
+    "n": 3,
+    "es": "Me revisarán la vista mañana.",
+    "en": "I'll get my eyes checked tomorrow.",
+    "alts": [
+     "I'll get my eyes checked tomorrow."
+    ],
+    "clip": "clips/getdone/3.mp3"
+   },
+   {
+    "n": 4,
+    "es": "Nos tienen que pintar la cocina.",
+    "en": "We have to get our house painted.",
+    "alts": [
+     "We have to get our house painted."
+    ],
+    "clip": "clips/getdone/4.mp3"
+   },
+   {
+    "n": 5,
+    "es": "¿Dónde te haces las uñas?",
+    "en": "Where do you get your nails done?",
+    "alts": [
+     "Where do you get your nails done?"
+    ],
+    "clip": "clips/getdone/5.mp3"
+   },
+   {
+    "n": 6,
+    "es": "Me van a hacer las uñas para la boda.",
+    "en": "I'm going to get my nails done for the wedding.",
+    "alts": [
+     "I'm going to get my nails done for the wedding."
+    ],
+    "clip": "clips/getdone/6.mp3"
+   },
+   {
+    "n": 7,
+    "es": "¿Te vas a cortar también el pelo?",
+    "en": "Are you going to get your hair cut as well?",
+    "alts": [
+     "Are you going to get your hair cut as well?"
+    ],
+    "clip": "clips/getdone/7.mp3"
+   },
+   {
+    "n": 8,
+    "es": "Siempre me corta el pelo Josie.",
+    "en": "I always get my hair cut by Josie.",
+    "alts": [
+     "I always get my hair cut by Josie."
+    ],
+    "clip": "clips/getdone/8.mp3"
+   },
+   {
+    "n": 9,
+    "es": "El mes pasado me arreglaron la bici.",
+    "en": "Last month I got my bike fixed.",
+    "alts": [
+     "Last month I got my bike fixed."
+    ],
+    "clip": "clips/getdone/9.mp3"
+   },
+   {
+    "n": 10,
+    "es": "¿Dónde te la arreglaron?",
+    "en": "Where did you get it fixed?",
+    "alts": [
+     "Where did you get it fixed?"
+    ],
+    "clip": "clips/getdone/10.mp3"
+   },
+   {
+    "n": 11,
+    "es": "Mi médico me dijo que me quitara este lunar.",
+    "en": "My doctor told me to get this mole removed.",
+    "alts": [
+     "My doctor told me to get this mole removed."
+    ],
+    "clip": "clips/getdone/11.mp3"
+   },
+   {
+    "n": 12,
+    "es": "Tenemos que hacer que ambas partes firmen el contrato.",
+    "en": "We need to get the contract signed by both parties.",
+    "alts": [
+     "We need to get the contract signed by both parties."
+    ],
+    "clip": "clips/getdone/12.mp3"
+   },
+   {
+    "n": 13,
+    "es": "Tengo que terminarlo para el viernes.",
+    "en": "I need to get it done by Friday.",
+    "alts": [
+     "I need to get it done by Friday."
+    ],
+    "clip": "clips/getdone/13.mp3"
+   },
+   {
+    "n": 14,
+    "es": "No conseguí terminarlo a tiempo.",
+    "en": "I couldn't get it done in time.",
+    "alts": [
+     "I couldn't get it done in time."
+    ],
+    "clip": "clips/getdone/14.mp3"
+   },
+   {
+    "n": 15,
+    "es": "¿Terminaste el informe a tiempo?",
+    "en": "Did you get the report done in time?",
+    "alts": [
+     "Did you get the report done in time?"
+    ],
+    "clip": "clips/getdone/15.mp3"
+   },
+   {
+    "n": 16,
+    "es": "Me revisan la vista cada tres años.",
+    "en": "I have my eyes checked every three years.",
+    "alts": [
+     "I have my eyes checked every three years."
+    ],
+    "clip": "clips/getdone/16.mp3"
+   },
+   {
+    "n": 17,
+    "es": "A mis vecinos les están reformando el baño.",
+    "en": "My neighbours are having their bathroom renovated.",
+    "alts": [
+     "My neighbours are having their bathroom renovated."
+    ],
+    "clip": "clips/getdone/17.mp3"
+   },
+   {
+    "n": 18,
+    "es": "Necesitamos que nos arreglen el coche.",
+    "en": "We need to have our car fixed.",
+    "alts": [
+     "We need to have our car fixed."
+    ],
+    "clip": "clips/getdone/18.mp3"
+   },
+   {
+    "n": 19,
+    "es": "A él le limpian las camisas en la tintorería.",
+    "en": "He has his shirts cleaned at the dry cleaner's.",
+    "alts": [
+     "He has his shirts cleaned at the dry cleaner's."
+    ],
+    "clip": "clips/getdone/19.mp3"
+   },
+   {
+    "n": 20,
+    "es": "Para la boda ella le encargará a una estilista que la peine.",
+    "en": "For the wedding, she'll have her hair done by a stylist.",
+    "alts": [
+     "For the wedding, she'll have her hair done by a stylist."
+    ],
+    "clip": "clips/getdone/20.mp3"
+   },
+   {
+    "n": "A",
+    "es": "Me revisaron la vista el mes pasado.",
+    "en": "I got my eyes checked last month.",
+    "alts": [
+     "I got my eyes checked last month."
+    ],
+    "clip": "clips/getdone/A.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "B",
+    "es": "¿Cuándo te van a reformar la cocina?",
+    "en": "When are you going to get the kitchen renovated?",
+    "alts": [
+     "When are you going to get the kitchen renovated?"
+    ],
+    "clip": "clips/getdone/B.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "C",
+    "es": "Me tienen que quitar este lunar.",
+    "en": "I have to get this mole removed.",
+    "alts": [
+     "I have to get this mole removed."
+    ],
+    "clip": "clips/getdone/C.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "D",
+    "es": "Al final no nos pintaron la casa.",
+    "en": "We didn't get the house painted in the end.",
+    "alts": [
+     "We didn't get the house painted in the end."
+    ],
+    "clip": "clips/getdone/D.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "E",
+    "es": "Él le encargó a un estilista que le corte el pelo.",
+    "en": "He got his hair cut by a stylist.",
+    "alts": [
+     "He got his hair cut by a stylist."
+    ],
+    "clip": "clips/getdone/E.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "F",
+    "es": "Me arreglarán la ducha la semana que viene.",
+    "en": "I'll get the shower fixed next week.",
+    "alts": [
+     "I'll get the shower fixed next week."
+    ],
+    "clip": "clips/getdone/F.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "G",
+    "es": "Terminamos todo antes de que mis padres llegasen a casa.",
+    "en": "We got everything done before my parents got home.",
+    "alts": [
+     "We got everything done before my parents got home."
+    ],
+    "clip": "clips/getdone/G.mp3",
+    "del_audio": true
+   }
+  ]
+ },
+ {
+  "id": "super",
+  "titulo": "At the supermarket",
+  "carpeta": "SUPERMARKET",
+  "audio": "SUPERMARKET/WhatsApp Audio 2026-04-17 at 19.35.24.mpeg",
+  "items": [
+   {
+    "n": 1,
+    "es": "¿Dónde están los carros (UK) en este supermercado?",
+    "en": "Where are the trolleys in this supermarket?",
+    "alts": [
+     "Where are the trolleys in this supermarket?"
+    ],
+    "clip": "clips/super/1.mp3"
+   },
+   {
+    "n": 2,
+    "es": "Los carros (US) están allí.",
+    "en": "The shopping carts are over there.",
+    "alts": [
+     "The shopping carts are over there."
+    ],
+    "clip": "clips/super/2.mp3"
+   },
+   {
+    "n": 3,
+    "es": "¿Dónde están las cestas?",
+    "en": "Where are the baskets?",
+    "alts": [
+     "Where are the baskets?"
+    ],
+    "clip": "clips/super/3.mp3"
+   },
+   {
+    "n": 4,
+    "es": "Las judías están en el estante superior.",
+    "en": "The beans are on the top shelf.",
+    "alts": [
+     "The beans are on the top shelf."
+    ],
+    "clip": "clips/super/4.mp3"
+   },
+   {
+    "n": 5,
+    "es": "No tengo efectivo.",
+    "en": "I don't have any cash.",
+    "alts": [
+     "I don't have any cash."
+    ],
+    "clip": "clips/super/5.mp3"
+   },
+   {
+    "n": 6,
+    "es": "Pero tengo tarjeta de crédito.",
+    "en": "But I have a credit card.",
+    "alts": [
+     "But I have a credit card."
+    ],
+    "clip": "clips/super/6.mp3"
+   },
+   {
+    "n": 7,
+    "es": "Perdón, ¿dónde está el pasillo de las frutas?",
+    "en": "Excuse me, where's the fruit aisle?",
+    "alts": [
+     "Excuse me, where's the fruit aisle?"
+    ],
+    "clip": "clips/super/7.mp3"
+   },
+   {
+    "n": 8,
+    "es": "¿En qué pasillo está?",
+    "en": "Which aisle is it in?",
+    "alts": [
+     "Which aisle is it in?"
+    ],
+    "clip": "clips/super/8.mp3"
+   },
+   {
+    "n": 9,
+    "es": "El carro (UK) estaba al lado de la entrada.",
+    "en": "The trolley was by the entrance.",
+    "alts": [
+     "The trolley was by the entrance."
+    ],
+    "clip": "clips/super/9.mp3"
+   },
+   {
+    "n": 10,
+    "es": "No encuentro la sección de los productos lácteos.",
+    "en": "I can't find the dairy section.",
+    "alts": [
+     "I can't find the dairy section."
+    ],
+    "clip": "clips/super/10.mp3"
+   },
+   {
+    "n": 11,
+    "es": "La harina está en el pasillo siguiente, en el estante de abajo.",
+    "en": "The flour is in the next aisle, on the bottom shelf.",
+    "alts": [
+     "The flour is in the next aisle, on the bottom shelf."
+    ],
+    "clip": "clips/super/11.mp3"
+   },
+   {
+    "n": 12,
+    "es": "Hay mucha gente en la caja.",
+    "en": "There are a lot of people at the checkout.",
+    "alts": [
+     "There are a lot of people at the checkout."
+    ],
+    "clip": "clips/super/12.mp3"
+   },
+   {
+    "n": 13,
+    "es": "Hay un problema con esta caja.",
+    "en": "There's a problem with this till.",
+    "alts": [
+     "There's a problem with this till."
+    ],
+    "clip": "clips/super/13.mp3"
+   },
+   {
+    "n": 14,
+    "es": "¡Dejad de correr por los pasillos!",
+    "en": "Stop running in the aisles!",
+    "alts": [
+     "Stop running in the aisles!"
+    ],
+    "clip": "clips/super/14.mp3"
+   },
+   {
+    "n": 15,
+    "es": "Hubo una cola larga en el supermercado hoy.",
+    "en": "There was a long queue at the supermarket today.",
+    "alts": [
+     "There was a long queue at the supermarket today."
+    ],
+    "clip": "clips/super/15.mp3"
+   },
+   {
+    "n": 16,
+    "es": "¿Vas a pagar en efectivo o con tarjeta?",
+    "en": "Are you going to pay in cash or by card?",
+    "alts": [
+     "Are you going to pay in cash or by card?"
+    ],
+    "clip": "clips/super/16.mp3"
+   },
+   {
+    "n": 17,
+    "es": "Las cestas estaban al lado de la caja.",
+    "en": "The baskets were by the checkout.",
+    "alts": [
+     "The baskets were by the checkout."
+    ],
+    "clip": "clips/super/17.mp3"
+   },
+   {
+    "n": 18,
+    "es": "Hay una cola larga porque una de las cajas no funciona.",
+    "en": "There's a long queue because one of the tills isn't working.",
+    "alts": [
+     "There's a long queue because one of the tills isn't working."
+    ],
+    "clip": "clips/super/18.mp3"
+   },
+   {
+    "n": 19,
+    "es": "No hay leche en los estantes.",
+    "en": "There isn't any milk on the shelves.",
+    "alts": [
+     "There isn't any milk on the shelves."
+    ],
+    "clip": "clips/super/19.mp3"
+   },
+   {
+    "n": 20,
+    "es": "¿Quiere una bolsa de plástico o una bolsa reutilizable?",
+    "en": "Do you want a plastic bag or a reusable bag?",
+    "alts": [
+     "Do you want a plastic bag or a reusable bag?"
+    ],
+    "clip": "clips/super/20.mp3"
+   },
+   {
+    "n": "A",
+    "es": "No hay una cola larga en la caja.",
+    "en": "There isn't a long queue at the checkout.",
+    "alts": [
+     "There isn't a long queue at the checkout."
+    ],
+    "clip": "clips/super/A.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "B",
+    "es": "¿Necesitas una cesta o un carro (UK)?",
+    "en": "Do you need a basket or a trolley?",
+    "alts": [
+     "Do you need a basket or a trolley?"
+    ],
+    "clip": "clips/super/B.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "C",
+    "es": "Puedes pagar en efectivo o con tarjeta.",
+    "en": "You can pay in cash or by card.",
+    "alts": [
+     "You can pay in cash or by card."
+    ],
+    "clip": "clips/super/C.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "D",
+    "es": "¿La harina está en este pasillo o en el siguiente?",
+    "en": "Is the flour in this aisle or in the next one?",
+    "alts": [
+     "Is the flour in this aisle or in the next one?"
+    ],
+    "clip": "clips/super/D.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "E",
+    "es": "¿Las judías están en el estante de arriba o de abajo?",
+    "en": "Are the beans on the top shelf or the bottom shelf?",
+    "alts": [
+     "Are the beans on the top shelf or the bottom shelf?"
+    ],
+    "clip": "clips/super/E.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "F",
+    "es": "Perdón, ¿dónde están los productos lácteos?",
+    "en": "Excuse me, where's the dairy section?",
+    "alts": [
+     "Excuse me, where's the dairy section?"
+    ],
+    "clip": "clips/super/F.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "G",
+    "es": "No suelo usar bolsas de plástico porque tengo bolsas reutilizables.",
+    "en": "I don't usually use plastic bags because I have reusable bags.",
+    "alts": [
+     "I don't usually use plastic bags because I have reusable bags."
+    ],
+    "clip": "clips/super/G.mp3",
+    "del_audio": true
+   }
+  ]
+ },
+ {
+  "id": "direc",
+  "titulo": "Giving directions",
+  "carpeta": "60_GIVING DIRECTIONS",
+  "audio": "60_GIVING DIRECTIONS/WhatsApp Audio 2026-10-11 at 14.14.39.mpeg",
+  "items": [
+   {
+    "n": 1,
+    "es": "Gira a la izquierda en la rotonda.",
+    "en": "Turn left at the roundabout.",
+    "alts": [
+     "Turn left at the roundabout."
+    ],
+    "clip": "clips/direc/1.mp3"
+   },
+   {
+    "n": 2,
+    "es": "Gira a la derecha en el semáforo.",
+    "en": "Turn right at the traffic lights.",
+    "alts": [
+     "Turn right at the traffic lights."
+    ],
+    "clip": "clips/direc/2.mp3"
+   },
+   {
+    "n": 3,
+    "es": "Gira a la izquierda al final de la calle.",
+    "en": "Turn left at the end of the street.",
+    "alts": [
+     "Turn left at the end of the street."
+    ],
+    "clip": "clips/direc/3.mp3"
+   },
+   {
+    "n": 4,
+    "es": "¿Tengo que girar a la izquierda o a la derecha?",
+    "en": "Do I have to turn left or right?",
+    "alts": [
+     "Do I have to turn left or right?"
+    ],
+    "clip": "clips/direc/4.mp3"
+   },
+   {
+    "n": 5,
+    "es": "Gira a la derecha cuando llegues al cine.",
+    "en": "Turn right when you get to the cinema.",
+    "alts": [
+     "Turn right when you get to the cinema."
+    ],
+    "clip": "clips/direc/5.mp3"
+   },
+   {
+    "n": 6,
+    "es": "Ve recto hasta que llegues a la plaza principal.",
+    "en": "Go straight until you get to the main square.",
+    "alts": [
+     "Go straight until you get to the main square."
+    ],
+    "clip": "clips/direc/6.mp3"
+   },
+   {
+    "n": 7,
+    "es": "Atraviesa el parque y gira a la derecha en el semáforo.",
+    "en": "Go through the park and turn right at the traffic lights.",
+    "alts": [
+     "Go through the park and turn right at the traffic lights."
+    ],
+    "clip": "clips/direc/7.mp3"
+   },
+   {
+    "n": 8,
+    "es": "Pasa por encima del puente y luego gira a la izquierda.",
+    "en": "Go over the bridge and then turn left.",
+    "alts": [
+     "Go over the bridge and then turn left."
+    ],
+    "clip": "clips/direc/8.mp3"
+   },
+   {
+    "n": 9,
+    "es": "Ve recto hasta que veas una iglesia, después gira a la izquierda.",
+    "en": "Go straight until you see a church, then turn left.",
+    "alts": [
+     "Go straight until you see a church, then turn left."
+    ],
+    "clip": "clips/direc/9.mp3"
+   },
+   {
+    "n": 10,
+    "es": "Atraviesa el túnel y después gira a la derecha.",
+    "en": "Go through the tunnel and then turn right.",
+    "alts": [
+     "Go through the tunnel and then turn right."
+    ],
+    "clip": "clips/direc/10.mp3"
+   },
+   {
+    "n": 11,
+    "es": "Cuando llegues a la iglesia, gira a la izquierda.",
+    "en": "When you get to the church, turn left.",
+    "alts": [
+     "When you get to the church, turn left."
+    ],
+    "clip": "clips/direc/11.mp3"
+   },
+   {
+    "n": 12,
+    "es": "Pasa por delante del supermercado y después gira a la izquierda.",
+    "en": "Go past the supermarket and then turn left.",
+    "alts": [
+     "Go past the supermarket and then turn left."
+    ],
+    "clip": "clips/direc/12.mp3"
+   },
+   {
+    "n": 13,
+    "es": "Gira a la izquierda en el próximo cruce.",
+    "en": "Turn left at the next crossroads.",
+    "alts": [
+     "Turn left at the next crossroads."
+    ],
+    "clip": "clips/direc/13.mp3"
+   },
+   {
+    "n": 14,
+    "es": "¿A qué distancia está la plaza principal?",
+    "en": "How far is it to the main square?",
+    "alts": [
+     "How far is it to the main square?"
+    ],
+    "clip": "clips/direc/14.mp3"
+   },
+   {
+    "n": 15,
+    "es": "¿A qué distancia está tu casa del aeropuerto?",
+    "en": "How far is it from your house to the airport?",
+    "alts": [
+     "How far is it from your house to the airport?"
+    ],
+    "clip": "clips/direc/15.mp3"
+   },
+   {
+    "n": 16,
+    "es": "¿Cómo se llega a la estación de tren?",
+    "en": "How do I get to the train station?",
+    "alts": [
+     "How do I get to the train station?"
+    ],
+    "clip": "clips/direc/16.mp3"
+   },
+   {
+    "n": 17,
+    "es": "Pasa por delante del museo y después gira a la derecha.",
+    "en": "Go past the museum and then turn right.",
+    "alts": [
+     "Go past the museum and then turn right."
+    ],
+    "clip": "clips/direc/17.mp3"
+   },
+   {
+    "n": 18,
+    "es": "Gira a la izquierda y pasa por encima del puente.",
+    "en": "Turn left and go over the bridge.",
+    "alts": [
+     "Turn left and go over the bridge."
+    ],
+    "clip": "clips/direc/18.mp3"
+   },
+   {
+    "n": 19,
+    "es": "¿Cómo se llega al centro de la ciudad?",
+    "en": "How do I get to the city centre?",
+    "alts": [
+     "How do I get to the city centre?"
+    ],
+    "clip": "clips/direc/19.mp3"
+   },
+   {
+    "n": 20,
+    "es": "Pasa por delante de la biblioteca y después gira a la izquierda.",
+    "en": "Go past the library and then turn left.",
+    "alts": [
+     "Go past the library and then turn left."
+    ],
+    "clip": "clips/direc/20.mp3"
+   },
+   {
+    "n": "A",
+    "es": "Ve recto hasta que veas la biblioteca.",
+    "en": "Go straight until you see the library.",
+    "alts": [
+     "Go straight until you see the library."
+    ],
+    "clip": "clips/direc/A.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "B",
+    "es": "Atraviesa el túnel y después gira a la izquierda.",
+    "en": "Go through the tunnel and then turn left.",
+    "alts": [
+     "Go through the tunnel and then turn left."
+    ],
+    "clip": "clips/direc/B.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "C",
+    "es": "Pasa por delante de la iglesia y gira a la derecha en el semáforo.",
+    "en": "Go past the church and turn right at the traffic lights.",
+    "alts": [
+     "Go past the church and turn right at the traffic lights."
+    ],
+    "clip": "clips/direc/C.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "D",
+    "es": "¿A qué distancia está tu casa del supermercado?",
+    "en": "How far is it from your house to the supermarket?",
+    "alts": [
+     "How far is it from your house to the supermarket?"
+    ],
+    "clip": "clips/direc/D.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "E",
+    "es": "¿A qué distancia está el hotel del centro?",
+    "en": "How far is it from the hotel to the centre?",
+    "alts": [
+     "How far is it from the hotel to the centre?"
+    ],
+    "clip": "clips/direc/E.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "F",
+    "es": "¿Cómo se llega a la plaza principal?",
+    "en": "How do I get to the main square?",
+    "alts": [
+     "How do I get to the main square?"
+    ],
+    "clip": "clips/direc/F.mp3",
+    "del_audio": true
+   },
+   {
+    "n": "G",
+    "es": "¿Tengo que ir recto o girar a la derecha?",
+    "en": "Do I have to go straight or turn right?",
+    "alts": [
+     "Do I have to go straight or turn right?"
+    ],
+    "clip": "clips/direc/G.mp3",
+    "del_audio": true
+   }
+  ]
+ },
+ {
+  "id": "vuelo",
+  "titulo": "Planificar el viaje · reservar el vuelo",
+  "carpeta": "PLANIFICAR VIAJE",
+  "audio": "PLANIFICAR VIAJE/WhatsApp Audio 2026-10-17 at 19.03.18.mpeg",
+  "items": [
+   {
+    "n": 1,
+    "es": "¿Cuál es tu destino?",
+    "en": "What's your destination?",
+    "alts": [
+     "What's your destination?"
+    ],
+    "clip": "clips/vuelo/1.mp3"
+   },
+   {
+    "n": 2,
+    "es": "¿En que fechas te gustaría viajar?",
+    "en": "What dates would you like to fly?",
+    "alts": [
+     "What dates would you like to fly?"
+    ],
+    "clip": "clips/vuelo/2.mp3"
+   },
+   {
+    "n": 3,
+    "es": "¿Vas de ida y vuelta, o solo de ida?",
+    "en": "Are you flying round trip or just one way?",
+    "alts": [
+     "Are you flying round trip or just one way?"
+    ],
+    "clip": "clips/vuelo/3.mp3"
+   },
+   {
+    "n": 4,
+    "es": "¿Cuántas escalas hay?",
+    "en": "How many layovers are there?",
+    "alts": [
+     "How many layovers are there?"
+    ],
+    "clip": "clips/vuelo/4.mp3"
+   },
+   {
+    "n": 5,
+    "es": "¿Cuánto dura la escala?",
+    "en": "How long is the layover?",
+    "alts": [
+     "How long is the layover?"
+    ],
+    "clip": "clips/vuelo/5.mp3"
+   },
+   {
+    "n": 6,
+    "es": "¿Prefieres volar directo?",
+    "en": "Do you prefer to fly direct?",
+    "alts": [
+     "Do you prefer to fly direct?"
+    ],
+    "clip": "clips/vuelo/6.mp3"
+   },
+   {
+    "n": 7,
+    "es": "¿Cuántas maletas vas a traer?",
+    "en": "How much luggage are you bringing?",
+    "alts": [
+     "How much luggage are you bringing?"
+    ],
+    "clip": "clips/vuelo/7.mp3"
+   },
+   {
+    "n": 8,
+    "es": "¿Cuánta gente viaja en tu grupo?",
+    "en": "What's the number of your party?",
+    "alts": [
+     "What's the number of your party?"
+    ],
+    "clip": "clips/vuelo/8.mp3"
+   },
+   {
+    "n": 9,
+    "es": "¿Cuál es tu presupuesto?",
+    "en": "What's your budget?",
+    "alts": [
+     "What's your budget?"
+    ],
+    "clip": "clips/vuelo/9.mp3"
+   },
+   {
+    "n": 10,
+    "es": "¿Cuál es tu itinerario?",
+    "en": "What's your itinerary?",
+    "alts": [
+     "What's your itinerary?"
+    ],
+    "clip": "clips/vuelo/10.mp3"
+   },
+   {
+    "n": 11,
+    "es": "¿Vas a reservar el vuelo y el hotel, o solo el vuelo?",
+    "en": "Are you going to book the flight and hotel, or just the flight?",
+    "alts": [
+     "Are you going to book the flight and hotel, or just the flight?"
+    ],
+    "clip": "clips/vuelo/11.mp3"
+   },
+   {
+    "n": 12,
+    "es": "¿Qué tipo de alojamiento buscas?",
+    "en": "What type of accommodation are you looking for?",
+    "alts": [
+     "What type of accommodation are you looking for?"
+    ],
+    "clip": "clips/vuelo/12.mp3"
+   }
+  ]
+ },
+ {
+  "id": "viajevoc",
+  "titulo": "Planificar el viaje · vocabulario",
+  "carpeta": "PLANIFICAR VIAJE",
+  "audio": "PLANIFICAR VIAJE/WhatsApp Audio 2026-10-17 at 19.02.57.mpeg",
+  "items": [
+   {
+    "n": 1,
+    "es": "Por internet",
+    "en": "Online",
+    "alts": [
+     "Online"
+    ],
+    "clip": "clips/viajevoc/1.mp3"
+   },
+   {
+    "n": 2,
+    "es": "Destino",
+    "en": "Destination",
+    "alts": [
+     "Destination"
+    ],
+    "clip": "clips/viajevoc/2.mp3"
+   },
+   {
+    "n": 3,
+    "es": "Alojamiento",
+    "en": "Accommodation",
+    "alts": [
+     "Accommodation"
+    ],
+    "clip": "clips/viajevoc/3.mp3"
+   },
+   {
+    "n": 4,
+    "es": "Ida y vuelta",
+    "en": "Round trip",
+    "alts": [
+     "Round trip"
+    ],
+    "clip": "clips/viajevoc/4.mp3"
+   },
+   {
+    "n": 5,
+    "es": "Ida",
+    "en": "One way",
+    "alts": [
+     "One way"
+    ],
+    "clip": "clips/viajevoc/5.mp3"
+   },
+   {
+    "n": 6,
+    "es": "Equipaje",
+    "en": "Luggage",
+    "alts": [
+     "Luggage"
+    ],
+    "clip": "clips/viajevoc/6.mp3"
+   },
+   {
+    "n": 7,
+    "es": "Vuelo",
+    "en": "Flight",
+    "alts": [
+     "Flight"
+    ],
+    "clip": "clips/viajevoc/7.mp3"
+   },
+   {
+    "n": 8,
+    "es": "Bajo precio",
+    "en": "Low cost",
+    "alts": [
+     "Low cost"
+    ],
+    "clip": "clips/viajevoc/8.mp3"
+   },
+   {
+    "n": 9,
+    "es": "Reservar",
+    "en": "To book",
+    "alts": [
+     "To book"
+    ],
+    "clip": "clips/viajevoc/9.mp3"
+   },
+   {
+    "n": 10,
+    "es": "Directo",
+    "en": "Direct",
+    "alts": [
+     "Direct"
+    ],
+    "clip": "clips/viajevoc/10.mp3"
+   },
+   {
+    "n": 11,
+    "es": "Escala",
+    "en": "Layover",
+    "alts": [
+     "Layover"
+    ],
+    "clip": "clips/viajevoc/11.mp3"
+   },
+   {
+    "n": 12,
+    "es": "Itinerario",
+    "en": "Itinerary",
+    "alts": [
+     "Itinerary"
+    ],
+    "clip": "clips/viajevoc/12.mp3"
+   }
+  ]
+ },
+ {
+  "id": "bancovoc",
+  "titulo": "At the bank · vocabulario",
+  "carpeta": "02",
+  "audio": "02/Pista 25 - At the bank.mpeg",
+  "items": [
+   {
+    "n": 1,
+    "es": "Cajero automático",
+    "en": "ATM / cash machine",
+    "alts": [
+     "ATM",
+     "cash machine"
+    ],
+    "clip": "clips/bancovoc/1.mp3"
+   },
+   {
+    "n": 2,
+    "es": "Cajero (empleado)",
+    "en": "Cashier",
+    "alts": [
+     "Cashier"
+    ],
+    "clip": "clips/bancovoc/2.mp3"
+   },
+   {
+    "n": 3,
+    "es": "Divisa",
+    "en": "Currency",
+    "alts": [
+     "Currency"
+    ],
+    "clip": "clips/bancovoc/3.mp3"
+   },
+   {
+    "n": 4,
+    "es": "Tarjeta de crédito",
+    "en": "Credit card",
+    "alts": [
+     "Credit card"
+    ],
+    "clip": "clips/bancovoc/4.mp3"
+   },
+   {
+    "n": 5,
+    "es": "Tarjeta de débito",
+    "en": "Debit card",
+    "alts": [
+     "Debit card"
+    ],
+    "clip": "clips/bancovoc/5.mp3"
+   },
+   {
+    "n": 6,
+    "es": "Cheque",
+    "en": "Check",
+    "alts": [
+     "Check"
+    ],
+    "clip": "clips/bancovoc/6.mp3"
+   },
+   {
+    "n": 7,
+    "es": "Efectivo",
+    "en": "Cash",
+    "alts": [
+     "Cash"
+    ],
+    "clip": "clips/bancovoc/7.mp3"
+   },
+   {
+    "n": 8,
+    "es": "Sacar dinero",
+    "en": "To take money out",
+    "alts": [
+     "To take money out"
+    ],
+    "clip": "clips/bancovoc/8.mp3"
+   },
+   {
+    "n": 9,
+    "es": "Intercambiar",
+    "en": "To exchange",
+    "alts": [
+     "To exchange"
+    ],
+    "clip": "clips/bancovoc/9.mp3"
+   },
+   {
+    "n": 10,
+    "es": "Tipo de cambio",
+    "en": "Conversion rate",
+    "alts": [
+     "Conversion rate"
+    ],
+    "clip": "clips/bancovoc/10.mp3"
+   }
+  ]
+ },
+ {
+  "id": "banco",
+  "titulo": "At the bank · I'd like / Would you like (sin audio)",
+  "carpeta": "02_AT THE BANK",
+  "audio": null,
+  "items": [
+   {
+    "n": 1,
+    "es": "sacar dinero",
+    "en": "I'd like to take money out.",
+    "alts": [
+     "I'd like to take money out."
+    ],
+    "clip": null
+   },
+   {
+    "n": 2,
+    "es": "¿sacar dinero?",
+    "en": "Would you like to take money out?",
+    "alts": [
+     "Would you like to take money out?"
+    ],
+    "clip": null
+   },
+   {
+    "n": 3,
+    "es": "¿efectivo o cheques de viaje?",
+    "en": "Would you like cash or traveler cheques?",
+    "alts": [
+     "Would you like cash or traveler cheques?"
+    ],
+    "clip": null
+   },
+   {
+    "n": 4,
+    "es": "sacar 2 000 $",
+    "en": "I'd like to take out $2,000.",
+    "alts": [
+     "I'd like to take out $2,000."
+    ],
+    "clip": null
+   },
+   {
+    "n": 5,
+    "es": "¿saber el tipo de cambio?",
+    "en": "Would you like to know the conversion rate?",
+    "alts": [
+     "Would you like to know the conversion rate?"
+    ],
+    "clip": null
+   },
+   {
+    "n": 6,
+    "es": "saber mi saldo actual",
+    "en": "I'd like to know my current balance.",
+    "alts": [
+     "I'd like to know my current balance."
+    ],
+    "clip": null
+   },
+   {
+    "n": 7,
+    "es": "hablar con el director",
+    "en": "I'd like to speak with the manager.",
+    "alts": [
+     "I'd like to speak with the manager."
+    ],
+    "clip": null
+   },
+   {
+    "n": 8,
+    "es": "¿abrir una cuenta con nosotros?",
+    "en": "Would you like to open an account with us?",
+    "alts": [
+     "Would you like to open an account with us?"
+    ],
+    "clip": null
+   },
+   {
+    "n": 9,
+    "es": "intercambiar euros por dólares",
+    "en": "I'd like to exchange euros for dollars.",
+    "alts": [
+     "I'd like to exchange euros for dollars."
+    ],
+    "clip": null
+   },
+   {
+    "n": 10,
+    "es": "¿intercambiar euros a libras?",
+    "en": "Would you like to exchange euros for pounds?",
+    "alts": [
+     "Would you like to exchange euros for pounds?"
+    ],
+    "clip": null
+   },
+   {
+    "n": 11,
+    "es": "Yo pago las bebidas.",
+    "en": "I'll pay for the drinks.",
+    "alts": [
+     "I'll pay for the drinks."
+    ],
+    "clip": null
+   },
+   {
+    "n": 12,
+    "es": "Yo pagaré las bebidas.",
+    "en": "I'll pay for the drinks.",
+    "alts": [
+     "I'll pay for the drinks."
+    ],
+    "clip": null
+   },
+   {
+    "n": 13,
+    "es": "Él no pagará todo.",
+    "en": "He won't pay for everything.",
+    "alts": [
+     "He won't pay for everything."
+    ],
+    "clip": null
+   },
+   {
+    "n": 14,
+    "es": "La empresa pagará la comida.",
+    "en": "The company will pay for lunch.",
+    "alts": [
+     "The company will pay for lunch."
+    ],
+    "clip": null
+   },
+   {
+    "n": 15,
+    "es": "Ella pagará la cena.",
+    "en": "She'll pay for dinner.",
+    "alts": [
+     "She'll pay for dinner."
+    ],
+    "clip": null
+   },
+   {
+    "n": 16,
+    "es": "No pagaremos las entradas.",
+    "en": "We won't pay for the tickets.",
+    "alts": [
+     "We won't pay for the tickets."
+    ],
+    "clip": null
+   },
+   {
+    "n": 17,
+    "es": "Me gustaría ir contigo.",
+    "en": "I'd like to go with you.",
+    "alts": [
+     "I'd like to go with you."
+    ],
+    "clip": null
+   },
+   {
+    "n": 18,
+    "es": "¿Te gustaría tomar un café?",
+    "en": "Would you like to have a coffee?",
+    "alts": [
+     "Would you like to have a coffee?"
+    ],
+    "clip": null
+   },
+   {
+    "n": 19,
+    "es": "¿Te gustaría sentarte?",
+    "en": "Would you like to sit down?",
+    "alts": [
+     "Would you like to sit down?"
+    ],
+    "clip": null
+   },
+   {
+    "n": 20,
+    "es": "Me gustaría decir algo.",
+    "en": "I'd like to say something.",
+    "alts": [
+     "I'd like to say something."
+    ],
+    "clip": null
+   },
+   {
+    "n": 21,
+    "es": "¿Te gustaría pasarte más tarde?",
+    "en": "Would you like to stop by later?",
+    "alts": [
+     "Would you like to stop by later?"
+    ],
+    "clip": null
+   },
+   {
+    "n": 22,
+    "es": "¿Te gustaría recogerlo mañana?",
+    "en": "Would you like to pick it up tomorrow?",
+    "alts": [
+     "Would you like to pick it up tomorrow?"
+    ],
+    "clip": null
+   },
+   {
+    "n": 23,
+    "es": "Me gustaría reservar una mesa.",
+    "en": "I'd like to book a table.",
+    "alts": [
+     "I'd like to book a table."
+    ],
+    "clip": null
+   },
+   {
+    "n": 24,
+    "es": "Me gustaría pagar las bebidas.",
+    "en": "I'd like to pay for the drinks.",
+    "alts": [
+     "I'd like to pay for the drinks."
+    ],
+    "clip": null
+   },
+   {
+    "n": 25,
+    "es": "Me gustaría ayudarla con los preparativos.",
+    "en": "I'd like to help her with the preparations.",
+    "alts": [
+     "I'd like to help her with the preparations."
+    ],
+    "clip": null
+   },
+   {
+    "n": 26,
+    "es": "¿Le gustaría concertar una cita?",
+    "en": "Would you like to make an appointment?",
+    "alts": [
+     "Would you like to make an appointment?"
+    ],
+    "clip": null
+   }
+  ]
+ }
+]

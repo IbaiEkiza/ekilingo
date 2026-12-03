@@ -200,6 +200,24 @@ details.ap > summary::-webkit-details-marker { display: none; }
 .classbtn b { display: block; font-size: 16px; } .classbtn small { display: block; font-size: 12.5px; opacity: .85; }
 .classbtn .go { font-size: 26px; opacity: .9; }
 .hidden { display: none !important; }
+body:not(.ja) .ja-only, body.ja .en-only { display: none; }
+body:not(.ja) #masSeg { grid-template-columns: repeat(2, 1fr); }
+.axex { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 14px 16px; }
+.axex b { font-size: 16px; }
+.axbar { height: 6px; background: var(--card-hi); border-radius: 3px; overflow: hidden; margin-top: 8px; }
+.axbar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.axcard { padding: 18px 16px; }
+.axes { font-size: 23px; font-weight: 700; text-align: center; line-height: 1.25; margin: 6px 0 4px; }
+.axin { font-size: 18px !important; margin-top: 14px; min-height: 64px !important; }
+.axbtns { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.axbtns .btn { flex: 1 1 40%; }
+.axres { margin-top: 12px; font-size: 17px; line-height: 1.45; text-align: center; }
+.axres .t { font-weight: 700; font-size: 18px; margin-bottom: 4px; }
+.axres .lab { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--muted); margin-right: 6px; }
+.axres .bad { color: var(--err); text-decoration: line-through; }
+.axres .miss { color: var(--ok); font-weight: 700; text-decoration: underline; }
+.axres .alt { font-size: 13px; color: var(--muted); font-style: italic; margin-top: 6px; }
+.axmode { width: auto !important; padding: 8px 30px 8px 10px !important; font-size: 14px !important; }
 </style>
 </head>
 <body>
@@ -306,7 +324,7 @@ details.ap > summary::-webkit-details-marker { display: none; }
   <!-- MÁS: apuntes (y en japonés: libro, lecturas, diario) -->
   <section class="page" id="p-mas">
     <div class="seg hidden" id="masSeg">
-      <button data-v="libro">Libro</button><button data-v="lecturas">Lecturas</button><button data-v="diario">Diario</button><button data-v="apuntes">Apuntes</button>
+      <button data-v="audios" class="en-only">Audios</button><button data-v="libro" class="ja-only">Libro</button><button data-v="lecturas" class="ja-only">Lecturas</button><button data-v="diario" class="ja-only">Diario</button><button data-v="apuntes">Apuntes</button>
     </div>
     <div id="v-apuntes">
       <h2 class="pagetitle">Apuntes</h2>
@@ -315,6 +333,7 @@ details.ap > summary::-webkit-details-marker { display: none; }
       <div class="small muted" style="margin-top:8px">Se abren sin conexión. Desde el menú de compartir puedes guardarlos en Libros o en Archivos.</div>
       <div id="aList" style="margin-top:8px"></div>
     </div>
+    <div id="v-audios" class="hidden"></div>
     <div id="v-libro" class="hidden"></div>
     <div id="v-lecturas" class="hidden"></div>
     <div id="v-diario" class="hidden"></div>
@@ -521,14 +540,16 @@ async function setLang(lang, manual) {
   if (DATA.pc_progress && pv !== DATA.version) { PROG = merge(PROG, DATA.pc_progress); saveProg(); CFG["pcVersion_" + lang] = DATA.version; store(DKEY, CFG); }
   ENTRIES = DATA.entries; CARDS = DATA._cards; BYID = DATA._byid; BLOQUES = DATA.bloques;
   $("hsub").textContent = `${ENTRIES.length} entradas · Word del ${DATA.word_guardado}`;
-  $("masLbl").textContent = JA ? "Más" : "Apuntes";
-  $("masSeg").classList.toggle("hidden", !JA);
+  $("masLbl").textContent = "Más";
+  $("masSeg").classList.remove("hidden");
   $("q").placeholder = LG.hint;
   if (changed) toast("Apuntes actualizados desde el PC"); else if (manual) toast("Ya tienes la última versión");
   loadedLang = lang;
   if (!langChanged && !changed && !manual) { updateDot(); if (current === "reto") renderReto(); return; }
   apuntesHTML = null; audioCache = null; resetCards(); resetTest(); fillDecks(); libroSel = null; lecSel = null; diaSel = null;
-  if (!JA && ["libro", "lecturas", "diario"].includes(masView)) masView = "apuntes";
+  AX.ex = null;
+  if (!JA && ["libro", "lecturas", "diario"].includes(masView)) masView = "audios";
+  if (JA && masView === "audios") masView = "libro";
   if (JA && masView === "apuntes" && !CFG.masView) masView = "libro";
   renderAll();
 }
@@ -905,13 +926,175 @@ function renderSearch() {
 }
 $("q").addEventListener("input", () => { clearTimeout(qTimer); qTimer = setTimeout(renderSearch, 120); });
 
+// ------------------------------------------------------------ AUDIOS: traducir frases (inglés, E:\ENGLISH\Exercises)
+const AX = { list: null, ex: null, q: [], i: 0, cur: null, checked: false, good: 0, lastOk: false, mode: "orden" };
+const AX_CONTR = {"i'm": "i am", "you're": "you are", "we're": "we are", "they're": "they are", "he's": "he is", "she's": "she is", "it's": "it is", "that's": "that is", "what's": "what is", "where's": "where is", "there's": "there is", "here's": "here is", "who's": "who is", "how's": "how is", "let's": "let us", "i'll": "i will", "you'll": "you will", "he'll": "he will", "she'll": "she will", "it'll": "it will", "we'll": "we will", "they'll": "they will", "that'll": "that will", "there'll": "there will", "i'd": "i would", "you'd": "you would", "he'd": "he would", "she'd": "she would", "we'd": "we would", "they'd": "they would", "i've": "i have", "you've": "you have", "we've": "we have", "they've": "they have", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "can not", "cannot": "can not", "couldn't": "could not", "won't": "will not", "wouldn't": "would not", "shouldn't": "should not", "isn't": "is not", "aren't": "are not", "wasn't": "was not", "weren't": "were not", "haven't": "have not", "hasn't": "has not", "hadn't": "had not", "mustn't": "must not", "needn't": "need not", "o'clock": "oclock", "ok": "okay", "alright": "all right", "gonna": "going to", "wanna": "want to", "im": "i am", "youre": "you are", "were": "we are", "theyre": "they are", "hes": "he is", "shes": "she is", "its": "it is", "thats": "that is", "whats": "what is", "wheres": "where is", "theres": "there is", "heres": "here is", "whos": "who is", "hows": "how is", "lets": "let us", "ill": "i will", "youll": "you will", "hell": "he will", "shell": "she will", "itll": "it will", "well": "we will", "theyll": "they will", "thatll": "that will", "therell": "there will", "id": "i would", "youd": "you would", "hed": "he would", "shed": "she would", "wed": "we would", "theyd": "they would", "ive": "i have", "youve": "you have", "weve": "we have", "theyve": "they have", "dont": "do not", "doesnt": "does not", "didnt": "did not", "cant": "can not", "couldnt": "could not", "wont": "will not", "wouldnt": "would not", "shouldnt": "should not", "isnt": "is not", "arent": "are not", "wasnt": "was not", "werent": "were not", "havent": "have not", "hasnt": "has not", "hadnt": "had not", "mustnt": "must not", "neednt": "need not", "oclock": "oclock"};
+const AX_UKUS = {"neighbour": "neighbor", "neighbours": "neighbors", "centre": "center", "colour": "color", "favourite": "favorite", "theatre": "theater", "metre": "meter", "metres": "meters", "travelled": "traveled", "travelling": "traveling", "cancelled": "canceled", "organise": "organize", "realise": "realize", "apologise": "apologize", "cheque": "check", "cheques": "checks", "programme": "program", "grey": "gray", "mum": "mom", "learnt": "learned", "dreamt": "dreamed", "spelt": "spelled", "towards": "toward"};
+const axAudio = new Audio();
+function axWords(s) {
+  s = String(s).toLowerCase().replace(/[’‘]/g, "'").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9'ñ ]+/g, " ");
+  const out = [];
+  for (let w of s.split(/\s+/)) { w = w.replace(/^'+|'+$/g, ""); if (!w) continue; for (const x of (AX_CONTR[w] || w).split(" ")) out.push(AX_UKUS[x] || x); }
+  return out;
+}
+function axLcs(a, b) {   // alineación palabra a palabra: qué índices de a y de b no casan
+  const n = a.length, m = b.length, L = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const okA = new Set(), okB = new Set(); let i = 0, j = 0;
+  while (i < n && j < m) { if (a[i] === b[j]) { okA.add(i++); okB.add(j++); } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++; }
+  return { lcs: L[0][0], badA: new Set([...Array(n).keys()].filter((k) => !okA.has(k))), badB: new Set([...Array(m).keys()].filter((k) => !okB.has(k))) };
+}
+const axRatio = (a, b) => (a.length + b.length) ? 2 * axLcs(a, b).lcs / (a.length + b.length) : 1;
+function axMarks(text, bad) {
+  const res = []; let k = 0;
+  for (const tok of text.split(/\s+/).filter(Boolean)) { const n = axWords(tok).length; let isBad = false; for (let x = k; x < k + n; x++) if (bad.has(x)) isBad = true; res.push([tok, isBad]); k += n; }
+  return res;
+}
+function axCheck(user, alts) {
+  const uw = axWords(user);
+  let best = null, bestR = -1, bestTypo = false;
+  for (const alt of alts) {
+    const aw = axWords(alt);
+    if (uw.join(" ") === aw.join(" ")) return { ok: true, typo: false, best: alt, user: [], marks: alt.split(/\s+/).map((t) => [t, false]) };
+    let typo = false;
+    if (uw.length === aw.length) {
+      const diff = uw.map((w, i) => [w, aw[i]]).filter(([x, y]) => x !== y);
+      typo = diff.length === 1 && diff[0][1].length > 3 && axRatio([...diff[0][0]], [...diff[0][1]]) >= 0.8;
+    }
+    const r = axRatio(uw, aw) + (typo ? 1 : 0);
+    if (r > bestR) { best = alt; bestR = r; bestTypo = typo; }
+  }
+  const d = axLcs(uw, axWords(best));
+  return { ok: bestTypo, typo: bestTypo, best, user: axMarks(user, d.badA), marks: axMarks(best, d.badB) };
+}
+async function axLoad() {
+  if (AX.list) return AX.list;
+  try { const r = await fetch("audios_ex/ejercicios.json"); AX.list = r.ok ? await r.json() : null; } catch (_) { AX.list = null; }
+  return AX.list;
+}
+const axId = (ex, it) => `ax_${ex.id}_${it.n}`;
+const axOkN = (ex) => ex.items.filter((it) => ((card(axId(ex, it)) || {}).box || 0) > 0).length;
+async function renderAudios() {
+  const v = $("v-audios");
+  if (AX.ex && v.childElementCount) return;   // hay un ejercicio a medias: no se toca
+  const list = await axLoad();
+  if (AX.ex) return axShow();
+  let h = `<h2 class="pagetitle">Audios</h2><div class="pagesub">Lee la frase en castellano, escríbela en inglés y escucha el audio para comprobar.</div>`;
+  if (!list) h += `<p class="muted">Abre la app una vez con conexión para descargar los ejercicios.</p>`;
+  for (const ex of list || []) {
+    const ok = axOkN(ex), n = ex.items.length;
+    h += `<button class="card axex" data-id="${ex.id}"><b>${esc(ex.titulo)}</b><div class="small muted">${ok} de ${n} bien${ex.audio ? "" : " · sin audio"}</div><div class="axbar"><i style="width:${Math.round(100 * ok / n)}%"></i></div></button>`;
+  }
+  v.innerHTML = h;
+  v.querySelectorAll(".axex").forEach((b) => b.onclick = () => axOpen(AX.list.find((x) => x.id === b.dataset.id)));
+}
+function axOpen(ex, mode) {
+  AX.ex = ex; AX.mode = mode || "orden";
+  let items = ex.items.slice();
+  if (AX.mode === "mezcla") items = shuffle(items);
+  if (AX.mode === "falladas") {
+    items = items.filter((it) => { const c = card(axId(ex, it)); return c && c.fails && !c.box; });
+    if (!items.length) { toast("No tienes falladas pendientes en este ejercicio"); items = ex.items.slice(); AX.mode = "orden"; }
+  }
+  AX.q = items; AX.i = 0; AX.good = 0;
+  for (const it of ex.items) if (it.clip) fetch("audios_ex/" + it.clip).catch(() => {});   // quedan guardados para sin conexión
+  axShow(); window.scrollTo(0, 0);
+}
+function axHead() {
+  const ex = AX.ex, pct = Math.round(100 * AX.i / Math.max(1, AX.q.length));
+  return `<div class="row" style="margin-top:6px"><button class="btn ghost sm" id="axBack">‹ Ejercicios</button><div class="grow"></div>
+    <select class="input axmode" id="axMode"><option value="orden">En orden</option><option value="mezcla">Mezcladas</option><option value="falladas">Solo falladas</option></select></div>
+    <div class="sech" style="margin-top:14px">${esc(ex.titulo)}${AX.i < AX.q.length ? ` · frase ${AX.i + 1} de ${AX.q.length}` : ""}</div>
+    <div class="axbar" style="margin-top:0"><i style="width:${pct}%"></i></div>`;
+}
+function axBindHead() {
+  $("axBack").onclick = () => { axAudio.pause(); AX.ex = null; renderAudios(); window.scrollTo(0, 0); };
+  $("axMode").value = AX.mode;
+  $("axMode").onchange = () => axOpen(AX.ex, $("axMode").value);
+}
+function axShow() {
+  const v = $("v-audios");
+  axAudio.pause();
+  if (AX.i >= AX.q.length) {
+    AX.cur = null;
+    v.innerHTML = axHead() + `<div class="card axcard center"><div class="axes">${AX.good} de ${AX.q.length} bien</div>
+      <p class="muted">${AX.good < AX.q.length ? "Repasa las falladas con «Solo falladas»." : "¡Todas bien!"}</p>
+      <div class="axbtns"><button class="btn" id="axAgain">Repetir</button><button class="btn ghost" id="axList">Otro ejercicio</button></div></div>`;
+    axBindHead();
+    $("axAgain").onclick = () => axOpen(AX.ex, AX.mode);
+    $("axList").onclick = () => { AX.ex = null; renderAudios(); window.scrollTo(0, 0); };
+    return;
+  }
+  const it = AX.cur = AX.q[AX.i]; AX.checked = false; AX.lastOk = false;
+  v.innerHTML = axHead() + `<div class="card axcard"><div class="axes">${esc(it.es)}</div>
+    <div class="small muted center">Traduce al inglés${it.clip ? "" : " · esta no tiene audio"}</div>
+    <textarea class="input axin" id="axIn" rows="2" placeholder="Escribe la frase en inglés…" autocapitalize="sentences" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done"></textarea>
+    <div class="axres" id="axRes"></div>
+    <div class="axbtns" id="axBtns"></div></div>
+    <div class="small muted center" id="axScore">${AX.i ? `Llevas ${AX.good} bien de ${AX.i}` : "Escribe y pulsa Comprobar"}</div>`;
+  axBindHead();
+  $("axIn").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); axCheckNow(); } });
+  axButtons();
+}
+function axButtons() {
+  const it = AX.cur, b = $("axBtns");
+  if (!AX.checked) b.innerHTML = `<button class="btn" id="axGo">Comprobar</button><button class="btn ghost" id="axSkip">No lo sé</button>`;
+  else b.innerHTML = `<button class="btn" id="axNext">Siguiente</button>${it.clip ? `<button class="btn ghost" id="axPlay">▶ Escuchar</button>` : ""}${AX.lastOk ? "" : `<button class="btn okb" id="axOk">Me la doy por buena</button>`}`;
+  if ($("axGo")) $("axGo").onclick = axCheckNow;
+  if ($("axSkip")) $("axSkip").onclick = () => axResult(null);
+  if ($("axNext")) $("axNext").onclick = () => { AX.i++; axShow(); window.scrollTo(0, 0); };
+  if ($("axPlay")) $("axPlay").onclick = axPlay;
+  if ($("axOk")) $("axOk").onclick = axForceOk;
+}
+function axCheckNow() {
+  const txt = $("axIn").value.trim();
+  if (!txt) return toast("Escribe la frase en inglés (o pulsa «No lo sé»)");
+  axResult(axCheck(txt, AX.cur.alts && AX.cur.alts.length ? AX.cur.alts : [AX.cur.en]));
+}
+function axResult(r) {
+  const it = AX.cur;
+  if (!r) r = { ok: false, typo: false, best: it.en, user: [], marks: it.en.split(/\s+/).map((t) => [t, false]) };
+  AX.checked = true; AX.lastOk = r.ok;
+  grade(axId(AX.ex, it), r.ok ? 2 : 0);
+  if (r.ok) AX.good++;
+  $("axIn").disabled = true; $("axIn").blur();
+  const words = (list, cls) => list.map(([w, bad]) => bad ? `<span class="${cls}">${esc(w)}</span>` : esc(w)).join(" ");
+  let h = r.ok ? `<div class="t" style="color:var(--ok)">✓ ¡Bien!${r.typo ? " <span class='small'>(ojo a la ortografía)</span>" : ""}</div>`
+               : `<div class="t" style="color:var(--err)">✗ No es exactamente así</div>`;
+  if (r.user.length && (!r.ok || r.typo)) h += `<div><span class="lab">TÚ</span>${words(r.user, "bad")}</div>`;
+  h += `<div><span class="lab">${r.ok ? "INGLÉS" : "CORRECTO"}</span>${words(r.ok ? r.marks.map(([w]) => [w, false]) : r.marks, "miss")}</div>`;
+  const others = (it.alts || []).filter((a) => a !== r.best);
+  if (others.length) h += `<div class="alt">También vale: ${others.slice(0, 3).map(esc).join(" · ")}</div>`;
+  $("axRes").innerHTML = h;
+  $("axScore").textContent = `Llevas ${AX.good} bien de ${AX.i + 1}`;
+  axButtons();
+  if (it.clip) axPlay();
+}
+function axPlay() {
+  if (!AX.cur || !AX.cur.clip) return;
+  axAudio.src = "audios_ex/" + AX.cur.clip; axAudio.currentTime = 0;
+  axAudio.play().catch(() => toast("No se pudo reproducir el audio"));
+}
+function axForceOk() {
+  if (!AX.checked || AX.lastOk) return;
+  const c = card(axId(AX.ex, AX.cur));
+  if (c) { c.fails = Math.max(0, (c.fails || 0) - 1); c.seen = Math.max(0, (c.seen || 0) - 1); }
+  grade(axId(AX.ex, AX.cur), 2);
+  AX.lastOk = true; AX.good++;
+  $("axScore").textContent = `Llevas ${AX.good} bien de ${AX.i + 1}`;
+  toast("Contada como bien");
+  axButtons();
+}
+
 // ------------------------------------------------------------ MÁS: apuntes, libro, lecturas, diario
 document.querySelectorAll("#masSeg button").forEach((b) => b.onclick = () => { masView = b.dataset.v; CFG.masView = masView; store(DKEY, CFG); renderMas(); window.scrollTo(0, 0); });
 function renderMas() {
   if (!DATA) return;
-  if (!JA) masView = "apuntes";
+  if (!JA && !["apuntes", "audios"].includes(masView)) masView = "audios";
+  if (JA && masView === "audios") masView = "libro";
   document.querySelectorAll("#masSeg button").forEach((b) => b.classList.toggle("on", b.dataset.v === masView));
-  for (const v of ["apuntes", "libro", "lecturas", "diario"]) $("v-" + v).classList.toggle("hidden", v !== masView);
+  for (const v of ["apuntes", "audios", "libro", "lecturas", "diario"]) $("v-" + v).classList.toggle("hidden", v !== masView);
+  if (masView === "audios") renderAudios();
   if (masView === "apuntes") { renderApuntes(); prefetchDocs(); }
   if (masView === "libro") renderLibro();
   if (masView === "lecturas") renderLecturas();
