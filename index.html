@@ -207,7 +207,8 @@ body:not(.ja) #masSeg { grid-template-columns: repeat(2, 1fr); }
 .axbar { height: 6px; background: var(--card-hi); border-radius: 3px; overflow: hidden; margin-top: 8px; }
 .axbar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
 .axcard { padding: 18px 16px; }
-.axes { font-size: 23px; font-weight: 700; text-align: center; line-height: 1.25; margin: 6px 0 4px; }
+.axes { font-size: 23px; font-weight: 700; text-align: center; line-height: 1.25; margin: 6px 0 4px; cursor: pointer; }
+.axes .axspk { font-size: 16px; opacity: .55; vertical-align: middle; }
 .axin { font-size: 18px !important; margin-top: 14px; min-height: 64px !important; }
 .axbtns { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
 .axbtns .btn { flex: 1 1 40%; }
@@ -429,6 +430,12 @@ const voice = { v: {},
     if (JA) s = plain(s).replace(/\([^)]*\)/g, "").replace(/[〜～]/g, "").replace(/\//g, "、").split(/\s+—\s+/)[0];
     else s = s.replace(/\([^)]*\)/g, "").replace(/\bsb\b/g, "somebody").replace(/\bsth\b/g, "something").split(/\s+\/\s+|=/)[0];
     speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(s); const v = this.pick(LG.voice); if (v) u.voice = v; u.lang = v ? v.lang : (JA ? "ja-JP" : "en-GB"); u.rate = JA ? 0.9 : 0.95; speechSynthesis.speak(u); } };
+// frase en castellano (Traducir): voz española del móvil
+voice.sayEs = (t) => { if (!("speechSynthesis" in window) || !t) return;
+  const s = t.replace(/\([^)]*\)|«[^»]*»/g, "").replace(/\s+\/\s+/g, ", ").replace(/…/g, "").replace(/\s+/g, " ").trim();
+  const vs = speechSynthesis.getVoices();
+  const v = vs.find((x) => x.lang === "es-ES" && /Mónica|Monica|Jorge|Helena|Elvira|Alvaro|Álvaro/.test(x.name)) || vs.find((x) => x.lang === "es-ES") || vs.find((x) => x.lang.startsWith("es")) || null;
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(s); if (v) u.voice = v; u.lang = v ? v.lang : "es-ES"; u.rate = 1; speechSynthesis.speak(u); };
 if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => {};
 
 // ------------------------------------------------------------ progreso (misma lógica que el PC)
@@ -990,7 +997,8 @@ async function axLoad() {
 }
 const axSrcs = () => [...(DATA.pedidos || []), ...(AX.list || [])];
 const axWrap = (src, it) => ({ cid: `ax_${src.id}_${it.n}`, es: it.es, en: it.en, alts: (it.alts && it.alts.length ? (src.expr ? [it.en, ...it.alts] : it.alts) : [it.en]),
-  clip: it.clip ? "audios_ex/" + it.clip : null, usa: src.expr || null, src: src.titulo });
+  clip: it.clip ? "audios_ex/" + it.clip : null, clipEs: it.clip_es ? "audios_ex/" + it.clip_es : null,
+  usa: src.expr || null, src: src.titulo });
 const axOkN = (src) => src.items.filter((it) => ((card(`ax_${src.id}_${it.n}`) || {}).box || 0) > 0).length;
 async function renderAudios() {
   const v = $("v-audios");
@@ -1072,7 +1080,7 @@ function axShow() {
   }
   const it = AX.cur = AX.q[AX.i]; AX.checked = false; AX.tries = 0; AX.lastR = null; AX.lastOk = false;
   const hint = "Traduce al inglés" + (it.usa ? ` · usa «${esc(it.usa)}»` : "") + (AX.reto && it.src ? ` · ${esc(it.src)}` : "");
-  v.innerHTML = axHead() + `<div class="card axcard"><div class="axes">${esc(it.es)}</div>
+  v.innerHTML = axHead() + `<div class="card axcard"><div class="axes" id="axEs" title="Toca para oírla">${esc(it.es)} <span class="axspk">🔊</span></div>
     <div class="small muted center">${hint}</div>
     <textarea class="input axin" id="axIn" rows="2" placeholder="Escribe la frase en inglés…" autocapitalize="sentences" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done"></textarea>
     <div class="axres" id="axRes"></div>
@@ -1080,7 +1088,17 @@ function axShow() {
     <div class="small muted center" id="axScore">${AX.i ? `Llevas ${AX.good} bien de ${AX.i}` : "Escribe y pulsa Comprobar"}</div>`;
   axBindHead();
   $("axIn").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); axCheckNow(); } });
+  $("axEs").onclick = axPlayEs;
   axButtons();
+  axPlayEs();   // te la lee en castellano antes de responder
+}
+function axPlayEs() {
+  if (!AX.cur) return;
+  const it = AX.cur;
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  if (!it.clipEs) return voice.sayEs(it.es);
+  axAudio.src = it.clipEs; axAudio.currentTime = 0;
+  axAudio.play().catch(() => voice.sayEs(it.es));
 }
 function axButtons() {
   const b = $("axBtns");
@@ -1137,6 +1155,7 @@ function axResult(r, second) {
 }
 function axPlay() {
   if (!AX.cur) return;
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
   if (!AX.cur.clip) return voice.say(AX.cur.en);
   axAudio.src = AX.cur.clip; axAudio.currentTime = 0;
   axAudio.play().catch(() => voice.say(AX.cur.en));
