@@ -365,7 +365,7 @@ body:not(.ja) #masSeg { grid-template-columns: repeat(2, 1fr); }
     <input type="file" id="sAudioFile" accept=".zip,application/zip" class="hidden">
   </div>
   <h2 style="font-size:20px;margin:22px 0 6px">Sincronizar con el PC</h2>
-  <div class="small muted">Los apuntes y el progreso del PC llegan solos cuando hay conexión. Para pasar al PC lo que hagas aquí, envíale tu progreso (a OneDrive › EKILINGO, al correo o por WhatsApp). Se envían los dos idiomas.</div>
+  <div class="small muted">Los apuntes y el progreso del PC llegan solos cuando hay conexión. Para pasar al PC lo que hagas aquí, envíale tu progreso (guárdalo en Google Drive › EKI TOOLS › EKILINGO, o por correo o WhatsApp). Se envían los dos idiomas.</div>
   <button class="btn block" id="sExport" style="margin-top:12px">Enviar mi progreso al PC</button>
   <button class="btn ghost block" id="sImport" style="margin-top:8px">Importar progreso desde un archivo</button>
   <input type="file" id="sFile" accept=".json,application/json" class="hidden">
@@ -1450,7 +1450,7 @@ async function openSheet() {
   $("sBloques").innerHTML = BLOQUES.map((b) => { const l = es.filter((e) => e.bloque === b); const m = l.filter((e) => (card(e.id) || {}).box >= MASTERED).length; const v = l.filter((e) => card(e.id)).length;
     return `<div style="margin:10px 0"><div class="row small"><span class="grow">${esc(b)}</span><span class="muted">${m} dominadas · ${v}/${l.length}</span></div><div class="bar"><i style="width:${l.length ? v / l.length * 100 : 0}%"></i></div></div>`; }).join("");
   $("sAudio").classList.toggle("hidden", !JA);
-  if (JA) { const t = await audioList(); if (!/Guardando/.test($("sAudioInfo").textContent)) $("sAudioInfo").textContent = t.length ? `${t.length} audios guardados en el móvil.` : "Elige el archivo «EKILINGO_audios_A2_para_el_movil.zip» (desde iCloud Drive, OneDrive o Archivos). Se guarda dentro de la app y funciona sin internet."; }
+  if (JA) { const t = await audioList(); if (!/Guardando/.test($("sAudioInfo").textContent)) $("sAudioInfo").textContent = t.length ? `${t.length} audios guardados en el móvil.` : "Elige el archivo «EKILINGO_audios_A2_para_el_movil.zip» (está en Google Drive › EKI TOOLS › EKILINGO; o desde Archivos). Se guarda dentro de la app y funciona sin internet."; }
   $("sInfo").textContent = DATA ? `Apuntes del Word del ${DATA.word_guardado}. Último envío al PC: ${CFG.lastExport || "nunca"}.` : "";
   $("sheet").classList.add("on"); $("sheetBg").classList.add("on");
 }
