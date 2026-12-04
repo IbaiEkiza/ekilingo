@@ -386,7 +386,7 @@ const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "
 const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 const STOP = new Set("to be sb sth the a an it your my of on in up out off for with at and or you i me is do get have make take go put".split(" "));
 const LANGS = {
-  en: { data: "data.json", prog: "ekilingo_prog", steps: ["tarjetas", "test", "traducir", "frase"], tongue: "inglés", pdf: "apuntes.pdf", docx: "apuntes.docx",
+  en: { data: "data.json", prog: "ekilingo_prog", steps: ["tarjetas", "test", "traducir", "audios", "frase"], tongue: "inglés", pdf: "apuntes.pdf", docx: "apuntes.docx",
         dirs: [["en", "Inglés → español"], ["es", "Español → inglés"], ["mix", "Mezclado"]], voice: "en", hint: "Busca en inglés o en español…" },
   ja: { data: "data_ja.json", prog: "ekilingo_prog_ja", steps: ["tarjetas", "test", "libro", "frase"], tongue: "japonés", pdf: "apuntes_ja.pdf", docx: "apuntes_ja.docx",
         dirs: [["en", "Japonés → español"], ["es", "Español → japonés"], ["kana", "Lectura de kanji"], ["mix", "Mezclado"]], voice: "ja", hint: "てんき, tenki, tiempo, 天気…" },
@@ -613,6 +613,7 @@ function renderReto() {
   steps.push(["test", "Test rápido", `${RETO_TEST} preguntas, una de cada bloque`]);
   if (JA) { const sec = libroOfDay(); steps.push(["libro", "Libro Marugoto", sec ? sec.titulo : "Repasa una página del libro"]); }
   else steps.push(["traducir", "Traducir frases", `${RETO_TRAD} frases en castellano para escribir en inglés usando tus expresiones`]);
+  if (LG.steps.includes("audios")) steps.push(["audios", "Ejercicios de audio", `${RETO_AUDIOS} frases sueltas de los ejercicios de clase, con su audio`]);
   const e = exprOfDay(), fdone = !!r.frase;
   const keys = [...steps.map((x) => x[0]), "frase"];
   const nDone = keys.filter((k) => !!r[k]).length, nxt = keys.find((k) => !r[k]);
@@ -637,6 +638,7 @@ function renderReto() {
     else if (k === "test") { show("test"); startTest(true); }
     else if (k === "libro") { openLibro(libroOfDay(), true); }
     else if (k === "traducir") startTraducir();
+    else if (k === "audios") startTraducir("audios");
   });
   if (!fdone) $("fraseBtn").onclick = saveFrase;
 
@@ -940,6 +942,7 @@ $("q").addEventListener("input", () => { clearTimeout(qTimer); qTimer = setTimeo
 // Ejercicios de audio (E:\ENGLISH\Exercises), pedidos («nowhere near as», se crean en el PC) y paso «Traducir» del reto.
 const AX = { list: null, src: null, q: [], i: 0, cur: null, checked: false, tries: 0, lastR: null, good: 0, lastOk: false, mode: "orden", reto: false };
 const RETO_TRAD = 5;
+const RETO_AUDIOS = 5;   // inglés (Ibai): frases sueltas de los ejercicios de audio de clase
 const AX_CONTR = {"i'm": "i am", "you're": "you are", "we're": "we are", "they're": "they are", "he's": "he is", "she's": "she is", "it's": "it is", "that's": "that is", "what's": "what is", "where's": "where is", "there's": "there is", "here's": "here is", "who's": "who is", "how's": "how is", "let's": "let us", "i'll": "i will", "you'll": "you will", "he'll": "he will", "she'll": "she will", "it'll": "it will", "we'll": "we will", "they'll": "they will", "that'll": "that will", "there'll": "there will", "i'd": "i would", "you'd": "you would", "he'd": "he would", "she'd": "she would", "we'd": "we would", "they'd": "they would", "i've": "i have", "you've": "you have", "we've": "we have", "they've": "they have", "don't": "do not", "doesn't": "does not", "didn't": "did not", "can't": "can not", "cannot": "can not", "couldn't": "could not", "won't": "will not", "wouldn't": "would not", "shouldn't": "should not", "isn't": "is not", "aren't": "are not", "wasn't": "was not", "weren't": "were not", "haven't": "have not", "hasn't": "has not", "hadn't": "had not", "mustn't": "must not", "needn't": "need not", "o'clock": "oclock", "ok": "okay", "alright": "all right", "gonna": "going to", "wanna": "want to", "im": "i am", "youre": "you are", "were": "we are", "theyre": "they are", "hes": "he is", "shes": "she is", "its": "it is", "thats": "that is", "whats": "what is", "wheres": "where is", "theres": "there is", "heres": "here is", "whos": "who is", "hows": "how is", "lets": "let us", "ill": "i will", "youll": "you will", "hell": "he will", "shell": "she will", "itll": "it will", "well": "we will", "theyll": "they will", "thatll": "that will", "therell": "there will", "id": "i would", "youd": "you would", "hed": "he would", "shed": "she would", "wed": "we would", "theyd": "they would", "ive": "i have", "youve": "you have", "weve": "we have", "theyve": "they have", "dont": "do not", "doesnt": "does not", "didnt": "did not", "cant": "can not", "couldnt": "could not", "wont": "will not", "wouldnt": "would not", "shouldnt": "should not", "isnt": "is not", "arent": "are not", "wasnt": "was not", "werent": "were not", "havent": "have not", "hasnt": "has not", "hadnt": "had not", "mustnt": "must not", "neednt": "need not", "oclock": "oclock"};
 const AX_UKUS = {"neighbour": "neighbor", "neighbours": "neighbors", "centre": "center", "colour": "color", "favourite": "favorite", "theatre": "theater", "metre": "meter", "metres": "meters", "travelled": "traveled", "travelling": "traveling", "cancelled": "canceled", "organise": "organize", "realise": "realize", "apologise": "apologize", "cheque": "check", "cheques": "checks", "programme": "program", "grey": "gray", "mum": "mom", "learnt": "learned", "dreamt": "dreamed", "spelt": "spelled", "towards": "toward"};
 const axAudio = new Audio();
@@ -1022,22 +1025,35 @@ async function renderAudios() {
   v.querySelectorAll(".axex").forEach((b) => b.onclick = () => axOpen(axSrcs().find((x) => x.id === b.dataset.id)));
 }
 function axOpen(src, mode) {
-  AX.src = src; AX.reto = false; AX.mode = mode || "orden";
+  AX.src = src; AX.reto = false; AX.mode = mode || "mezcla";   // por defecto al azar: en orden se aprenden de memoria
   let items = src.items.map((it) => axWrap(src, it));
-  if (AX.mode === "mezcla") items = shuffle(items);
   if (AX.mode === "falladas") {
     items = items.filter((w) => { const c = card(w.cid); return c && c.fails && !c.box; });
-    if (!items.length) { toast("No tienes falladas pendientes en este ejercicio"); items = src.items.map((it) => axWrap(src, it)); AX.mode = "orden"; }
+    if (!items.length) { toast("No tienes falladas pendientes en este ejercicio"); items = src.items.map((it) => axWrap(src, it)); AX.mode = "mezcla"; }
   }
+  if (AX.mode !== "orden") items = shuffle(items);
   AX.q = items; AX.i = 0; AX.good = 0;
-  for (const w of items) if (w.clip) fetch(w.clip).catch(() => {});   // quedan guardados para sin conexión
+  for (const w of items) for (const u of [w.clip, w.clipEs]) if (u) fetch(u).catch(() => {});   // quedan guardados para sin conexión
   axShow(); window.scrollTo(0, 0);
 }
-async function startTraducir() {   // paso «Traducir» del reto
+async function startTraducir(kind = "traducir") {   // paso «Traducir» o «Ejercicios de audio» del reto
   await axLoad();
+  AX.retoKind = kind;
+  if (kind === "audios") {   // 5 frases sueltas con audio, de todos los ejercicios: primero las que tocan repasar
+    const pool = [];
+    for (const s of AX.list || []) for (const it of s.items) { const w = axWrap(s, it); if (w.clip) { w.id = w.cid; pool.push(w); } }
+    const t = now();
+    const due = pool.filter((w) => isDue(w.cid, t)).sort((a, b) => card(a.cid).due - card(b.cid).due).slice(0, 2);
+    AX.q = shuffle([...due, ...rotation(pool.filter((w) => !isDue(w.cid, t))).slice(0, RETO_AUDIOS - due.length)]);
+    AX.reto = true; AX.src = null; AX.i = 0; AX.good = 0;
+    for (const w of AX.q) for (const u of [w.clip, w.clipEs]) if (u) fetch(u).catch(() => {});
+    masView = "audios"; show("mas"); $("v-audios").innerHTML = ""; renderMas(); axShow(); window.scrollTo(0, 0);
+    return;
+  }
+  const aparte = LG.steps.includes("audios");   // los ejercicios de audio tienen su propio paso
   const pool = [];
   for (const e of CARDS) if (e.x === "frase" && e.es && e.en) { const de = BYID[e.de] || {}; pool.push({ cid: e.id, es: e.es, en: e.en, alts: [e.en], clip: null, usa: de.en || null, src: "Tus apuntes" }); }
-  for (const s of axSrcs()) for (const it of s.items) { const w = axWrap(s, it); if (w.clip || w.usa) pool.push(w); }
+  for (const s of axSrcs()) for (const it of s.items) { const w = axWrap(s, it); if (w.usa || (w.clip && !aparte)) pool.push(w); }
   for (const w of pool) w.id = w.cid;
   const t = now();
   const due = pool.filter((w) => isDue(w.cid, t)).sort((a, b) => card(a.cid).due - card(b.cid).due);
@@ -1049,9 +1065,9 @@ async function startTraducir() {   // paso «Traducir» del reto
 }
 function axHead() {
   const pct = Math.round(100 * AX.i / Math.max(1, AX.q.length));
-  const name = AX.reto ? "Reto de hoy · traducir" : AX.src.titulo;
+  const name = AX.reto ? (AX.retoKind === "audios" ? "Reto de hoy · ejercicios de audio" : "Reto de hoy · traducir") : AX.src.titulo;
   return `<div class="row" style="margin-top:6px"><button class="btn ghost sm" id="axBack">‹ ${AX.reto ? "Hoy" : "Ejercicios"}</button><div class="grow"></div>
-    ${AX.reto ? "" : `<select class="input axmode" id="axMode"><option value="orden">En orden</option><option value="mezcla">Mezcladas</option><option value="falladas">Solo falladas</option></select>`}</div>
+    ${AX.reto ? "" : `<select class="input axmode" id="axMode"><option value="mezcla">Mezcladas</option><option value="orden">En orden</option><option value="falladas">Solo falladas</option></select>`}</div>
     <div class="sech" style="margin-top:14px">${esc(name)}${AX.i < AX.q.length ? ` · frase ${AX.i + 1} de ${AX.q.length}` : ""}</div>
     <div class="axbar" style="margin-top:0"><i style="width:${pct}%"></i></div>`;
 }
@@ -1069,7 +1085,7 @@ function axShow() {
   axAudio.pause();
   if (AX.i >= AX.q.length) {
     AX.cur = null;
-    if (AX.reto) { const r = retoStep("traducir"); if (!r.done) toast("Paso de traducir: ¡hecho!"); }
+    if (AX.reto) { const k = AX.retoKind || "traducir"; const r = retoStep(k); if (!r.done) toast(k === "audios" ? "Ejercicios de audio: ¡hecho!" : "Paso de traducir: ¡hecho!"); }
     v.innerHTML = axHead() + `<div class="card axcard center"><div class="axes">${AX.good} de ${AX.q.length} bien</div>
       <p class="muted">${AX.good < AX.q.length ? "Las falladas vuelven mañana." : "¡Todas bien! Pasan al final de la fila."}</p>
       <div class="axbtns">${AX.reto ? `<button class="btn" id="axList">Volver a Hoy</button>` : `<button class="btn" id="axAgain">Repetir</button><button class="btn ghost" id="axList">Otro ejercicio</button>`}</div></div>`;
