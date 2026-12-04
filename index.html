@@ -612,7 +612,7 @@ function renderReto() {
   steps.push(["tarjetas", "Tarjetas", `${RETO_CARDS} de todos los bloques`]);
   steps.push(["test", "Test rápido", `${RETO_TEST} preguntas, una de cada bloque`]);
   if (JA) { const sec = libroOfDay(); steps.push(["libro", "Libro Marugoto", sec ? sec.titulo : "Repasa una página del libro"]); }
-  else steps.push(["traducir", "Traducir frases", `${RETO_TRAD} frases en castellano para escribir en inglés usando tus expresiones`]);
+  else { const p = pedidoHoy(); steps.push(["traducir", "Traducir frases", p ? `Estructura de hoy: ${p.titulo} · ${RETO_TRAD} frases para traducir` : `${RETO_TRAD} frases en castellano para escribir en inglés usando tus expresiones`]); }
   if (LG.steps.includes("audios")) steps.push(["audios", "Ejercicios de audio", `${RETO_AUDIOS} frases sueltas de los ejercicios de clase, con su audio`]);
   const e = exprOfDay(), fdone = !!r.frase;
   const keys = [...steps.map((x) => x[0]), "frase"];
@@ -1036,9 +1036,32 @@ function axOpen(src, mode) {
   for (const w of items) for (const u of [w.clip, w.clipEs]) if (u) fetch(u).catch(() => {});   // quedan guardados para sin conexión
   axShow(); window.scrollTo(0, 0);
 }
+// estructura del día (el PC la deja planificada en reto_plan → DATA.plan.dias)
+function pedidoHoy() {
+  const plan = (DATA && DATA.plan) || {}, dias = plan.dias || {}, peds = (DATA && DATA.pedidos) || [];
+  if (!Object.keys(dias).length || !peds.length) return null;
+  let k = dias[today()] || "";
+  if (k.startsWith("t:")) k = (plan.temas || {})[k.slice(2)] || "";
+  let p = peds.find((x) => x.id === k);
+  if (!p) {   // aún sin preparar: la que lleva más tiempo sin salir
+    const last = {}; for (const [d, v] of Object.entries(dias).sort()) last[v] = d;
+    p = peds.slice().sort((a, b) => (last[a.id] || "").localeCompare(last[b.id] || ""))[0];
+  }
+  return p || null;
+}
 async function startTraducir(kind = "traducir") {   // paso «Traducir» o «Ejercicios de audio» del reto
   await axLoad();
-  AX.retoKind = kind;
+  AX.retoKind = kind; AX.ped = null;
+  const ph = kind === "traducir" ? pedidoHoy() : null;
+  if (ph) {   // 5 frases de la estructura del día: las que tocan repasar, las nuevas, las vistas hace más tiempo
+    const ws = ph.items.map((it) => axWrap(ph, it)), t = now();
+    const due = ws.filter((w) => isDue(w.cid, t)), nuevas = ws.filter((w) => !card(w.cid));
+    const old = ws.filter((w) => !due.includes(w) && !nuevas.includes(w)).sort((a, b) => cardT(card(a.cid)) - cardT(card(b.cid)));
+    AX.q = shuffle([...due, ...nuevas, ...old].slice(0, RETO_TRAD));
+    AX.ped = ph; AX.reto = true; AX.src = null; AX.i = 0; AX.good = 0;
+    masView = "audios"; show("mas"); $("v-audios").innerHTML = ""; renderMas(); axShow(); window.scrollTo(0, 0);
+    return;
+  }
   if (kind === "audios") {   // 5 frases sueltas con audio, de todos los ejercicios: primero las que tocan repasar
     const pool = [];
     for (const s of AX.list || []) for (const it of s.items) { const w = axWrap(s, it); if (w.clip) { w.id = w.cid; pool.push(w); } }
@@ -1065,7 +1088,7 @@ async function startTraducir(kind = "traducir") {   // paso «Traducir» o «Eje
 }
 function axHead() {
   const pct = Math.round(100 * AX.i / Math.max(1, AX.q.length));
-  const name = AX.reto ? (AX.retoKind === "audios" ? "Reto de hoy · ejercicios de audio" : "Reto de hoy · traducir") : AX.src.titulo;
+  const name = AX.reto ? (AX.retoKind === "audios" ? "Reto de hoy · ejercicios de audio" : "Reto de hoy · " + (AX.ped ? AX.ped.titulo : "traducir")) : AX.src.titulo;
   return `<div class="row" style="margin-top:6px"><button class="btn ghost sm" id="axBack">‹ ${AX.reto ? "Hoy" : "Ejercicios"}</button><div class="grow"></div>
     ${AX.reto ? "" : `<select class="input axmode" id="axMode"><option value="mezcla">Mezcladas</option><option value="orden">En orden</option><option value="falladas">Solo falladas</option></select>`}</div>
     <div class="sech" style="margin-top:14px">${esc(name)}${AX.i < AX.q.length ? ` · frase ${AX.i + 1} de ${AX.q.length}` : ""}</div>
@@ -1095,7 +1118,9 @@ function axShow() {
     return;
   }
   const it = AX.cur = AX.q[AX.i]; AX.checked = false; AX.tries = 0; AX.lastR = null; AX.lastOk = false;
-  const hint = "Traduce al inglés" + (it.usa ? ` · usa «${esc(it.usa)}»` : "") + (AX.reto && it.src ? ` · ${esc(it.src)}` : "");
+  const ped = AX.reto && AX.retoKind !== "audios" ? AX.ped : null;
+  const hint = "Traduce al inglés" + (it.usa ? ` · usa «${esc(it.usa)}»` : "") + (AX.reto && it.src && !ped ? ` · ${esc(it.src)}` : "")
+    + (ped && ped.explicacion ? `<div style="margin-top:4px">${esc(ped.explicacion)}</div>` : "");
   v.innerHTML = axHead() + `<div class="card axcard"><div class="axes" id="axEs" title="Toca para oírla">${esc(it.es)} <span class="axspk">🔊</span></div>
     <div class="small muted center">${hint}</div>
     <textarea class="input axin" id="axIn" rows="2" placeholder="Escribe la frase en inglés…" autocapitalize="sentences" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done"></textarea>
