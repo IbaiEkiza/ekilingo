@@ -229,6 +229,54 @@ body.ja #masSeg { grid-template-columns: repeat(4, 1fr); }
 .axres .gap { color: var(--warn); font-weight: 700; }
 .axres .alt { font-size: 13px; color: var(--muted); font-style: italic; margin-top: 6px; }
 .axmode { width: auto !important; padding: 8px 30px 8px 10px !important; font-size: 14px !important; }
+/* ---- libro A1 a pantalla completa (una página) */
+#a1r { position: fixed; inset: 0; z-index: 20; display: none; flex-direction: column;
+  background: #3a2e28 repeating-linear-gradient(0deg, #463830 0 3px, #3d312a 3px 6px); }
+body.a1r-on #a1r { display: flex; }
+body.a1r-on { overflow: hidden; }
+body.a1r-on nav.tabs { display: none; }
+body.a1r-on .player { z-index: 30; bottom: calc(var(--safe-b) + 8px); }
+body.a1r-on .toast { z-index: 50; bottom: calc(var(--safe-b) + 96px); }
+#a1r .bar { display: flex; align-items: center; gap: 8px; padding: calc(var(--safe-t) + 8px) 10px 8px; background: #1c1614; color: #fff; flex: none; }
+#a1r .bar button { color: #fff; background: #4e403a; border-radius: 16px; padding: 7px 12px; font-size: 14px; flex: none; }
+#a1r .bar .les { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; font-family: var(--jp); }
+#a1r .scroll { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px 8px calc(var(--safe-b) + 110px); }
+#a1r .pg { position: relative; margin: 0 auto; max-width: 820px; box-shadow: 0 10px 28px rgba(0,0,0,.55); background: #fff; }
+#a1r .pg img { width: 100%; display: block; }
+#a1r .ic { position: absolute; border: 2.5px solid #f0a000; background: rgba(255,200,0,.22); border-radius: 9px; padding: 0; }
+#a1r .hu { position: absolute; border: 1px solid #e6b43c; background: #fff7d6; color: #1f3a93; padding: 0; border-radius: 3px; outline: none;
+  font-family: "Bradley Hand", "Noteworthy", "Segoe Print", cursive; font-weight: 700; text-align: center; -webkit-appearance: none; }
+#a1r .hu:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(198,47,58,.35); }
+#a1r .hu.ok { background: #d6f5dd; color: #146c2e; } #a1r .hu.ko { background: #ffd9d9; color: #a11; }
+#a1r .dot { position: absolute; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 13px;
+  border: 2px solid #fff; display: grid; place-items: center; transform: translateY(-50%); padding: 0; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
+#a1r .dot.blue { background: #1f3a93; } #a1r .dot.good { background: #1f8a43; } #a1r .dot.res { width: auto; min-width: 28px; padding: 0 7px; border-radius: 14px; font-size: 11px; }
+#a1r .arr { position: fixed; top: 50%; z-index: 22; width: 30px; height: 56px; background: rgba(20,16,14,.45); color: #fff; font-size: 24px; display: grid; place-items: center; padding: 0; }
+#a1r .arr.l { left: 0; border-radius: 0 12px 12px 0; } #a1r .arr.r { right: 0; border-radius: 12px 0 0 12px; }
+#a1r .pgn { text-align: center; color: #cbb9ad; font-size: 12px; margin: 8px 0 0; }
+#a1sheet { position: fixed; inset: 0; z-index: 40; display: none; background: rgba(0,0,0,.35); }
+#a1sheet.on { display: block; }
+#a1sheet .sh { position: absolute; left: 0; right: 0; bottom: 0; max-height: 72vh; overflow: auto; background: #fffbee; border-top: 3px solid #e6b43c;
+  border-radius: 18px 18px 0 0; padding: 14px 12px calc(var(--safe-b) + 16px); color: #1e222d; }
+#a1sheet h3 { margin: 0 4px 2px; font-size: 17px; font-family: var(--jp); display: flex; align-items: center; }
+#a1sheet h3 .x { margin-left: auto; color: #8a7f70; font-size: 18px; padding: 2px 8px; }
+#a1sheet .sub { color: #8a7f70; font-size: 12px; margin: 0 4px 10px; }
+#a1sheet .a1t { border-bottom: 0; border-radius: 12px; padding: 8px 10px; gap: 12px; color: #1e222d; }
+#a1sheet .a1t .num { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1.5px solid #e6b43c; color: var(--accent); font-weight: 800; font-size: 13px; }
+#a1sheet .a1t .pl { background: transparent; color: #8a7f70; width: 26px; height: 26px; }
+#a1sheet .a1t small { color: #8a7f70; font-size: 11px; flex: none; }
+#a1sheet .a1t.playing { background: var(--accent); color: #fff; }
+#a1sheet .a1t.playing .num { background: #e8576f; border-color: #e8576f; color: #fff; }
+#a1sheet .a1t.playing .pl, #a1sheet .a1t.playing small { color: #fff; background: transparent; }
+#a1sheet .fila { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 4px 12px; }
+#a1sheet .fila label { display: flex; flex-direction: column; align-items: center; font-size: 11px; color: #8a7f70; gap: 3px; }
+#a1sheet .fila input { width: 74px; height: 40px; text-align: center; font-size: 18px; border: 1px solid #e6b43c; background: #fff7d6; color: #1f3a93; border-radius: 6px;
+  font-family: "Bradley Hand", "Noteworthy", "Segoe Print", cursive; font-weight: 700; }
+#a1sheet .fila input.ok { background: #d6f5dd; color: #146c2e; } #a1sheet .fila input.ko { background: #ffd9d9; color: #a11; }
+#a1sheet .lesl { border-bottom: 1px solid #efe3c4; }
+.a1shelf { display: flex; gap: 16px; align-items: flex-end; padding: 14px 14px 0; background: linear-gradient(#fff, #fff); border-radius: 16px 16px 0 0; }
+.a1shelf img { width: 120px; box-shadow: 6px 8px 16px rgba(0,0,0,.3); border-left: 4px solid rgba(0,0,0,.08); }
+.a1plank { height: 16px; background: linear-gradient(#a0765a, #7a563a 30%, #543a28); border-radius: 0 0 6px 6px; margin-bottom: 12px; }
 </style>
 </head>
 <body>
@@ -355,6 +403,9 @@ body.ja #masSeg { grid-template-columns: repeat(4, 1fr); }
   </section>
 </main>
 
+<div id="a1r"><div class="bar"><button id="a1rX" aria-label="Cerrar">✕</button><button class="les" id="a1rLes"></button><button id="a1rPg"></button></div>
+<div class="scroll" id="a1rScroll"></div><button class="arr l" id="a1rPrev" aria-label="Página anterior">‹</button><button class="arr r" id="a1rNext" aria-label="Página siguiente">›</button></div>
+<div id="a1sheet"><div class="sh" id="a1sh"></div></div>
 <div class="player" id="player"><div class="row"><button class="pbtn" id="playerPrev" aria-label="Pista anterior">⏮</button><div class="t grow" id="playerT"></div><button class="pbtn" id="playerNext" aria-label="Pista siguiente">⏭</button><button class="small muted" id="playerX" aria-label="Cerrar">✕</button></div><audio id="audio" controls preload="none"></audio></div>
 
 <nav class="tabs" id="tabs">
@@ -1434,6 +1485,7 @@ function a1Pages(sel) {
 }
 let ajLvl = localStorage.getItem("maruLvl") || "A2", a1Urls = [];
 async function a1Keys() {
+  await a1Data();
   const keys = await dbKeys().catch(() => []);
   const pages = new Set(), aud = {};
   for (const k of keys) {
@@ -1441,7 +1493,8 @@ async function a1Keys() {
     m = k.match(/^a1\/katsudou\/L(\d+)\/(.+)\.mp3$/i);
     if (m) (aud[+m[1]] = aud[+m[1]] || []).push({ key: k, label: m[2].replace(/^sa0*(\d+)_?/i, "Pista $1 ").replace(/^\d+n?_/, "").replace(/n$/, (x) => /^\d+n_/.test(m[2]) ? "" : x).replace(/_/g, " ") + (/^\d+n_/.test(m[2]) ? "  (lento)" : "") });
   }
-  for (const l in aud) aud[l].sort((a, b) => a.key.localeCompare(b.key));
+  for (const l in aud) { aud[l].sort((a, b) => a.key.localeCompare(b.key));
+    aud[l].forEach((t) => { const d = a1D && a1D.tit[t.key]; if (d) t.label = [`Pista ${d[0]}`, d[1], d[2]].filter(Boolean).join(" · "); }); }
   return { pages, aud };
 }
 function lvlSeg() {
@@ -1459,20 +1512,26 @@ async function renderA1(v) {
       <div class="pagesub">pp. ${ps[0]}–${ps[ps.length - 1]}${tr.length ? " · escucha mientras miras la página; el audio sigue sonando al bajar" : ""}. Toca una página para ampliarla.</div>`;
     if (tr.length) h += `<div class="grouph">AUDIOS (${tr.length})</div>` + tracksHTML(tr);
     else if (!isT) h += `<div class="card small muted">Los audios de esta lección aún no están en el móvil.</div>`;
-    h += `<div class="grouph">PÁGINAS</div>` + ps.map((p) => `<div class="a1pg" data-p="${p}"><div class="small muted">p. ${p}</div>${pages.has(p) ? `<img alt="p. ${p}">` : `<div class="card small muted">Página no importada</div>`}</div>`).join("");
+    h = h.replace(`<div class="pagesub">`, `<button class="btn block" id="a1Open" style="margin:8px 0 10px">📖 Abrir el libro en esta lección</button><div class="pagesub">`);
+    h += `<div class="grouph">PÁGINAS · toca una para abrirla como libro</div>` + ps.map((p) => `<div class="a1pg" data-p="${p}"><div class="small muted">p. ${p}</div>${pages.has(p) ? `<img alt="p. ${p}">` : `<div class="card small muted">Página no importada</div>`}</div>`).join("");
     v.innerHTML = h;
     $("ajBack").onclick = () => { ajSel = null; renderAudiosJa(); window.scrollTo(0, 0); };
+    $("a1Open").onclick = () => openA1Book(ps[0]);
     v.querySelectorAll("[data-track]").forEach((x) => { x.onclick = () => playTrack(x.dataset.track, x); if (x.dataset.track === playingKey) playingBtn = x; });
     syncPl();
     for (const d of v.querySelectorAll(".a1pg")) {
       const img = d.querySelector("img"); if (!img) continue;
       const b = await dbGet(`a1/pag/p${String(d.dataset.p).padStart(3, "0")}.jpg`); if (!b) continue;
       const u = URL.createObjectURL(b); a1Urls.push(u); img.src = u;
-      img.onclick = () => d.classList.toggle("zoom");
+      img.onclick = () => openA1Book(+d.dataset.p);
     }
     return;
   }
   let h = `<h2 class="pagetitle">Marugoto A1</h2><div class="pagesub">Starter (A1) · かつどう. Cada lección con sus páginas del libro y sus audios.</div>` + lvlSeg();
+  const cover = await dbGet("a1/portada.jpg");
+  if (pages.size) { const last = +localStorage.getItem("a1last");
+    h += `<div class="grouph">MI ESTANTERÍA</div><div class="a1shelf" id="a1Shelf">${cover ? `<img id="a1Cover" alt="Portada">` : ""}<div class="grow" style="padding-bottom:14px"><b class="jp">Marugoto 入門 A1 · かつどう</b><div class="small muted" style="margin:4px 0 10px">${last ? `Seguir por la p. ${last}` : "Ábrelo como un libro: audio en los iconos y casillas para escribir"}</div><button class="btn" id="a1Book">📖 Abrir el libro</button></div></div><div class="a1plank"></div>`;
+    if (!a1D || !Object.keys(a1D.icons).length) h += `<div class="card small">Para que suenen los iconos y se puedan rellenar las casillas, importa también <b>EKILINGO_marugoto_A1_extras.zip</b> (Drive › EKI TOOLS › EKILINGO, 0,4 MB).<button class="btn ghost block" id="ajImport2" style="margin-top:10px">Importar extras (.zip)</button></div>`; }
   if (!pages.size) h += `<div class="card"><p style="margin:0 0 10px">Las páginas y los audios de A1 se guardan una vez en el móvil desde <b>EKILINGO_marugoto_A1_para_el_movil.zip</b> (Google Drive › EKI TOOLS › EKILINGO). Solo quedan en este móvil.</p>
     <button class="btn block" id="ajImport">Importar Marugoto A1 (.zip)</button><div class="small muted" id="ajInfo" style="margin-top:8px"></div></div>`;
   A1_TOPICS.forEach(([p, name], i) => {
@@ -1485,10 +1544,163 @@ async function renderA1(v) {
   });
   if (aud[0]) h += `<div class="small muted" style="margin:12px 2px 4px;font-weight:700">Repaso</div>` + tracksHTML(aud[0]);
   v.innerHTML = h; bindLvl();
+  if (cover && $("a1Cover")) { const u = URL.createObjectURL(cover); a1Urls.push(u); $("a1Cover").src = u; $("a1Cover").onclick = () => openA1Book(); }
+  if ($("a1Book")) $("a1Book").onclick = () => openA1Book();
+  if ($("ajImport2")) $("ajImport2").onclick = () => $("sAudioFile").click();
   if ($("ajImport")) $("ajImport").onclick = () => $("sAudioFile").click();
   v.querySelectorAll("[data-a1]").forEach((b) => b.onclick = () => { ajSel = "a1|" + b.dataset.a1; renderAudiosJa(); window.scrollTo(0, 0); });
   v.querySelectorAll("[data-track]").forEach((x) => { x.onclick = () => playTrack(x.dataset.track, x); });
 }
+// ---- Marugoto A1 como libro: una página a pantalla completa, iconos de audio que suenan y casillas que se comprueban.
+// Datos privados en el móvil (IndexedDB): a1/iconos.json, a1/huecos.json, a1/titulos.json y a1/portada.jpg (EKILINGO_marugoto_A1_extras.zip)
+let a1D = null;
+async function a1Data() {
+  if (a1D) return a1D;
+  const get = async (k) => { try { const b = await dbGet(k); return b ? JSON.parse(await b.text()) : null; } catch (_) { return null; } };
+  const hu = (await get("a1/huecos.json")) || {};
+  a1D = { icons: (await get("a1/iconos.json")) || {}, huecos: hu.pag || {}, filas: hu.filas || {}, tit: (await get("a1/titulos.json")) || {} };
+  return a1D;
+}
+function a1Label(key) {
+  const t = a1D && a1D.tit[key];
+  if (!t) return null;
+  return [t[1], t[2]].filter(Boolean).join(" · ") || `Pista ${t[0]}`;
+}
+const A1KATA = { "ア": "a", "イ": "i", "ウ": "u", "エ": "e", "オ": "o", "カ": "ka", "キ": "ki", "ク": "ku", "ケ": "ke", "コ": "ko" };
+function a1norm(x) { x = String(x).normalize("NFKC").trim().toLowerCase().replace(/[()\s（）・、。,.→\-]/g, "");
+  return { "〇": "○", "◯": "○", "si": "○", "sí": "○", "x": "×", "no": "×", "✕": "×", "✗": "×" }[x] || x; }
+function a1ok(g, w) { g = a1norm(g); w = a1norm(w); return !!g && (g === w || g === A1KATA[w] || (w === "○" && g === "o")); }
+let a1Resp = {}; try { a1Resp = JSON.parse(localStorage.getItem("a1resp") || "{}"); } catch (_) {}
+const a1Save = () => localStorage.setItem("a1resp", JSON.stringify(a1Resp));
+function a1Lesson(p) {
+  for (let l = 1; l <= 18; l++) if (a1Pages(String(l)).includes(p)) return `Lesson ${l} · Topic ${Math.ceil(l / 2)}  ${A1_TOPICS[Math.ceil(l / 2) - 1][1]}`;
+  for (const k in A1_TESTS) if (A1_TESTS[k].includes(p)) return `テストとふりかえり ${k.slice(1)}`;
+  return "Marugoto A1";
+}
+const A1R = { open: false, page: 0, pages: [], playlist: [], url: null };
+async function openA1Book(page) {
+  await a1Data();
+  const { pages } = await a1Keys();
+  A1R.pages = [...pages].sort((a, b) => a - b);
+  if (!A1R.pages.length) return toast("Primero importa Marugoto A1 (.zip)");
+  page = +page || +localStorage.getItem("a1last") || A1R.pages[0];
+  if (!A1R.pages.includes(page)) page = A1R.pages.find((p) => p >= page) || A1R.pages[0];
+  A1R.open = true; document.body.classList.add("a1r-on");
+  history.pushState({ a1r: 1 }, "");
+  a1Show(page);
+}
+function closeA1Book(fromPop) {
+  if (!A1R.open) return;
+  A1R.open = false; document.body.classList.remove("a1r-on"); a1Sheet(null);
+  if (!fromPop && history.state && history.state.a1r) history.back();
+  syncPl();
+}
+window.addEventListener("popstate", () => { if ($("a1sheet").classList.contains("on")) { a1Sheet(null); history.pushState({ a1r: 1 }, ""); } else closeA1Book(true); });
+async function a1Show(p) {
+  A1R.page = p; localStorage.setItem("a1last", p); a1Sheet(null);
+  const sc = $("a1rScroll"), D = a1D;
+  $("a1rLes").textContent = a1Lesson(p) + "  ▾";
+  $("a1rPg").textContent = `p. ${p}`;
+  const i = A1R.pages.indexOf(p);
+  $("a1rPrev").style.visibility = i > 0 ? "" : "hidden"; $("a1rNext").style.visibility = i < A1R.pages.length - 1 ? "" : "hidden";
+  const icons = (D.icons[p] || []).slice().sort((a, b) => a.y - b.y || a.x - b.x);
+  A1R.playlist = icons.flatMap((s) => (s.archivos || []).map((f) => "a1/" + f.replace(/^\/+/, "")));
+  let h = `<div class="pg" id="a1pg"><img alt="p. ${p}">`;
+  icons.forEach((s, j) => { h += `<button class="ic" data-ic="${j}" style="left:${s.x * 100 - .6}%;top:${s.y * 100 - .5}%;width:${s.w * 100 + 1.2}%;height:${s.h * 100 + 1}%" aria-label="Audio"></button>`; });
+  const groups = {};
+  (D.huecos[p] || []).forEach((u, j) => { const k = `${p}:${j}`;
+    h += `<input class="hu" data-k="${k}" data-g="${esc(u.g)}" data-a="${esc(u.a)}" data-lab="${esc(u.k || "")}" data-h="${u.h}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(a1Resp[k] || "")}" style="left:${u.x * 100 + .1}%;top:${u.y * 100 + .1}%;width:${u.w * 100 - .2}%;height:${u.h * 100 - .2}%">`;
+    (groups[u.g] = groups[u.g] || { pistas: u.pistas, first: u }); });
+  const nums = (g) => { const out = []; String(g).split(/[,、]/).forEach((part) => { const n = (part.match(/\d+/g) || []).map(Number); if (/-/.test(part) && n.length === 2) for (let x = n[0]; x <= n[1]; x++) out.push(x); else out.push(...n); }); return out; };
+  const iconOf = (ps) => icons.find((s) => s.pistas.some((x) => ps.includes(x)));
+  const busy = new Set();
+  for (const g in groups) { const ic = iconOf(groups[g].pistas || nums(g)); const u = groups[g].first;
+    const x = ic ? (ic.x + ic.w) * 100 + 1 : u.x * 100, y = ic ? (ic.y + ic.h / 2) * 100 : u.y * 100 - 2.5;
+    if (ic) busy.add(ic);
+    h += `<button class="dot" data-chk="${esc(g)}" style="left:${Math.min(x, 92)}%;top:${y}%" aria-label="Comprobar">✓</button>`; }
+  (D.filas[p] || []).forEach((f, j) => { const ic = iconOf(nums(f.g));
+    const x = ic ? (ic.x + ic.w) * 100 + 1 + (busy.has(ic) ? 7 : 0) : 3, y = ic ? (ic.y + ic.h / 2) * 100 : 4 + j * 5;
+    h += `<button class="dot blue" data-fila="${j}" style="left:${Math.min(x, 92)}%;top:${y}%" aria-label="Responder">✎</button>`; });
+  h += `</div><div class="pgn">${i + 1} / ${A1R.pages.length} · desliza para pasar de página</div>`;
+  sc.innerHTML = h; sc.scrollTop = 0;
+  const b = await dbGet(`a1/pag/p${String(p).padStart(3, "0")}.jpg`);
+  if (A1R.url) URL.revokeObjectURL(A1R.url);
+  if (b) { A1R.url = URL.createObjectURL(b); const img = sc.querySelector("img"); img.onload = a1Fonts; img.src = A1R.url; }
+  sc.querySelectorAll("[data-ic]").forEach((el) => el.onclick = () => a1Icon(icons[+el.dataset.ic]));
+  const ins = [...sc.querySelectorAll("input.hu")];
+  ins.forEach((el, j) => {
+    el.oninput = () => { a1Resp[el.dataset.k] = el.value; a1Save(); el.classList.remove("ok", "ko"); };
+    el.onkeydown = (e) => { if (e.key !== "Enter") return; e.preventDefault();
+      const same = ins.filter((x) => x.dataset.g === el.dataset.g), k = same.indexOf(el);
+      if (k < same.length - 1) same[k + 1].focus(); else { el.blur(); a1Check(el.dataset.g); } };
+  });
+  sc.querySelectorAll("[data-chk]").forEach((el) => el.onclick = () => a1Check(el.dataset.chk));
+  sc.querySelectorAll("[data-fila]").forEach((el) => el.onclick = () => a1Fila(D.filas[p][+el.dataset.fila], p));
+  syncPl();
+}
+function a1Fonts() { const pg = $("a1pg"); if (!pg) return; const H = pg.clientHeight;
+  pg.querySelectorAll("input.hu").forEach((el) => el.style.fontSize = Math.max(11, +el.dataset.h * H * .62) + "px"); }
+window.addEventListener("resize", () => { if (A1R.open) a1Fonts(); });
+function a1Result(ins, dot) {
+  let ok = 0; const fails = [];
+  ins.forEach((el, j) => { const good = a1ok(el.value, el.dataset.a); el.classList.toggle("ok", good); el.classList.toggle("ko", !good);
+    if (good) ok++; else fails.push(`${el.dataset.lab || j + 1}: ${el.dataset.a}`); });
+  sfx(ok === ins.length);
+  if (dot) { dot.textContent = ok === ins.length ? "✓" : `${ok}/${ins.length}`; dot.classList.toggle("good", ok === ins.length); dot.classList.toggle("res", ok !== ins.length); }
+  toast(`${ok}/${ins.length} bien` + (fails.length ? ` · correctas → ${fails.join("   ")}` : " · ¡perfecto!"), fails.length ? 6000 : 2500);
+  return { ok, fails };
+}
+function a1Check(g) {
+  const sc = $("a1rScroll"), ins = [...sc.querySelectorAll("input.hu")].filter((x) => x.dataset.g === g);
+  if (ins.length) a1Result(ins, [...sc.querySelectorAll("[data-chk]")].find((d) => d.dataset.chk === g));
+}
+function a1Sheet(html) {
+  const s = $("a1sheet");
+  if (html === null) { s.classList.remove("on"); return; }
+  $("a1sh").innerHTML = html; s.classList.add("on");
+  s.onclick = (e) => { if (e.target === s) a1Sheet(null); };
+  const x = $("a1sh").querySelector(".x"); if (x) x.onclick = () => a1Sheet(null);
+}
+function a1Icon(sp) {
+  const files = (sp.archivos || []).map((f) => "a1/" + f.replace(/^\/+/, ""));
+  if (!files.length) return;
+  if (files.length === 1) return playTrack(files[0], null, a1Label(files[0]));
+  const ps = sp.pistas, head = ps.length > 1 ? `${String(ps[0]).padStart(3, "0")}-${String(ps[ps.length - 1]).padStart(3, "0")}` : String(ps[0]).padStart(3, "0");
+  let h = `<h3>Pistas ${head}<span class="x">✕</span></h3><div class="sub">${files.length} pistas · toca para escuchar, otra vez = pausa</div>`;
+  files.forEach((k) => { const t = (a1D.tit[k] || [0, "", ""]);
+    h += `<button class="track a1t" data-track="${esc(k)}"><span class="num">${esc(t[1] || "•")}</span><span class="grow">${esc(t[2] || "Pista " + t[0])}</span><span class="pl">▶</span><small>${String(t[0]).padStart(3, "0")}</small></button>`; });
+  a1Sheet(h);
+  $("a1sh").querySelectorAll("[data-track]").forEach((b) => b.onclick = () => playTrack(b.dataset.track, b, a1Label(b.dataset.track)));
+  syncPl();
+}
+function a1Fila(f, p) {
+  let h = `<h3>Ejercicio ${esc(f.g)}<span class="x">✕</span></h3><div class="sub">Escucha el audio y escribe las respuestas</div><div class="fila">`;
+  f.items.forEach(([lab, a]) => { const k = `${p}:${f.g}:${lab}`;
+    h += `<label>${esc(lab)}<input data-k="${esc(k)}" data-a="${esc(a)}" data-lab="${esc(lab)}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(a1Resp[k] || "")}"></label>`; });
+  h += `</div><button class="btn block" id="a1fOk">✓ Comprobar</button>`;
+  a1Sheet(h);
+  const ins = [...$("a1sh").querySelectorAll("input")];
+  ins.forEach((el, j) => { el.oninput = () => { a1Resp[el.dataset.k] = el.value; a1Save(); el.classList.remove("ok", "ko"); };
+    el.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); if (ins[j + 1]) ins[j + 1].focus(); else { el.blur(); a1Result(ins); } } }; });
+  $("a1fOk").onclick = () => a1Result(ins);
+}
+function a1Step(d) { const i = A1R.pages.indexOf(A1R.page), q = A1R.pages[i + d]; if (q) a1Show(q); }
+$("a1rX").onclick = () => closeA1Book();
+$("a1rPrev").onclick = () => a1Step(-1);
+$("a1rNext").onclick = () => a1Step(1);
+$("a1rPg").onclick = () => a1Step(1);
+$("a1rLes").onclick = () => {
+  let h = `<h3>Ir a…<span class="x">✕</span></h3><div class="sub">Lecciones de Marugoto A1</div>`;
+  for (let l = 1; l <= 18; l++) { const ps = a1Pages(String(l)); h += `<button class="listbtn lesl" data-go="${ps[0]}"><div class="grow jp">Lesson ${l} · ${A1_TOPICS[Math.ceil(l / 2) - 1][1]}<small>pp. ${ps[0]}–${ps[4]}</small></div>›</button>`;
+    if (l === 10 || l === 18) { const k = l === 10 ? "t1" : "t2"; h += `<button class="listbtn lesl" data-go="${A1_TESTS[k][0]}"><div class="grow jp">テストとふりかえり ${k.slice(1)}<small>pp. ${A1_TESTS[k].join("–")}</small></div>›</button>`; } }
+  a1Sheet(h);
+  $("a1sh").querySelectorAll("[data-go]").forEach((b) => b.onclick = () => a1Show(+b.dataset.go));
+};
+(() => { let x0 = 0, y0 = 0, t0 = 0; const sc = $("a1rScroll");
+  sc.addEventListener("touchstart", (e) => { if (e.touches.length !== 1) { t0 = 0; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive: true });
+  sc.addEventListener("touchend", (e) => { if (!t0 || (window.visualViewport && visualViewport.scale > 1.05)) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+    if (Date.now() - t0 < 700 && Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) a1Step(dx < 0 ? 1 : -1); t0 = 0; }, { passive: true });
+})();
 function tracksHTML(list) { return `<div class="card">${list.map((t) => `<button class="track" data-track="${esc(t.key)}"><span class="pl">▶</span><span class="grow">${esc(t.label)}</span></button>`).join("")}</div>`; }
 
 // audios en IndexedDB (se importan una vez desde un .zip y quedan en el móvil)
@@ -1519,26 +1731,26 @@ function syncPl() {
     b.querySelector(".pl").textContent = cur && !a.paused && !a.ended ? PAUSE_ICON : "▶";
   });
 }
-async function playTrack(key, btn) {
+async function playTrack(key, btn, label) {
   const a0 = $("audio");
   if (key === playingKey && a0.src) { if (a0.paused || a0.ended) a0.play().catch(() => {}); else a0.pause(); return; }
   const blob = await dbGet(key);
   if (!blob) return toast("No encuentro ese audio. Vuelve a importarlos.");
   const a = $("audio"); if (a.src) URL.revokeObjectURL(a.src);
   a.src = URL.createObjectURL(blob); a.play().catch(() => {});
-  const name = btn && btn.querySelector(".grow") ? btn.querySelector(".grow").textContent.trim() : key.split("/").pop();
+  const name = label || (btn && btn.querySelector(".grow") ? btn.querySelector(".grow").textContent.trim() : key.split("/").pop());
   const m = key.match(/^(?:(a1)\/)?(katsudou|rikai)\/L(\d+)\//);
   $("playerT").textContent = m ? `${m[1] ? "A1" : "A2"} · ${m[3] === "00" ? "Repaso" : "L" + +m[3]} · ${name}` : name;
   $("player").classList.add("on"); document.body.classList.add("playing-on");
   playingBtn = btn; playingKey = key; syncPl();
 }
 // pistas de la pantalla abierta, para ⏮ ⏭
-function queueKeys() { return [...document.querySelectorAll("#v-audiosja [data-track], #v-libro [data-track], #v-audios [data-track]")].map((b) => b.dataset.track); }
+function queueKeys() { if (A1R.open) return A1R.playlist; return [...document.querySelectorAll("#v-audiosja [data-track], #v-libro [data-track], #v-audios [data-track]")].map((b) => b.dataset.track); }
 function syncQueue() { const q = queueKeys(), i = q.indexOf(playingKey); $("playerPrev").disabled = i <= 0; $("playerNext").disabled = i < 0 || i >= q.length - 1; }
 function stepTrack(d) {
   const q = queueKeys(), i = q.indexOf(playingKey); if (i < 0 || !q[i + d]) return;
   const k = q[i + d], b = [...document.querySelectorAll("[data-track]")].find((x) => x.dataset.track === k);
-  playTrack(k, b); if (b) b.scrollIntoView({ block: "nearest" });
+  playTrack(k, b, A1R.open ? a1Label(k) : undefined); if (b) b.scrollIntoView({ block: "nearest" });
 }
 $("playerPrev").onclick = () => stepTrack(-1);
 $("playerNext").onclick = () => stepTrack(1);
@@ -1560,7 +1772,7 @@ async function importAudioZip(file) {
     const method = cd.getUint16(p + 10, true), csize = cd.getUint32(p + 20, true), usize = cd.getUint32(p + 24, true), nlen = cd.getUint16(p + 28, true), elen = cd.getUint16(p + 30, true), clen = cd.getUint16(p + 32, true), loff = cd.getUint32(p + 42, true);
     let name = dec.decode(new Uint8Array(cd.buffer, cd.byteOffset + p + 46, nlen));
     p += 46 + nlen + elen + clen;
-    if (!/\.(mp3|jpg)$/i.test(name)) continue;
+    if (!/\.(mp3|jpg|json)$/i.test(name)) continue;
     if (official) {   // zip oficial de la Japan Foundation (A1 Starter かつどう): cada mp3 a su lección
       const f = name.split("/").pop(), m = name.match(/Lesson[ _-]*0*(\d+)/i) || name.match(/(?:^|\/)L0*(\d+)(?:\/|$)/);
       const l = m && +m[1] >= 1 && +m[1] <= 18 ? +m[1] : 0;
@@ -1569,18 +1781,18 @@ async function importAudioZip(file) {
     if (method !== 0 && !(method === 8 && "DecompressionStream" in window)) { info.textContent = "Este .zip no se puede leer en este móvil."; return; }
     const lh = new DataView(await file.slice(loff, loff + 30).arrayBuffer());
     const start = loff + 30 + lh.getUint16(26, true) + lh.getUint16(28, true);
-    const jpg = /\.jpg$/i.test(name), type = jpg ? "image/jpeg" : "audio/mpeg";
+    const jpg = /\.jpg$/i.test(name), json = /\.json$/i.test(name), type = jpg ? "image/jpeg" : json ? "application/json" : "audio/mpeg";
     let blob = file.slice(start, start + csize);
     if (method === 8) blob = await new Response(blob.stream().pipeThrough(new DecompressionStream("deflate-raw"))).blob();
     if (method === 8 && usize && blob.size !== usize) continue;
     await dbPut(name, new Blob([await blob.arrayBuffer()], { type }));
-    if (jpg) pags++; else saved++; done++;
+    if (jpg) pags++; else if (!json) saved++; done++;
     if (done % 10 === 0) info.textContent = `Guardando… ${done} de ${count}`;
   }
-  audioCache = null;
+  audioCache = null; a1D = null;
   info.textContent = `${saved} audios${pags ? ` y ${pags} páginas` : ""} guardados en el móvil. Ya funcionan sin internet.`;
   if (masView === "audiosja" || masView === "libro") renderMas();
-  toast(`${saved} audios${pags ? ` y ${pags} páginas` : ""} importados`);
+  toast(saved || pags ? `${saved} audios${pags ? ` y ${pags} páginas` : ""} importados` : "Libro interactivo de A1 importado");
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   if (current === "mas") renderMas();
 }
