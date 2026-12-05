@@ -160,6 +160,11 @@ details.ap > summary::-webkit-details-marker { display: none; }
 .player.on { display: block; }
 .player .t { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
 .player audio { width: 100%; height: 36px; }
+.player .row { align-items: center; gap: 6px; }
+.player .t { margin-bottom: 0; text-align: center; font-weight: 600; color: var(--text); }
+.player .pbtn { width: 40px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); font-size: 15px; flex: none; }
+.player .pbtn:disabled { opacity: .3; }
+body.playing-on #v-audiosja { padding-bottom: 130px; }
 .sheet-bg { position: fixed; inset: 0; background: rgba(20,25,35,.35); z-index: 20; display: none; }
 .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--panel); border-radius: 20px 20px 0 0; border-top: 1px solid var(--border);
   max-height: 88dvh; overflow-y: auto; padding: 10px 16px calc(var(--safe-b) + 20px); transform: translateY(105%); transition: transform .25s ease; }
@@ -350,7 +355,7 @@ body.ja #masSeg { grid-template-columns: repeat(4, 1fr); }
   </section>
 </main>
 
-<div class="player" id="player"><div class="row"><div class="t grow" id="playerT"></div><button class="small muted" id="playerX" aria-label="Cerrar">✕</button></div><audio id="audio" controls preload="none"></audio></div>
+<div class="player" id="player"><div class="row"><button class="pbtn" id="playerPrev" aria-label="Pista anterior">⏮</button><div class="t grow" id="playerT"></div><button class="pbtn" id="playerNext" aria-label="Pista siguiente">⏭</button><button class="small muted" id="playerX" aria-label="Cerrar">✕</button></div><audio id="audio" controls preload="none"></audio></div>
 
 <nav class="tabs" id="tabs">
   <button data-p="reto"><span class="dot" id="retoDot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Hoy</button>
@@ -1507,7 +1512,7 @@ async function audioList() {
 let playingBtn = null, playingKey = null;
 const PAUSE_ICON = "❚❚";
 function syncPl() {
-  const a = $("audio");
+  const a = $("audio"); if ($("playerPrev")) syncQueue();
   document.querySelectorAll(".track").forEach((b) => {
     const cur = playingKey && b.dataset.track === playingKey;
     b.classList.toggle("playing", !!cur);
@@ -1521,11 +1526,23 @@ async function playTrack(key, btn) {
   if (!blob) return toast("No encuentro ese audio. Vuelve a importarlos.");
   const a = $("audio"); if (a.src) URL.revokeObjectURL(a.src);
   a.src = URL.createObjectURL(blob); a.play().catch(() => {});
-  $("playerT").textContent = key.replace(/^(\w+)\/L(\d+)\//, (m, b, l) => `${b === "katsudou" ? "かつどう" : "りかい"} L${+l} · `);
-  $("player").classList.add("on");
+  const name = btn && btn.querySelector(".grow") ? btn.querySelector(".grow").textContent.trim() : key.split("/").pop();
+  const m = key.match(/^(?:(a1)\/)?(katsudou|rikai)\/L(\d+)\//);
+  $("playerT").textContent = m ? `${m[1] ? "A1" : "A2"} · ${m[3] === "00" ? "Repaso" : "L" + +m[3]} · ${name}` : name;
+  $("player").classList.add("on"); document.body.classList.add("playing-on");
   playingBtn = btn; playingKey = key; syncPl();
 }
-$("playerX").onclick = () => { $("audio").pause(); $("player").classList.remove("on"); playingKey = null; playingBtn = null; syncPl(); };
+// pistas de la pantalla abierta, para ⏮ ⏭
+function queueKeys() { return [...document.querySelectorAll("#v-audiosja [data-track], #v-libro [data-track], #v-audios [data-track]")].map((b) => b.dataset.track); }
+function syncQueue() { const q = queueKeys(), i = q.indexOf(playingKey); $("playerPrev").disabled = i <= 0; $("playerNext").disabled = i < 0 || i >= q.length - 1; }
+function stepTrack(d) {
+  const q = queueKeys(), i = q.indexOf(playingKey); if (i < 0 || !q[i + d]) return;
+  const k = q[i + d], b = [...document.querySelectorAll("[data-track]")].find((x) => x.dataset.track === k);
+  playTrack(k, b); if (b) b.scrollIntoView({ block: "nearest" });
+}
+$("playerPrev").onclick = () => stepTrack(-1);
+$("playerNext").onclick = () => stepTrack(1);
+$("playerX").onclick = () => { $("audio").pause(); $("player").classList.remove("on"); document.body.classList.remove("playing-on"); playingKey = null; playingBtn = null; syncPl(); };
 ["play", "playing", "pause", "ended"].forEach((ev) => $("audio").addEventListener(ev, syncPl));
 async function importAudioZip(file) {
   // .zip sin comprimir (ZIP_STORED): se leen las cabeceras y cada mp3 se guarda tal cual en el móvil
