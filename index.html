@@ -202,7 +202,7 @@ details.ap > summary::-webkit-details-marker { display: none; }
 .hidden { display: none !important; }
 body:not(.ja) .ja-only, body.ja .en-only { display: none; }
 body:not(.ja) #masSeg { grid-template-columns: repeat(2, 1fr); }
-body.ja #masSeg { grid-template-columns: repeat(5, 1fr); }
+body.ja #masSeg { grid-template-columns: repeat(4, 1fr); }
 .axex { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 14px 16px; }
 .axex b { font-size: 16px; }
 .axbar { height: 6px; background: var(--card-hi); border-radius: 3px; overflow: hidden; margin-top: 8px; }
@@ -241,6 +241,9 @@ body.ja #masSeg { grid-template-columns: repeat(5, 1fr); }
     <a class="classbtn hidden" id="classBtn" href="https://meet.google.com/ebq-ixvm-ytm" target="_blank" rel="noopener">
       <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-4v12l-6-4"/></svg></span>
       <span class="grow"><b>Clase de japonés</b><small>Entrar a Google Meet</small></span><span class="go">›</span></a>
+    <button class="classbtn hidden" id="maruBtn" style="width:100%;text-align:left;margin-top:8px">
+      <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></span>
+      <span class="grow"><b>Marugoto A2</b><small>Audios por lección y páginas que trabajamos</small></span><span class="go">›</span></button>
     <div class="card reto"><div class="row"><b class="grow" style="font-size:17px">Reto de hoy</b></div>
       <div class="progress"><i id="retoBar"></i></div><div id="retoSteps"></div></div>
     <div class="card" id="exprCard"></div>
@@ -327,7 +330,7 @@ body.ja #masSeg { grid-template-columns: repeat(5, 1fr); }
   <!-- MÁS: apuntes (y en japonés: libro, lecturas, diario) -->
   <section class="page" id="p-mas">
     <div class="seg hidden" id="masSeg">
-      <button data-v="audios" class="en-only">Traducir</button><button data-v="libro" class="ja-only">Libro</button><button data-v="audiosja" class="ja-only">Audios</button><button data-v="lecturas" class="ja-only">Lecturas</button><button data-v="diario" class="ja-only">Diario</button><button data-v="apuntes">Apuntes</button>
+      <button data-v="audios" class="en-only">Traducir</button><button data-v="audiosja" class="ja-only">Marugoto</button><button data-v="lecturas" class="ja-only">Lecturas</button><button data-v="diario" class="ja-only">Diario</button><button data-v="apuntes">Apuntes</button>
     </div>
     <div id="v-apuntes">
       <h2 class="pagetitle">Apuntes</h2>
@@ -554,6 +557,8 @@ async function setLang(lang, manual) {
   LANG = lang; LG = LANGS[lang]; JA = lang === "ja"; CFG.lang = lang; store(DKEY, CFG);
   document.body.classList.toggle("ja", JA);
   $("classBtn").classList.toggle("hidden", !JA);
+  $("maruBtn").classList.toggle("hidden", !JA);
+  $("maruBtn").onclick = () => { libroSel = null; ajSel = null; masView = "audiosja"; show("mas"); window.scrollTo(0, 0); };
   document.querySelectorAll("#langSw button").forEach((b) => b.classList.toggle("on", b.dataset.l === lang));
   PROG = load(LG.prog, null) || newProg();
   PROG.cards = PROG.cards || {}; PROG.days = PROG.days || []; PROG.retos = PROG.retos || {}; PROG.reto_desde = PROG.reto_desde || today();
@@ -576,8 +581,8 @@ async function setLang(lang, manual) {
   apuntesHTML = null; audioCache = null; resetCards(); resetTest(); fillDecks(); libroSel = null; lecSel = null; diaSel = null;
   AX.ex = null;
   if (!JA && ["libro", "lecturas", "diario"].includes(masView)) masView = "audios";
-  if (JA && masView === "audios") masView = "libro";
-  if (JA && masView === "apuntes" && !CFG.masView) masView = "libro";
+  if (JA && masView === "audios") masView = "audiosja";
+  if (JA && masView === "apuntes" && !CFG.masView) masView = "audiosja";
   renderAll();
 }
 function exprOfDay(day = today()) {
@@ -1241,8 +1246,9 @@ document.querySelectorAll("#masSeg button").forEach((b) => b.onclick = () => { m
 function renderMas() {
   if (!DATA) return;
   if (!JA && !["apuntes", "audios"].includes(masView)) masView = "audios";
-  if (JA && masView === "audios") masView = "libro";
-  document.querySelectorAll("#masSeg button").forEach((b) => b.classList.toggle("on", b.dataset.v === masView));
+  if (JA && masView === "audios") masView = "audiosja";
+  if (JA && masView === "libro" && !libroSel) masView = "audiosja";   // la lista de páginas está dentro de Marugoto
+  document.querySelectorAll("#masSeg button").forEach((b) => b.classList.toggle("on", b.dataset.v === masView || (masView === "libro" && b.dataset.v === "audiosja")));
   if (!JA && masView === "audiosja") masView = "audios";
   for (const v of ["apuntes", "audios", "libro", "audiosja", "lecturas", "diario"]) $("v-" + v).classList.toggle("hidden", v !== masView);
   if (masView === "audiosja") renderAudiosJa();
@@ -1321,7 +1327,7 @@ async function renderLibro() {
     v.querySelectorAll("[data-les]").forEach((b) => b.onclick = () => { libroSel = { lessonKey: b.dataset.les }; renderLibro(); window.scrollTo(0, 0); });
     return;
   }
-  let h = `<button class="small muted" id="lbBack" style="margin:8px 0">‹ Libro</button>`;
+  let h = `<button class="small muted" id="lbBack" style="margin:8px 0">‹ Marugoto</button>`;
   if (libroSel.lessonKey) {
     const [b, l] = libroSel.lessonKey.split("|");
     h += `<h2 class="pagetitle jp">${b === "katsudou" ? "かつどう" : "りかい"} · Lección ${+l}</h2><div class="pagesub">Pulsa ▶ para escuchar. «(lento)» son versiones con pausas.</div>`;
@@ -1339,7 +1345,7 @@ async function renderLibro() {
   }
   v.innerHTML = h;
   bindEnts(v);
-  $("lbBack").onclick = () => { libroSel = null; libroReto = false; renderLibro(); window.scrollTo(0, 0); };
+  $("lbBack").onclick = () => { libroSel = null; libroReto = false; masView = "audiosja"; renderMas(); window.scrollTo(0, 0); };
   if ($("lbCards")) $("lbCards").onclick = () => { const s = libroSel; startCards(false, s.ids.map((id) => BYID[id]).filter(Boolean), s.titulo, () => { show("mas"); }); show("tarjetas"); };
   if ($("lbDone")) $("lbDone").onclick = () => { libroReto = false; libroSel = null; retoStep("libro"); show("reto"); };
   v.querySelectorAll("[data-track]").forEach((b) => { b.onclick = () => playTrack(b.dataset.track, b); if (b.dataset.track === playingKey) playingBtn = b; });
@@ -1357,7 +1363,15 @@ async function renderAudiosJa() {   // audios del libro Marugoto A2, por lecció
     syncPl();
     return;
   }
-  let h = `<h2 class="pagetitle">Audios del libro</h2><div class="pagesub">Marugoto A2: かつどう y りかい, por lección. Funcionan sin internet.</div>`;
+  let h = `<h2 class="pagetitle">Marugoto A2</h2><div class="pagesub">Elementary 1 (A2) · かつどう y りかい. Los audios funcionan sin internet.</div>`;
+  const secs = DATA.libro_secs || [];
+  if (secs.length) {   // páginas que trabajamos en clase (las más recientes arriba)
+    h += `<div class="grouph">PÁGINAS QUE TRABAJAMOS</div>`;
+    secs.map((s, i) => [s, i]).filter(([s]) => /A2/.test(s.libro)).reverse().slice(0, 6).forEach(([s, i]) => {
+      h += `<button class="listbtn" data-sec="${i}"><div class="grow jp">${esc(s.libro)} · ${esc(s.sub || "")}<small>${s.ids.length} palabras${s.lessons.length ? " · audio lecciones " + s.lessons.join(" y ") : ""}</small></div>›</button>`; });
+    h += `<button class="listbtn" id="ajAllSecs"><div class="grow">Ver todas las páginas<small>${secs.length} apartados, también de A1</small></div>›</button>`;
+  }
+  h += `<div class="grouph">AUDIOS POR LECCIÓN</div>`;
   if (!tracks.length) h += `<div class="card"><p style="margin:0 0 10px">Los audios se guardan una vez en el móvil desde el archivo <b>EKILINGO_audios_A2_para_el_movil.zip</b> (Google Drive › EKI TOOLS › EKILINGO).</p>
     <button class="btn block" id="ajImport">Importar audios (.zip)</button><div class="small muted" id="ajInfo" style="margin-top:8px"></div></div>`;
   const byLesson = {};
@@ -1366,7 +1380,13 @@ async function renderAudiosJa() {   // audios del libro Marugoto A2, por lecció
   for (const k of Object.keys(byLesson).sort()) { const [b, l] = k.split("|");
     if (b !== cur) { cur = b; h += `<div class="grouph jp">${b === "katsudou" ? "かつどう (actividades)" : "りかい (comprensión)"}</div>`; }
     h += `<button class="listbtn" data-les="${esc(k)}"><div class="grow jp">Lección ${+l}<small>Topic ${Math.ceil(+l / 2)} · ${byLesson[k].length} pistas</small></div>›</button>`; }
+  h += `<div class="grouph">EL LIBRO Y MATERIAL OFICIAL</div>
+    <a class="listbtn" href="https://marugoto.jpf.go.jp/en/download/" target="_blank" rel="noopener"><div class="grow">Descargas oficiales gratis<small>Japan Foundation: vocabulario, frases, hojas de ejercicios y audios</small></div>›</a>
+    <a class="listbtn" href="https://marugotoweb.jp/" target="_blank" rel="noopener"><div class="grow">MARUGOTO Plus<small>Web oficial gratis con vídeos y práctica por topic</small></div>›</a>
+    <a class="listbtn" href="https://play.google.com/store/search?q=marugoto%20elementary%201%20A2&c=books" target="_blank" rel="noopener"><div class="grow">Libro digital (Google Play Libros)<small>Versión oficial en e-book para leerlo en el móvil</small></div>›</a>`;
   v.innerHTML = h;
+  v.querySelectorAll("[data-sec]").forEach((b) => b.onclick = () => openLibro(secs[+b.dataset.sec]));
+  if ($("ajAllSecs")) $("ajAllSecs").onclick = () => { libroSel = null; masView = "libro"; $("v-audiosja").classList.add("hidden"); $("v-libro").classList.remove("hidden"); renderLibro(); window.scrollTo(0, 0); };
   if ($("ajImport")) $("ajImport").onclick = () => $("sAudioFile").click();
   v.querySelectorAll("[data-les]").forEach((b) => b.onclick = () => { ajSel = b.dataset.les; renderAudiosJa(); window.scrollTo(0, 0); });
 }
