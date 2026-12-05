@@ -1373,7 +1373,7 @@ async function renderAudiosJa() {   // audios del libro Marugoto A2, por lecció
   const tracks = await audioList();
   if (ajSel) {
     const [b, l] = ajSel.split("|");
-    v.innerHTML = `<button class="small muted" id="ajBack" style="margin:8px 0">‹ Audios</button><h2 class="pagetitle jp">${b === "katsudou" ? "かつどう" : "りかい"} · Lección ${+l}</h2><div class="pagesub">Pulsa ▶ para escuchar. «(lento)» son versiones con pausas.</div>` + tracksHTML(tracks.filter((t) => t.book === b && t.lesson === +l));
+    v.innerHTML = `<button class="small muted" id="ajBack" style="margin:8px 0">‹ Marugoto</button><h2 class="pagetitle jp">${b === "katsudou" ? "かつどう" : "りかい"} · ${+l ? `Topic ${Math.ceil(+l / 2)} · Lesson ${+l}` : "Lesson Review (Can-do)"}</h2><div class="pagesub">Pulsa ▶ para escuchar. «(lento)» son versiones con pausas.</div>` + tracksHTML(tracks.filter((t) => t.book === b && t.lesson === +l));
     $("ajBack").onclick = () => { ajSel = null; renderAudiosJa(); window.scrollTo(0, 0); };
     v.querySelectorAll("[data-track]").forEach((x) => { x.onclick = () => playTrack(x.dataset.track, x); if (x.dataset.track === playingKey) playingBtn = x; });
     syncPl();
@@ -1392,10 +1392,18 @@ async function renderAudiosJa() {   // audios del libro Marugoto A2, por lecció
     <button class="btn block" id="ajImport">Importar audios (.zip)</button><div class="small muted" id="ajInfo" style="margin-top:8px"></div></div>`;
   const byLesson = {};
   for (const t of tracks) { const k = t.book + "|" + t.lesson; (byLesson[k] = byLesson[k] || []).push(t); }
-  let cur = null;
-  for (const k of Object.keys(byLesson).sort()) { const [b, l] = k.split("|");
-    if (b !== cur) { cur = b; h += `<div class="grouph jp">${b === "katsudou" ? "かつどう (actividades)" : "りかい (comprensión)"}</div>`; }
-    h += `<button class="listbtn" data-les="${esc(k)}"><div class="grow jp">Lección ${+l}<small>Topic ${Math.ceil(+l / 2)} · ${byLesson[k].length} pistas</small></div>›</button>`; }
+  for (const b of ["katsudou", "rikai"]) {   // igual que la web de la Japan Foundation: libro › Topic › Lesson
+    const ls = Object.keys(byLesson).filter((k) => k.startsWith(b + "|")).map((k) => +k.split("|")[1]).sort((x, y) => x - y);
+    if (!ls.length) continue;
+    h += `<div class="grouph jp" style="margin-top:18px">${b === "katsudou" ? "かつどう · Katsudoo (actividades)" : "りかい · Rikai (comprensión)"}</div>`;
+    let topic = 0;
+    for (const l of ls.filter((x) => x > 0)) {
+      const t = Math.ceil(l / 2);
+      if (t !== topic) { topic = t; h += `<div class="small muted" style="margin:10px 2px 4px;font-weight:700">Topic ${t}</div>`; }
+      h += `<button class="listbtn" data-les="${b}|${l}"><div class="grow">Lesson ${l}<small>${byLesson[b + "|" + l].length} pistas</small></div>›</button>`;
+    }
+    if (byLesson[b + "|0"]) h += `<div class="small muted" style="margin:10px 2px 4px;font-weight:700">Repaso</div><button class="listbtn" data-les="${b}|0"><div class="grow">Lesson Review (Can-do)<small>${byLesson[b + "|0"].length} pistas</small></div>›</button>`;
+  }
   h += `<div class="grouph">EL LIBRO Y MATERIAL OFICIAL</div>
     <a class="listbtn" href="https://marugoto.jpf.go.jp/en/download/" target="_blank" rel="noopener"><div class="grow">Descargas oficiales gratis<small>Japan Foundation: vocabulario, frases, hojas de ejercicios y audios</small></div>›</a>
     <a class="listbtn" href="https://marugotoweb.jp/" target="_blank" rel="noopener"><div class="grow">MARUGOTO Plus<small>Web oficial gratis con vídeos y práctica por topic</small></div>›</a>
@@ -1418,7 +1426,9 @@ let audioCache = null;
 async function audioList() {
   if (audioCache) return audioCache;
   let keys = []; try { keys = await dbKeys(); } catch (_) {}
-  audioCache = keys.map((k) => { const m = k.match(/^(katsudou|rikai)\/L(\d+)\/(.+)\.mp3$/i); if (!m) return null;
+  audioCache = keys.map((k) => { const cd = k.match(/^(katsudou|rikai)\/\d+_can-do_(\d+)_\((\d+)_.+\.mp3$/i);
+    if (cd) return { key: k, book: cd[1].toLowerCase(), lesson: 0, label: `Can-do ${cd[2]} · lección ${+cd[3]}` };
+    const m = k.match(/^(katsudou|rikai)\/L(\d+)\/(.+)\.mp3$/i); if (!m) return null;
     const f = m[3]; const slow = /^\d+n_/.test(f); let label = f.replace(/^\d+n?_/, "").replace(/ü`/g, "～").replace(/_/g, " ");
     if (slow) label = label.replace(/n /, " ") + "  (lento)";
     return { key: k, book: m[1].toLowerCase(), lesson: +m[2], label }; }).filter(Boolean).sort((a, b) => a.key.localeCompare(b.key));
