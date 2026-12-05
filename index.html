@@ -1537,17 +1537,26 @@ async function importAudioZip(file) {
   if (cdOff === 0xffffffff || count === 0xffff) return toast("El .zip es demasiado grande para leerlo aquí.");
   const cd = new DataView(await file.slice(cdOff, cdOff + cdSize).arrayBuffer());
   const dec = new TextDecoder("utf-8"); let p = 0, done = 0, saved = 0, pags = 0;
+  const official = /MarugotoStarter.*Activit/i.test(file.name || "");
   for (let n = 0; n < count; n++) {
     if (cd.getUint32(p, true) !== 0x02014b50) break;
-    const method = cd.getUint16(p + 10, true), csize = cd.getUint32(p + 20, true), nlen = cd.getUint16(p + 28, true), elen = cd.getUint16(p + 30, true), clen = cd.getUint16(p + 32, true), loff = cd.getUint32(p + 42, true);
-    const name = dec.decode(new Uint8Array(cd.buffer, cd.byteOffset + p + 46, nlen));
+    const method = cd.getUint16(p + 10, true), csize = cd.getUint32(p + 20, true), usize = cd.getUint32(p + 24, true), nlen = cd.getUint16(p + 28, true), elen = cd.getUint16(p + 30, true), clen = cd.getUint16(p + 32, true), loff = cd.getUint32(p + 42, true);
+    let name = dec.decode(new Uint8Array(cd.buffer, cd.byteOffset + p + 46, nlen));
     p += 46 + nlen + elen + clen;
     if (!/\.(mp3|jpg)$/i.test(name)) continue;
-    if (method !== 0) { info.textContent = "El .zip está comprimido: usa los «EKILINGO_…_para_el_movil.zip» que preparé."; return; }
+    if (official) {   // zip oficial de la Japan Foundation (A1 Starter かつどう): cada mp3 a su lección
+      const f = name.split("/").pop(), m = name.match(/Lesson[ _-]*0*(\d+)/i) || name.match(/(?:^|\/)L0*(\d+)(?:\/|$)/);
+      const l = m && +m[1] >= 1 && +m[1] <= 18 ? +m[1] : 0;
+      name = `a1/katsudou/L${String(l).padStart(2, "0")}/${f}`;
+    }
+    if (method !== 0 && !(method === 8 && "DecompressionStream" in window)) { info.textContent = "Este .zip no se puede leer en este móvil."; return; }
     const lh = new DataView(await file.slice(loff, loff + 30).arrayBuffer());
     const start = loff + 30 + lh.getUint16(26, true) + lh.getUint16(28, true);
-    const jpg = /\.jpg$/i.test(name);
-    await dbPut(name, new Blob([await file.slice(start, start + csize).arrayBuffer()], { type: jpg ? "image/jpeg" : "audio/mpeg" }));
+    const jpg = /\.jpg$/i.test(name), type = jpg ? "image/jpeg" : "audio/mpeg";
+    let blob = file.slice(start, start + csize);
+    if (method === 8) blob = await new Response(blob.stream().pipeThrough(new DecompressionStream("deflate-raw"))).blob();
+    if (method === 8 && usize && blob.size !== usize) continue;
+    await dbPut(name, new Blob([await blob.arrayBuffer()], { type }));
     if (jpg) pags++; else saved++; done++;
     if (done % 10 === 0) info.textContent = `Guardando… ${done} de ${count}`;
   }
