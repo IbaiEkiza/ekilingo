@@ -229,31 +229,70 @@ body.ja #masSeg { grid-template-columns: repeat(4, 1fr); }
 .axres .gap { color: var(--warn); font-weight: 700; }
 .axres .alt { font-size: 13px; color: var(--muted); font-style: italic; margin-top: 6px; }
 .axmode { width: auto !important; padding: 8px 30px 8px 10px !important; font-size: 14px !important; }
-/* ---- libro A1 a pantalla completa (una página) */
-#a1r { position: fixed; inset: 0; z-index: 20; display: none; flex-direction: column;
+/* ---- libro A1: una hoja en vertical (con el panel del ejercicio debajo), doble hoja en horizontal (panel al lado) */
+#a1r { position: fixed; inset: 0; z-index: 20; display: none; flex-direction: column; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
   background: #3a2e28 repeating-linear-gradient(0deg, #463830 0 3px, #3d312a 3px 6px); }
 body.a1r-on #a1r { display: flex; }
 body.a1r-on { overflow: hidden; }
-body.a1r-on nav.tabs { display: none; }
-body.a1r-on .player { z-index: 30; bottom: calc(var(--safe-b) + 8px); }
-body.a1r-on .toast { z-index: 50; bottom: calc(var(--safe-b) + 96px); }
-#a1r .bar { display: flex; align-items: center; gap: 8px; padding: calc(var(--safe-t) + 8px) 10px 8px; background: #1c1614; color: #fff; flex: none; }
-#a1r .bar button { color: #fff; background: #4e403a; border-radius: 16px; padding: 7px 12px; font-size: 14px; flex: none; }
+body.a1r-on nav.tabs, body.a1r-on .player { display: none !important; }
+body.a1r-on .toast { z-index: 50; bottom: calc(var(--safe-b) + 190px); }
+#a1r .bar { display: flex; align-items: center; gap: 8px; padding: calc(var(--safe-t) + 6px) 8px 6px; background: #1c1614; color: #fff; flex: none; }
+#a1r .bar button { color: #fff; background: #4e403a; border-radius: 16px; padding: 6px 12px; font-size: 14px; flex: none; }
 #a1r .bar .les { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; font-family: var(--jp); }
-#a1r .scroll { flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 12px 8px calc(var(--safe-b) + 110px); }
-#a1r .pg { position: relative; margin: 0 auto; max-width: 820px; box-shadow: 0 10px 28px rgba(0,0,0,.55); background: #fff; }
+#a1r .body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+#a1r.wide .body { flex-direction: row; }
+#a1r .stage { position: relative; flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: column; }
+#a1r .scroll { flex: 1; min-height: 0; overflow: auto; -webkit-overflow-scrolling: touch; padding: 8px; display: flex; flex-direction: column; touch-action: pan-x pan-y; overscroll-behavior: contain; }
+#a1r .pgs { display: flex; flex: none; margin: 0 auto auto; box-shadow: 0 10px 28px rgba(0,0,0,.55); }
+#a1r.wide .pgs { margin: auto; }
+#a1r .pg { position: relative; flex: none; background: #fff; }
 #a1r .pg img { width: 100%; display: block; }
-#a1r .ic { position: absolute; border: 2.5px solid #f0a000; background: rgba(255,200,0,.22); border-radius: 9px; padding: 0; }
-#a1r .hu { position: absolute; border: 1px solid #e6b43c; background: #fff7d6; color: #1f3a93; padding: 0; border-radius: 3px; outline: none;
+#a1r .pg.l::after, #a1r .pg.r::after { content: ""; position: absolute; top: 0; bottom: 0; width: 7%; pointer-events: none; }
+#a1r .pg.l::after { right: 0; background: linear-gradient(90deg, transparent, rgba(0,0,0,.26)); }
+#a1r .pg.r::after { left: 0; background: linear-gradient(270deg, transparent, rgba(0,0,0,.2)); }
+#a1r .ic { position: absolute; border: 2.5px solid #f0a000; background: rgba(255,200,0,.2); border-radius: 9px; padding: 0; z-index: 2; }
+#a1r .ic.sel { background: rgba(255,200,0,.4); border-color: var(--accent); box-shadow: 0 0 0 2px rgba(198,47,58,.35); }
+#a1r .hu { position: absolute; z-index: 2; border: 1px solid #e6b43c; background: #fff7d6; color: #1f3a93; padding: 0; border-radius: 3px; outline: none;
   font-family: "Bradley Hand", "Noteworthy", "Segoe Print", cursive; font-weight: 700; text-align: center; -webkit-appearance: none; }
 #a1r .hu:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(198,47,58,.35); }
 #a1r .hu.ok { background: #d6f5dd; color: #146c2e; } #a1r .hu.ko { background: #ffd9d9; color: #a11; }
-#a1r .dot { position: absolute; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 13px;
+#a1r .dot { position: absolute; z-index: 3; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 13px;
   border: 2px solid #fff; display: grid; place-items: center; transform: translateY(-50%); padding: 0; box-shadow: 0 2px 6px rgba(0,0,0,.3); }
 #a1r .dot.blue { background: #1f3a93; } #a1r .dot.good { background: #1f8a43; } #a1r .dot.res { width: auto; min-width: 28px; padding: 0 7px; border-radius: 14px; font-size: 11px; }
-#a1r .arr { position: fixed; top: 50%; z-index: 22; width: 30px; height: 56px; background: rgba(20,16,14,.45); color: #fff; font-size: 24px; display: grid; place-items: center; padding: 0; }
-#a1r .arr.l { left: 0; border-radius: 0 12px 12px 0; } #a1r .arr.r { right: 0; border-radius: 12px 0 0 12px; }
-#a1r .pgn { text-align: center; color: #cbb9ad; font-size: 12px; margin: 8px 0 0; }
+#a1r .zm { position: absolute; right: 12px; top: 8px; z-index: 22; background: rgba(20,16,14,.75); color: #fff; border-radius: 14px; padding: 5px 10px; font-size: 12px; font-weight: 700; display: none; }
+#a1r.zoomed .zm { display: block; }
+#a1pan { flex: none; margin: 0 6px calc(var(--safe-b) + 6px); background: #fffbee; border: 2px solid #e6b43c; border-radius: 16px; padding: 10px 10px 8px;
+  color: #1e222d; display: flex; flex-direction: column; gap: 8px; }
+#a1r.wide #a1pan { width: 290px; margin: 6px 6px calc(var(--safe-b) + 6px) 0; overflow: auto; }
+#a1r.wide #a1ex { flex: 1; }
+#a1ex { display: flex; flex-direction: column; gap: 8px; }
+#a1ex .exh { display: flex; align-items: center; gap: 6px; min-height: 30px; font-size: 15px; }
+#a1ex .exh .ico { font-size: 15px; }
+#a1ex .exh small { color: #8a7f70; font-size: 12px; white-space: nowrap; }
+#a1ex .exh .sp { flex: 1; }
+#a1ex .xb { flex: none; height: 30px; padding: 0 12px; border-radius: 15px; background: var(--accent); color: #fff; font-weight: 700; font-size: 13px; }
+#a1ex .xb.blue { background: #1f3a93; } #a1ex .xb.good { background: #1f8a43; }
+#a1ex .xb.bad { background: #fff; color: var(--accent); border: 2px solid var(--accent); }
+#a1ex .ach { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+#a1ex .ach::-webkit-scrollbar { display: none; }
+#a1r.wide #a1ex .ach { flex-wrap: wrap; overflow: visible; }
+#a1ex .ach button { flex: none; min-width: 54px; max-width: 98px; height: 48px; border-radius: 12px; background: #fff; border: 1.5px solid #e6b43c; color: #1e222d;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 7px; }
+#a1ex .ach b { color: var(--accent); font-size: 15px; line-height: 1.15; }
+#a1ex .ach span { font-size: 10.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+#a1ex .ach button.playing { background: var(--accent); border-color: var(--accent); color: #fff; }
+#a1ex .ach button.playing b { color: #fff; }
+#a1ex .hint { color: #8a7f70; font-size: 12px; }
+#a1pan .apl { display: flex; align-items: center; gap: 4px; background: #1c1614; border-radius: 20px; padding: 4px 12px 4px 4px; color: #fff; }
+#a1pan .apl button { width: 32px; height: 32px; border-radius: 50%; color: #fff; font-size: 13px; flex: none; background: transparent; padding: 0; }
+#a1pan .apl .pp { background: var(--accent); }
+#a1pan .apl button:disabled { opacity: .3; }
+#a1pan .apl input { flex: 1; min-width: 0; accent-color: var(--accent); margin: 0 6px; }
+#a1pan .apl span { font-size: 12px; min-width: 32px; text-align: right; font-variant-numeric: tabular-nums; }
+#a1pan .anav { display: flex; align-items: center; gap: 8px; }
+#a1pan .anav button { flex: 1; height: 34px; border-radius: 17px; background: #f3e6c4; color: #1e222d; font-weight: 800; font-size: 18px; }
+#a1pan .anav button:disabled { opacity: .35; }
+#a1pan .anav span { color: #8a7f70; font-size: 12px; min-width: 56px; text-align: center; }
 #a1sheet { position: fixed; inset: 0; z-index: 40; display: none; background: rgba(0,0,0,.35); }
 #a1sheet.on { display: block; }
 #a1sheet .sh { position: absolute; left: 0; right: 0; bottom: 0; max-height: 72vh; overflow: auto; background: #fffbee; border-top: 3px solid #e6b43c;
@@ -404,7 +443,10 @@ body.a1r-on .toast { z-index: 50; bottom: calc(var(--safe-b) + 96px); }
 </main>
 
 <div id="a1r"><div class="bar"><button id="a1rX" aria-label="Cerrar">✕</button><button class="les" id="a1rLes"></button><button id="a1rPg"></button></div>
-<div class="scroll" id="a1rScroll"></div><button class="arr l" id="a1rPrev" aria-label="Página anterior">‹</button><button class="arr r" id="a1rNext" aria-label="Página siguiente">›</button></div>
+<div class="body"><div class="stage"><div class="scroll" id="a1rScroll"></div><button class="zm" id="a1rZm">⤢ 1×</button></div>
+<div id="a1pan"><div id="a1ex"></div>
+<div class="apl"><button class="pp" id="a1pPlay" aria-label="Reproducir">▶</button><button id="a1pPrev" aria-label="Pista anterior">⏮</button><button id="a1pNext" aria-label="Pista siguiente">⏭</button><input type="range" id="a1pBar" min="0" max="1000" value="0" aria-label="Posición"><span id="a1pT">0:00</span></div>
+<div class="anav"><button id="a1rPrev" aria-label="Página anterior">‹</button><span id="a1rCnt"></span><button id="a1rNext" aria-label="Página siguiente">›</button></div></div></div></div>
 <div id="a1sheet"><div class="sh" id="a1sh"></div></div>
 <div class="player" id="player"><div class="row"><button class="pbtn" id="playerPrev" aria-label="Pista anterior">⏮</button><div class="t grow" id="playerT"></div><button class="pbtn" id="playerNext" aria-label="Pista siguiente">⏭</button><button class="small muted" id="playerX" aria-label="Cerrar">✕</button></div><audio id="audio" controls preload="none"></audio></div>
 
@@ -1577,7 +1619,16 @@ function a1Lesson(p) {
   for (const k in A1_TESTS) if (A1_TESTS[k].includes(p)) return `テストとふりかえり ${k.slice(1)}`;
   return "Marugoto A1";
 }
-const A1R = { open: false, page: 0, pages: [], playlist: [], url: null };
+const A1R = { open: false, pages: [], views: [], view: [], vi: 0, cur: 0, playlist: [], urls: [], icons: [], sel: -1, res: {}, wide: false, z: +localStorage.getItem("a1zoom") || 1 };
+const a1Wide = () => innerWidth > innerHeight && innerWidth >= 560;
+function a1Views() {   // en horizontal, pares de páginas como en el libro (par a la izquierda)
+  if (!a1Wide()) return A1R.pages.map((p) => [p]);
+  const out = [], m = new Map();
+  for (const p of A1R.pages) { const k = p - (p % 2); if (!m.has(k)) { m.set(k, []); out.push(m.get(k)); } m.get(k).push(p); }
+  return out;
+}
+const a1Nums = (g) => { const out = []; String(g).split(/[,、]/).forEach((part) => { const n = (part.match(/\d+/g) || []).map(Number); if (/-/.test(part) && n.length === 2) for (let x = n[0]; x <= n[1]; x++) out.push(x); else out.push(...n); }); return out; };
+const a1fmt = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 async function openA1Book(page) {
   await a1Data();
   const { pages } = await a1Keys();
@@ -1597,50 +1648,133 @@ function closeA1Book(fromPop) {
 }
 window.addEventListener("popstate", () => { if ($("a1sheet").classList.contains("on")) { a1Sheet(null); history.pushState({ a1r: 1 }, ""); } else closeA1Book(true); });
 async function a1Show(p) {
-  A1R.page = p; localStorage.setItem("a1last", p); a1Sheet(null);
+  A1R.wide = a1Wide(); $("a1r").classList.toggle("wide", A1R.wide);
+  const views = a1Views(); let vi = views.findIndex((v) => v.includes(p)); if (vi < 0) vi = 0;
+  const view = views[vi]; Object.assign(A1R, { views, vi, view, cur: p }); localStorage.setItem("a1last", p); a1Sheet(null);
   const sc = $("a1rScroll"), D = a1D;
-  $("a1rLes").textContent = a1Lesson(p) + "  ▾";
-  $("a1rPg").textContent = `p. ${p}`;
-  const i = A1R.pages.indexOf(p);
-  $("a1rPrev").style.visibility = i > 0 ? "" : "hidden"; $("a1rNext").style.visibility = i < A1R.pages.length - 1 ? "" : "hidden";
-  const icons = (D.icons[p] || []).slice().sort((a, b) => a.y - b.y || a.x - b.x);
-  A1R.playlist = icons.flatMap((s) => (s.archivos || []).map((f) => "a1/" + f.replace(/^\/+/, "")));
-  let h = `<div class="pg" id="a1pg"><img alt="p. ${p}">`;
-  icons.forEach((s, j) => { h += `<button class="ic" data-ic="${j}" style="left:${s.x * 100 - .6}%;top:${s.y * 100 - .5}%;width:${s.w * 100 + 1.2}%;height:${s.h * 100 + 1}%" aria-label="Audio"></button>`; });
-  const groups = {};
-  (D.huecos[p] || []).forEach((u, j) => { const k = `${p}:${j}`;
-    h += `<input class="hu" data-k="${k}" data-g="${esc(u.g)}" data-a="${esc(u.a)}" data-lab="${esc(u.k || "")}" data-h="${u.h}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(a1Resp[k] || "")}" style="left:${u.x * 100 + .1}%;top:${u.y * 100 + .1}%;width:${u.w * 100 - .2}%;height:${u.h * 100 - .2}%">`;
-    (groups[u.g] = groups[u.g] || { pistas: u.pistas, first: u }); });
-  const nums = (g) => { const out = []; String(g).split(/[,、]/).forEach((part) => { const n = (part.match(/\d+/g) || []).map(Number); if (/-/.test(part) && n.length === 2) for (let x = n[0]; x <= n[1]; x++) out.push(x); else out.push(...n); }); return out; };
-  const iconOf = (ps) => icons.find((s) => s.pistas.some((x) => ps.includes(x)));
-  const busy = new Set();
-  for (const g in groups) { const ic = iconOf(groups[g].pistas || nums(g)); const u = groups[g].first;
-    const x = ic ? (ic.x + ic.w) * 100 + 1 : u.x * 100, y = ic ? (ic.y + ic.h / 2) * 100 : u.y * 100 - 2.5;
-    if (ic) busy.add(ic);
-    h += `<button class="dot" data-chk="${esc(g)}" style="left:${Math.min(x, 92)}%;top:${y}%" aria-label="Comprobar">✓</button>`; }
-  (D.filas[p] || []).forEach((f, j) => { const ic = iconOf(nums(f.g));
-    const x = ic ? (ic.x + ic.w) * 100 + 1 + (busy.has(ic) ? 7 : 0) : 3, y = ic ? (ic.y + ic.h / 2) * 100 : 4 + j * 5;
-    h += `<button class="dot blue" data-fila="${j}" style="left:${Math.min(x, 92)}%;top:${y}%" aria-label="Responder">✎</button>`; });
-  h += `</div><div class="pgn">${i + 1} / ${A1R.pages.length} · desliza para pasar de página</div>`;
-  sc.innerHTML = h; sc.scrollTop = 0;
-  const b = await dbGet(`a1/pag/p${String(p).padStart(3, "0")}.jpg`);
-  if (A1R.url) URL.revokeObjectURL(A1R.url);
-  if (b) { A1R.url = URL.createObjectURL(b); const img = sc.querySelector("img"); img.onload = a1Fonts; img.src = A1R.url; }
-  sc.querySelectorAll("[data-ic]").forEach((el) => el.onclick = () => a1Icon(icons[+el.dataset.ic]));
+  const blobs = await Promise.all(view.map((q) => dbGet(`a1/pag/p${String(q).padStart(3, "0")}.jpg`)));
+  if (A1R.view !== view) return;   // ya se pasó a otra página
+  $("a1rLes").textContent = a1Lesson(view[0]) + "  ▾";
+  $("a1rPg").textContent = view.length > 1 ? `pp. ${view[0]}–${view[1]}` : `p. ${view[0]}`;
+  $("a1rCnt").textContent = `${vi + 1} / ${views.length}`;
+  $("a1rPrev").disabled = vi <= 0; $("a1rNext").disabled = vi >= views.length - 1;
+  A1R.icons = [];
+  let h = `<div class="pgs" id="a1pgs">`;
+  for (const q of view) {
+    const side = view.length > 1 ? (q === view[0] ? " l" : " r") : "";
+    h += `<div class="pg${side}" data-p="${q}"><img alt="p. ${q}">`;
+    const mine = (D.icons[q] || []).slice().sort((x, y) => x.y - y.y || x.x - y.x).map((s) => {
+      const j = A1R.icons.length, ic = { ...s, p: q, j, files: (s.archivos || []).map((f) => "a1/" + f.replace(/^\/+/, "")), g: null, fila: null };
+      A1R.icons.push(ic);
+      h += `<button class="ic" data-ic="${j}" style="left:${s.x * 100 - .6}%;top:${s.y * 100 - .5}%;width:${s.w * 100 + 1.2}%;height:${s.h * 100 + 1}%" aria-label="Audio"></button>`;
+      return ic; });
+    const iconOf = (ps) => mine.find((s) => s.pistas.some((x) => ps.includes(x)));
+    const groups = {};
+    (D.huecos[q] || []).forEach((u, j) => { const k = `${q}:${j}`;
+      h += `<input class="hu" data-k="${k}" data-g="${esc(u.g)}" data-a="${esc(u.a)}" data-lab="${esc(u.k || "")}" data-h="${u.h}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(a1Resp[k] || "")}" style="left:${u.x * 100 + .1}%;top:${u.y * 100 + .1}%;width:${u.w * 100 - .2}%;height:${u.h * 100 - .2}%">`;
+      if (!groups[u.g]) groups[u.g] = u; });
+    for (const g in groups) { const ic = iconOf(groups[g].pistas || a1Nums(g));
+      if (ic) ic.g = g;   // se comprueba desde el panel
+      else { const u = groups[g]; h += `<button class="dot" data-chk="${esc(g)}" style="left:${Math.min(u.x * 100, 92)}%;top:${u.y * 100 - 2.5}%" aria-label="Comprobar">✓</button>`; } }
+    (D.filas[q] || []).forEach((f, j) => { const ic = iconOf(a1Nums(f.g)); if (ic && ic.fila == null) ic.fila = j;
+      const x = ic ? (ic.x + ic.w) * 100 + 1 : 3, y = ic ? (ic.y + ic.h / 2) * 100 : 4 + j * 5;
+      h += `<button class="dot blue" data-fila="${q}:${j}" style="left:${Math.min(x, 92)}%;top:${y}%" aria-label="Responder">✎</button>`; });
+    h += `</div>`;
+  }
+  h += `</div>`;
+  A1R.playlist = A1R.icons.flatMap((s) => s.files);
+  sc.innerHTML = h;
+  A1R.urls.forEach((u) => URL.revokeObjectURL(u)); A1R.urls = [];
+  sc.querySelectorAll(".pg img").forEach((img, k) => { if (!blobs[k]) return; const u = URL.createObjectURL(blobs[k]); A1R.urls.push(u); img.onload = () => a1Zoom(A1R.z || 1); img.src = u; });
+  a1Zoom(A1R.z || 1); sc.scrollTop = 0; sc.scrollLeft = A1R.back ? sc.scrollWidth : 0; A1R.back = false;
+  sc.querySelectorAll("[data-ic]").forEach((el) => el.onclick = () => a1Icon(+el.dataset.ic));
   const ins = [...sc.querySelectorAll("input.hu")];
-  ins.forEach((el, j) => {
+  ins.forEach((el) => {
     el.oninput = () => { a1Resp[el.dataset.k] = el.value; a1Save(); el.classList.remove("ok", "ko"); };
+    el.onfocus = () => { const ic = A1R.icons.find((s) => s.g === el.dataset.g); if (ic && ic.j !== A1R.sel) a1Select(ic.j); };
     el.onkeydown = (e) => { if (e.key !== "Enter") return; e.preventDefault();
       const same = ins.filter((x) => x.dataset.g === el.dataset.g), k = same.indexOf(el);
       if (k < same.length - 1) same[k + 1].focus(); else { el.blur(); a1Check(el.dataset.g); } };
   });
   sc.querySelectorAll("[data-chk]").forEach((el) => el.onclick = () => a1Check(el.dataset.chk));
-  sc.querySelectorAll("[data-fila]").forEach((el) => el.onclick = () => a1Fila(D.filas[p][+el.dataset.fila], p));
-  syncPl();
+  sc.querySelectorAll("[data-fila]").forEach((el) => { const [q, j] = el.dataset.fila.split(":"); el.onclick = () => a1Fila(D.filas[q][+j], +q); });
+  const pi = A1R.icons.findIndex((s) => s.files.includes(playingKey));
+  a1Select(pi >= 0 ? pi : A1R.icons.length ? 0 : -1);
 }
-function a1Fonts() { const pg = $("a1pg"); if (!pg) return; const H = pg.clientHeight;
-  pg.querySelectorAll("input.hu").forEach((el) => el.style.fontSize = Math.max(11, +el.dataset.h * H * .62) + "px"); }
-window.addEventListener("resize", () => { if (A1R.open) a1Fonts(); });
+function a1Select(j) {
+  A1R.sel = j; const s = A1R.icons[j];
+  document.querySelectorAll("#a1r .ic").forEach((el) => el.classList.toggle("sel", +el.dataset.ic === j));
+  let h;
+  if (!s) h = `<div class="exh"><b>Sin audios en ${A1R.view.length > 1 ? "estas páginas" : "esta página"}</b></div><div class="hint">Desliza o usa ‹ › para pasar de página.</div>`;
+  else {
+    const r = s.g && A1R.res[s.g];
+    h = `<div class="exh"><span class="ico">🔊</span><b>${esc(s.txt || "")}</b><small>${s.files.length === 1 ? "1 pista" : s.files.length + " pistas"}</small><span class="sp"></span>` +
+      (s.g ? `<button class="xb${r ? (r.ok === r.n ? " good" : " bad") : ""}" id="a1xChk">${r ? (r.ok === r.n ? "✓ " : "") + r.ok + "/" + r.n : "✓ Comprobar"}</button>` : "") +
+      (s.fila != null ? `<button class="xb blue" id="a1xFila">✎ Responder</button>` : "") + `</div><div class="ach">` +
+      s.files.map((k) => { const t = a1D.tit[k] || [0, "", ""]; let d = t[2] || "Pista " + t[0];
+        if (d === "Todo el ejercicio") d = "Todo"; d = d.replace(" · versión corta", " (corta)");
+        return `<button data-k="${esc(k)}"><b>${esc(t[1] || "▶")}</b><span>${esc(d)}</span></button>`; }).join("") + `</div>`;
+  }
+  $("a1ex").innerHTML = h;
+  $("a1ex").querySelectorAll(".ach button").forEach((b) => b.onclick = () => playTrack(b.dataset.k, null, a1Label(b.dataset.k)));
+  if ($("a1xChk")) $("a1xChk").onclick = () => a1Check(s.g);
+  if ($("a1xFila")) $("a1xFila").onclick = () => a1Fila(a1D.filas[s.p][s.fila], s.p);
+  a1PanSync();
+}
+function a1Icon(j) {
+  const s = A1R.icons[j]; if (!s) return;
+  a1Select(j);
+  if (!s.files.length) return;
+  const k = s.files.includes(playingKey) ? playingKey : s.files[0]; playTrack(k, null, a1Label(k));   // otra vez = pausa
+}
+function a1PanSync() {
+  if (!A1R.open) return;
+  const a = $("audio"), on = !!playingKey && !a.paused && !a.ended;
+  $("a1ex").querySelectorAll(".ach button").forEach((b) => b.classList.toggle("playing", b.dataset.k === playingKey));
+  $("a1pPlay").textContent = on ? "❚❚" : "▶";
+  const q = A1R.playlist, i = q.indexOf(playingKey);
+  $("a1pPrev").disabled = i <= 0; $("a1pNext").disabled = i < 0 || i >= q.length - 1;
+  if (i >= 0) { const s = A1R.icons[A1R.sel];   // el panel sigue a la pista que suena
+    if (!s || !s.files.includes(playingKey)) { const j = A1R.icons.findIndex((x) => x.files.includes(playingKey)); if (j >= 0) return a1Select(j); } }
+  a1Time();
+}
+window.a1PanHook = a1PanSync;
+function a1Time() {
+  const a = $("audio"), d = isFinite(a.duration) ? a.duration : 0, c = playingKey ? a.currentTime || 0 : 0;
+  if (!A1R.drag) $("a1pBar").value = d ? Math.round(c / d * 1000) : 0;
+  $("a1pT").textContent = a1fmt(c);
+}
+["timeupdate", "loadedmetadata", "emptied"].forEach((ev) => $("audio").addEventListener(ev, () => { if (A1R.open) a1Time(); }));
+$("a1pBar").oninput = () => { A1R.drag = true; const a = $("audio"); if (isFinite(a.duration)) $("a1pT").textContent = a1fmt($("a1pBar").value / 1000 * a.duration); };
+$("a1pBar").onchange = () => { const a = $("audio"); if (playingKey && isFinite(a.duration)) a.currentTime = $("a1pBar").value / 1000 * a.duration; A1R.drag = false; };
+$("a1pPlay").onclick = () => {
+  const a = $("audio");
+  if (playingKey && a.src) { if (a.paused || a.ended) a.play().catch(() => {}); else a.pause(); return; }
+  const s = A1R.icons[A1R.sel]; if (s && s.files[0]) playTrack(s.files[0], null, a1Label(s.files[0]));
+};
+$("a1pPrev").onclick = () => stepTrack(-1);
+$("a1pNext").onclick = () => stepTrack(1);
+function a1Fonts() { document.querySelectorAll("#a1r .pg").forEach((pg) => { const H = pg.clientHeight;
+  pg.querySelectorAll("input.hu").forEach((el) => el.style.fontSize = Math.max(11, +el.dataset.h * H * .62) + "px"); }); }
+// Zoom propio, solo sobre las hojas: el panel y las hojas de abajo no se agrandan
+const A1_RATIO = 0.7071;   // ancho/alto de una página
+function a1Base() { const sc = $("a1rScroll"), n = A1R.wide ? 2 : 1, W = (sc.clientWidth - 18) / n, H = sc.clientHeight - 20;
+  return Math.max(100, Math.min(W, H * A1_RATIO)); }   // ancho de una página entera a la vista
+function a1Zoom(z, mx, my) {
+  const pgs = $("a1pgs"), sc = $("a1rScroll"); if (!pgs) return;
+  const r0 = pgs.getBoundingClientRect(), fx = mx == null ? 0 : (mx - r0.left) / r0.width, fy = my == null ? 0 : (my - r0.top) / r0.height;
+  A1R.z = Math.min(4, Math.max(1, z)); localStorage.setItem("a1zoom", A1R.z.toFixed(2));
+  const w = Math.round(a1Base() * A1R.z) + "px"; pgs.querySelectorAll(".pg").forEach((pg) => pg.style.width = w);
+  $("a1r").classList.toggle("zoomed", A1R.z > 1.02);
+  $("a1rZm").textContent = `⤢ ${A1R.z.toFixed(1).replace(".0", "")}×`;
+  a1Fonts();
+  if (mx != null) { const r1 = pgs.getBoundingClientRect(); sc.scrollLeft += r1.left + fx * r1.width - mx; sc.scrollTop += r1.top + fy * r1.height - my; }
+}
+function a1Fill() { const sc = $("a1rScroll"); const z = ((sc.clientHeight - 16) * A1_RATIO) / a1Base(); return z > 1.25 ? z : 2; }   // doble toque
+window.addEventListener("resize", () => { if (!A1R.open) return; if (a1Wide() !== A1R.wide) a1Show(A1R.cur); else a1Zoom(A1R.z || 1); });
+document.addEventListener("gesturestart", (e) => { if (A1R.open) e.preventDefault(); });   // iOS: que no amplíe toda la pantalla
+document.addEventListener("gesturechange", (e) => { if (A1R.open) e.preventDefault(); });
+document.addEventListener("touchmove", (e) => { if (A1R.open && e.touches.length > 1) e.preventDefault(); }, { passive: false });
 function a1Result(ins, dot) {
   let ok = 0; const fails = [];
   ins.forEach((el, j) => { const good = a1ok(el.value, el.dataset.a); el.classList.toggle("ok", good); el.classList.toggle("ko", !good);
@@ -1648,11 +1782,13 @@ function a1Result(ins, dot) {
   sfx(ok === ins.length);
   if (dot) { dot.textContent = ok === ins.length ? "✓" : `${ok}/${ins.length}`; dot.classList.toggle("good", ok === ins.length); dot.classList.toggle("res", ok !== ins.length); }
   toast(`${ok}/${ins.length} bien` + (fails.length ? ` · correctas → ${fails.join("   ")}` : " · ¡perfecto!"), fails.length ? 6000 : 2500);
-  return { ok, fails };
+  return { ok, n: ins.length, fails };
 }
 function a1Check(g) {
   const sc = $("a1rScroll"), ins = [...sc.querySelectorAll("input.hu")].filter((x) => x.dataset.g === g);
-  if (ins.length) a1Result(ins, [...sc.querySelectorAll("[data-chk]")].find((d) => d.dataset.chk === g));
+  if (!ins.length) return;
+  A1R.res[g] = a1Result(ins, [...sc.querySelectorAll("[data-chk]")].find((d) => d.dataset.chk === g));
+  const s = A1R.icons[A1R.sel]; if (s && s.g === g) a1Select(A1R.sel);
 }
 function a1Sheet(html) {
   const s = $("a1sheet");
@@ -1660,18 +1796,6 @@ function a1Sheet(html) {
   $("a1sh").innerHTML = html; s.classList.add("on");
   s.onclick = (e) => { if (e.target === s) a1Sheet(null); };
   const x = $("a1sh").querySelector(".x"); if (x) x.onclick = () => a1Sheet(null);
-}
-function a1Icon(sp) {
-  const files = (sp.archivos || []).map((f) => "a1/" + f.replace(/^\/+/, ""));
-  if (!files.length) return;
-  if (files.length === 1) return playTrack(files[0], null, a1Label(files[0]));
-  const ps = sp.pistas, head = ps.length > 1 ? `${String(ps[0]).padStart(3, "0")}-${String(ps[ps.length - 1]).padStart(3, "0")}` : String(ps[0]).padStart(3, "0");
-  let h = `<h3>Pistas ${head}<span class="x">✕</span></h3><div class="sub">${files.length} pistas · toca para escuchar, otra vez = pausa</div>`;
-  files.forEach((k) => { const t = (a1D.tit[k] || [0, "", ""]);
-    h += `<button class="track a1t" data-track="${esc(k)}"><span class="num">${esc(t[1] || "•")}</span><span class="grow">${esc(t[2] || "Pista " + t[0])}</span><span class="pl">▶</span><small>${String(t[0]).padStart(3, "0")}</small></button>`; });
-  a1Sheet(h);
-  $("a1sh").querySelectorAll("[data-track]").forEach((b) => b.onclick = () => playTrack(b.dataset.track, b, a1Label(b.dataset.track)));
-  syncPl();
 }
 function a1Fila(f, p) {
   let h = `<h3>Ejercicio ${esc(f.g)}<span class="x">✕</span></h3><div class="sub">Escucha el audio y escribe las respuestas</div><div class="fila">`;
@@ -1684,7 +1808,7 @@ function a1Fila(f, p) {
     el.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); if (ins[j + 1]) ins[j + 1].focus(); else { el.blur(); a1Result(ins); } } }; });
   $("a1fOk").onclick = () => a1Result(ins);
 }
-function a1Step(d) { const i = A1R.pages.indexOf(A1R.page), q = A1R.pages[i + d]; if (q) a1Show(q); }
+function a1Step(d) { const v = A1R.views[A1R.vi + d]; if (v) { A1R.back = d < 0; a1Show(v[0]); } }
 $("a1rX").onclick = () => closeA1Book();
 $("a1rPrev").onclick = () => a1Step(-1);
 $("a1rNext").onclick = () => a1Step(1);
@@ -1696,11 +1820,25 @@ $("a1rLes").onclick = () => {
   a1Sheet(h);
   $("a1sh").querySelectorAll("[data-go]").forEach((b) => b.onclick = () => a1Show(+b.dataset.go));
 };
-(() => { let x0 = 0, y0 = 0, t0 = 0; const sc = $("a1rScroll");
-  sc.addEventListener("touchstart", (e) => { if (e.touches.length !== 1) { t0 = 0; return; } x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }, { passive: true });
-  sc.addEventListener("touchend", (e) => { if (!t0 || (window.visualViewport && visualViewport.scale > 1.05)) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
-    if (Date.now() - t0 < 700 && Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) a1Step(dx < 0 ? 1 : -1); t0 = 0; }, { passive: true });
+(() => { let x0 = 0, y0 = 0, t0 = 0, pin = null, lastTap = 0, edgeL = true, edgeR = true; const sc = $("a1rScroll");
+  const dist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+  sc.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 2) { t0 = 0; pin = { d: dist(e.touches), z: A1R.z || 1 }; return; }
+    if (e.touches.length !== 1) { t0 = 0; return; }
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+    edgeL = sc.scrollLeft <= 2; edgeR = sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2; }, { passive: true });
+  sc.addEventListener("touchmove", (e) => { if (!pin || e.touches.length !== 2) return; e.preventDefault();
+    const t = e.touches; a1Zoom(pin.z * dist(t) / pin.d, (t[0].clientX + t[1].clientX) / 2, (t[0].clientY + t[1].clientY) / 2); }, { passive: false });
+  sc.addEventListener("touchend", (e) => {
+    if (pin) { if (e.touches.length < 2) pin = null; t0 = 0; return; }
+    if (!t0) return; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0, dt = Date.now() - t0; t0 = 0;
+    if (dt < 700 && Math.abs(dx) > 70 && Math.abs(dx) > 2 * Math.abs(dy)) { if (dx < 0 ? edgeR : edgeL) a1Step(dx < 0 ? 1 : -1); return; }
+    if (dt < 250 && Math.abs(dx) < 10 && Math.abs(dy) < 10 && !e.target.closest("input,button")) {
+      if (Date.now() - lastTap < 320) { e.preventDefault(); lastTap = 0; a1Zoom((A1R.z || 1) > 1.02 ? 1 : a1Fill(), t.clientX, t.clientY); }
+      else lastTap = Date.now(); } }, { passive: false });
 })();
+$("a1rZm").onclick = () => a1Zoom(1);
+
 function tracksHTML(list) { return `<div class="card">${list.map((t) => `<button class="track" data-track="${esc(t.key)}"><span class="pl">▶</span><span class="grow">${esc(t.label)}</span></button>`).join("")}</div>`; }
 
 // audios en IndexedDB (se importan una vez desde un .zip y quedan en el móvil)
@@ -1724,7 +1862,7 @@ async function audioList() {
 let playingBtn = null, playingKey = null;
 const PAUSE_ICON = "❚❚";
 function syncPl() {
-  const a = $("audio"); if ($("playerPrev")) syncQueue();
+  const a = $("audio"); if ($("playerPrev")) syncQueue(); if (window.a1PanHook) a1PanHook();
   document.querySelectorAll(".track").forEach((b) => {
     const cur = playingKey && b.dataset.track === playingKey;
     b.classList.toggle("playing", !!cur);
