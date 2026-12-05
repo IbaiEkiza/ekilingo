@@ -877,8 +877,18 @@ function kanjiDistractors(u) {
   for (const x of cand) { if (!out.some((o) => o.kana === x.kana)) out.push(x); if (out.length === 3) break; }
   return out;
 }
+// parejas «A / B» (でかけました / あそびます = salí por ahí / divertirse): se pregunta solo una mitad, si no una chiva la otra
+const PAR_KEYS = ["ja", "en", "kana", "romaji", "es", "q", "a"];
+function half(e) {
+  const n = (e.es || "").split(" / ").length;
+  if (n < 2 || (e.en || "").split(" / ").length !== n) return e;
+  const k = Math.floor(Math.random() * n), out = { ...e };
+  for (const key of PAR_KEYS) if (typeof e[key] === "string") { const p = e[key].split(" / "); if (p.length === n) out[key] = p[k]; }
+  return out;
+}
+function piece(o, f) { const p = (o[f] || "").split(" / "); return p.length > 1 ? { ...o, [f]: p[Math.floor(Math.random() * p.length)] } : o; }
 function ask() {
-  const e = ts.cur = ts.qs[ts.i];
+  const e = ts.cur = half(ts.qs[ts.i]);
   let fields = e.x === "hueco" ? ["a"] : ["es", "en"];
   if (JA && e.kanji) fields = e.bloque === "Kanji" ? ["kana", "kana", "es"] : ["es", "en", "kana"];
   ts.field = fields[Math.floor(Math.random() * fields.length)]; ts.answered = false;
@@ -893,8 +903,14 @@ function ask() {
   $("tScore").textContent = `Aciertos: ${ts.score}`; $("tBar").style.width = (ts.i / ts.qs.length * 100) + "%";
   const pool = ts.field === "kana" ? (ts.pool.filter((x) => x.kanji).length > 4 ? ts.pool.filter((x) => x.kanji) : ENTRIES.filter((x) => x.kanji)) : ts.pool;
   const fake = !ts.unit && DATA.dis && DATA.dis[e.id] && DATA.dis[e.id][ts.field];   // falsas escritas por Claude
-  ts.options = shuffle(ts.unit ? [ts.unit, ...kanjiDistractors(ts.unit)]
-    : fake ? [e, ...fake.map((t) => ({ [ts.field]: t }))] : [e, ...distractors(e, ts.field, pool)]);
+  let opts = ts.unit ? [ts.unit, ...kanjiDistractors(ts.unit)]
+    : fake ? [e, ...fake.map((t) => ({ [ts.field]: t }))] : [e, ...distractors(e, ts.field, pool.filter((x) => x.id !== e.id))];
+  if (!ts.unit) {   // las falsas, también de una en una
+    const seen = new Set([e[ts.field]]);
+    const more = distractors(e, ts.field, pool.filter((x) => x.id !== e.id)).concat(shuffle(pool.filter((x) => x.id !== e.id && x[ts.field])).slice(0, 30));
+    opts = [e, ...opts.slice(1).concat(more).map((o) => piece(o, ts.field)).filter((o) => !seen.has(o[ts.field]) && seen.add(o[ts.field]))].slice(0, 4);
+  }
+  ts.options = shuffle(opts);
   $("tOpts").innerHTML = ts.options.map((o, n) => `<button class="opt${JA && ts.field !== "es" ? " jp" : ""}" data-i="${n}">${esc(o[ts.field])}</button>`).join("");
   $("tOpts").querySelectorAll(".opt").forEach((b) => b.onclick = () => pick(+b.dataset.i));
   $("tFb").textContent = ""; $("tNext").classList.add("hidden");
