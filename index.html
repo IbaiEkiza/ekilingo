@@ -203,6 +203,9 @@ details.ap > summary::-webkit-details-marker { display: none; }
 body:not(.ja) .ja-only, body.ja .en-only { display: none; }
 body:not(.ja) #masSeg { grid-template-columns: repeat(2, 1fr); }
 body.ja #masSeg { grid-template-columns: repeat(4, 1fr); }
+.a1pg { margin: 0 0 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.a1pg img { width: 100%; display: block; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.15); background: #fff; }
+.a1pg.zoom img { width: 220%; max-width: none; }
 .axex { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 14px 16px; }
 .axex b { font-size: 16px; }
 .axbar { height: 6px; background: var(--card-hi); border-radius: 3px; overflow: hidden; margin-top: 8px; }
@@ -1370,6 +1373,7 @@ async function renderLibro() {
 let ajSel = null;
 async function renderAudiosJa() {   // audios del libro Marugoto A2, por lección
   const v = $("v-audiosja");
+  if (ajLvl === "A1" || (ajSel && ajSel.startsWith("a1|"))) return renderA1(v);
   const tracks = await audioList();
   if (ajSel) {
     const [b, l] = ajSel.split("|");
@@ -1379,7 +1383,7 @@ async function renderAudiosJa() {   // audios del libro Marugoto A2, por lecció
     syncPl();
     return;
   }
-  let h = `<h2 class="pagetitle">Marugoto A2</h2><div class="pagesub">Elementary 1 (A2) · かつどう y りかい. Los audios funcionan sin internet.</div>`;
+  let h = `<h2 class="pagetitle">Marugoto A2</h2><div class="pagesub">Elementary 1 (A2) · かつどう y りかい. Los audios funcionan sin internet.</div>` + lvlSeg();
   const secs = DATA.libro_secs || [];
   if (secs.length) {   // páginas que trabajamos en clase (las más recientes arriba)
     h += `<div class="grouph">PÁGINAS QUE TRABAJAMOS</div>`;
@@ -1408,11 +1412,77 @@ async function renderAudiosJa() {   // audios del libro Marugoto A2, por lecció
     <a class="listbtn" href="https://marugoto.jpf.go.jp/en/download/" target="_blank" rel="noopener"><div class="grow">Descargas oficiales gratis<small>Japan Foundation: vocabulario, frases, hojas de ejercicios y audios</small></div>›</a>
     <a class="listbtn" href="https://marugotoweb.jp/" target="_blank" rel="noopener"><div class="grow">MARUGOTO Plus<small>Web oficial gratis con vídeos y práctica por topic</small></div>›</a>
     <a class="listbtn" href="https://play.google.com/store/search?q=marugoto%20elementary%201%20A2&c=books" target="_blank" rel="noopener"><div class="grow">Libro digital (Google Play Libros)<small>Versión oficial en e-book para leerlo en el móvil</small></div>›</a>`;
-  v.innerHTML = h;
+  v.innerHTML = h; bindLvl();
   v.querySelectorAll("[data-sec]").forEach((b) => b.onclick = () => openLibro(secs[+b.dataset.sec]));
   if ($("ajAllSecs")) $("ajAllSecs").onclick = () => { libroSel = null; masView = "libro"; $("v-audiosja").classList.add("hidden"); $("v-libro").classList.remove("hidden"); renderLibro(); window.scrollTo(0, 0); };
   if ($("ajImport")) $("ajImport").onclick = () => $("sAudioFile").click();
   v.querySelectorAll("[data-les]").forEach((b) => b.onclick = () => { ajSel = b.dataset.les; renderAudiosJa(); window.scrollTo(0, 0); });
+}
+
+// ---- Marugoto A1: páginas de tu PDF + audios, por lección (se importan desde EKILINGO_marugoto_A1_para_el_movil.zip; solo en este móvil)
+const A1_TOPICS = [[21, "にほんご"], [31, "わたし"], [41, "たべもの"], [51, "いえ"], [61, "せいかつ"], [73, "やすみのひ 1"], [83, "まち"], [93, "かいもの"], [103, "やすみのひ 2"]];
+const A1_TESTS = { t1: [71, 72], t2: [114, 115] };
+function a1Pages(sel) {
+  if (A1_TESTS[sel]) return A1_TESTS[sel];
+  const l = +sel, p = A1_TOPICS[Math.ceil(l / 2) - 1][0] + (l % 2 ? 0 : 5);
+  return [p, p + 1, p + 2, p + 3, p + 4];
+}
+let ajLvl = localStorage.getItem("maruLvl") || "A2", a1Urls = [];
+async function a1Keys() {
+  const keys = await dbKeys().catch(() => []);
+  const pages = new Set(), aud = {};
+  for (const k of keys) {
+    let m = k.match(/^a1\/pag\/p(\d+)\.jpg$/); if (m) { pages.add(+m[1]); continue; }
+    m = k.match(/^a1\/katsudou\/L(\d+)\/(.+)\.mp3$/i);
+    if (m) (aud[+m[1]] = aud[+m[1]] || []).push({ key: k, label: m[2].replace(/^\d+n?_/, "").replace(/n$/, (x) => /^\d+n_/.test(m[2]) ? "" : x).replace(/_/g, " ") + (/^\d+n_/.test(m[2]) ? "  (lento)" : "") });
+  }
+  for (const l in aud) aud[l].sort((a, b) => a.key.localeCompare(b.key));
+  return { pages, aud };
+}
+function lvlSeg() {
+  return `<div class="seg" id="maruLvl" style="grid-template-columns:repeat(2,1fr);margin:6px 0 10px">${["A1", "A2"].map((x) => `<button data-l="${x}" class="${x === ajLvl ? "on" : ""}">${x === "A1" ? "A1 · Starter" : "A2 · Elementary 1"}</button>`).join("")}</div>`;
+}
+function bindLvl() { document.querySelectorAll("#maruLvl button").forEach((b) => b.onclick = () => { ajLvl = b.dataset.l; localStorage.setItem("maruLvl", ajLvl); ajSel = null; renderAudiosJa(); }); }
+async function renderA1(v) {
+  a1Urls.forEach((u) => URL.revokeObjectURL(u)); a1Urls = [];
+  const { pages, aud } = await a1Keys();
+  if (ajSel && ajSel.startsWith("a1|")) {
+    const sel = ajSel.slice(3), ps = a1Pages(sel), isT = !!A1_TESTS[sel];
+    const tr = isT ? [] : (aud[+sel] || []);
+    let h = `<button class="small muted" id="ajBack" style="margin:8px 0">‹ Marugoto A1</button>
+      <h2 class="pagetitle jp">${isT ? `テストとふりかえり ${sel.slice(1)}` : `Topic ${Math.ceil(+sel / 2)} · Lesson ${sel}`}</h2>
+      <div class="pagesub">pp. ${ps[0]}–${ps[ps.length - 1]}${tr.length ? " · escucha mientras miras la página; el audio sigue sonando al bajar" : ""}. Toca una página para ampliarla.</div>`;
+    if (tr.length) h += `<div class="grouph">AUDIOS (${tr.length})</div>` + tracksHTML(tr);
+    else if (!isT) h += `<div class="card small muted">Los audios de esta lección aún no están en el móvil.</div>`;
+    h += `<div class="grouph">PÁGINAS</div>` + ps.map((p) => `<div class="a1pg" data-p="${p}"><div class="small muted">p. ${p}</div>${pages.has(p) ? `<img alt="p. ${p}">` : `<div class="card small muted">Página no importada</div>`}</div>`).join("");
+    v.innerHTML = h;
+    $("ajBack").onclick = () => { ajSel = null; renderAudiosJa(); window.scrollTo(0, 0); };
+    v.querySelectorAll("[data-track]").forEach((x) => { x.onclick = () => playTrack(x.dataset.track, x); if (x.dataset.track === playingKey) playingBtn = x; });
+    syncPl();
+    for (const d of v.querySelectorAll(".a1pg")) {
+      const img = d.querySelector("img"); if (!img) continue;
+      const b = await dbGet(`a1/pag/p${String(d.dataset.p).padStart(3, "0")}.jpg`); if (!b) continue;
+      const u = URL.createObjectURL(b); a1Urls.push(u); img.src = u;
+      img.onclick = () => d.classList.toggle("zoom");
+    }
+    return;
+  }
+  let h = `<h2 class="pagetitle">Marugoto A1</h2><div class="pagesub">Starter (A1) · かつどう. Cada lección con sus páginas del libro y sus audios.</div>` + lvlSeg();
+  if (!pages.size) h += `<div class="card"><p style="margin:0 0 10px">Las páginas y los audios de A1 se guardan una vez en el móvil desde <b>EKILINGO_marugoto_A1_para_el_movil.zip</b> (Google Drive › EKI TOOLS › EKILINGO). Solo quedan en este móvil.</p>
+    <button class="btn block" id="ajImport">Importar Marugoto A1 (.zip)</button><div class="small muted" id="ajInfo" style="margin-top:8px"></div></div>`;
+  A1_TOPICS.forEach(([p, name], i) => {
+    const t = i + 1;
+    h += `<div class="small muted jp" style="margin:12px 2px 4px;font-weight:700">Topic ${t} · ${name}</div>`;
+    for (const l of [2 * t - 1, 2 * t]) { const ps = a1Pages(String(l)), n = (aud[l] || []).length;
+      h += `<button class="listbtn" data-a1="${l}"><div class="grow">Lesson ${l}<small>pp. ${ps[0]}–${ps[4]}${n ? ` · ${n} audios` : ""}</small></div>›</button>`; }
+    if (t === 5 || t === 9) { const k = t === 5 ? "t1" : "t2";
+      h += `<button class="listbtn" data-a1="${k}"><div class="grow jp">テストとふりかえり ${k.slice(1)}<small>Test y repaso · pp. ${A1_TESTS[k].join("–")}</small></div>›</button>`; }
+  });
+  if (aud[0]) h += `<div class="small muted" style="margin:12px 2px 4px;font-weight:700">Repaso</div>` + tracksHTML(aud[0]);
+  v.innerHTML = h; bindLvl();
+  if ($("ajImport")) $("ajImport").onclick = () => $("sAudioFile").click();
+  v.querySelectorAll("[data-a1]").forEach((b) => b.onclick = () => { ajSel = "a1|" + b.dataset.a1; renderAudiosJa(); window.scrollTo(0, 0); });
+  v.querySelectorAll("[data-track]").forEach((x) => { x.onclick = () => playTrack(x.dataset.track, x); });
 }
 function tracksHTML(list) { return `<div class="card">${list.map((t) => `<button class="track" data-track="${esc(t.key)}"><span class="pl">▶</span><span class="grow">${esc(t.label)}</span></button>`).join("")}</div>`; }
 
@@ -1466,24 +1536,25 @@ async function importAudioZip(file) {
   let count = tail.getUint16(eocd + 10, true), cdSize = tail.getUint32(eocd + 12, true), cdOff = tail.getUint32(eocd + 16, true);
   if (cdOff === 0xffffffff || count === 0xffff) return toast("El .zip es demasiado grande para leerlo aquí.");
   const cd = new DataView(await file.slice(cdOff, cdOff + cdSize).arrayBuffer());
-  const dec = new TextDecoder("utf-8"); let p = 0, done = 0, saved = 0;
+  const dec = new TextDecoder("utf-8"); let p = 0, done = 0, saved = 0, pags = 0;
   for (let n = 0; n < count; n++) {
     if (cd.getUint32(p, true) !== 0x02014b50) break;
     const method = cd.getUint16(p + 10, true), csize = cd.getUint32(p + 20, true), nlen = cd.getUint16(p + 28, true), elen = cd.getUint16(p + 30, true), clen = cd.getUint16(p + 32, true), loff = cd.getUint32(p + 42, true);
     const name = dec.decode(new Uint8Array(cd.buffer, cd.byteOffset + p + 46, nlen));
     p += 46 + nlen + elen + clen;
-    if (!/\.mp3$/i.test(name)) continue;
-    if (method !== 0) { info.textContent = "El .zip está comprimido: usa el «EKILINGO_audios_A2_para_el_movil.zip» que preparé."; return; }
+    if (!/\.(mp3|jpg)$/i.test(name)) continue;
+    if (method !== 0) { info.textContent = "El .zip está comprimido: usa los «EKILINGO_…_para_el_movil.zip» que preparé."; return; }
     const lh = new DataView(await file.slice(loff, loff + 30).arrayBuffer());
     const start = loff + 30 + lh.getUint16(26, true) + lh.getUint16(28, true);
-    await dbPut(name, new Blob([await file.slice(start, start + csize).arrayBuffer()], { type: "audio/mpeg" }));
-    saved++; done++;
-    if (done % 10 === 0) info.textContent = `Guardando audios… ${done} de ${count}`;
+    const jpg = /\.jpg$/i.test(name);
+    await dbPut(name, new Blob([await file.slice(start, start + csize).arrayBuffer()], { type: jpg ? "image/jpeg" : "audio/mpeg" }));
+    if (jpg) pags++; else saved++; done++;
+    if (done % 10 === 0) info.textContent = `Guardando… ${done} de ${count}`;
   }
   audioCache = null;
-  info.textContent = `${saved} audios guardados en el móvil. Ya funcionan sin internet.`;
+  info.textContent = `${saved} audios${pags ? ` y ${pags} páginas` : ""} guardados en el móvil. Ya funcionan sin internet.`;
   if (masView === "audiosja" || masView === "libro") renderMas();
-  toast(`${saved} audios importados`);
+  toast(`${saved} audios${pags ? ` y ${pags} páginas` : ""} importados`);
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   if (current === "mas") renderMas();
 }
