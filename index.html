@@ -316,6 +316,34 @@ body.a1r-on .toast { z-index: 50; bottom: calc(var(--safe-b) + 190px); }
 .a1shelf { display: flex; gap: 16px; align-items: flex-end; padding: 14px 14px 0; background: linear-gradient(#fff, #fff); border-radius: 16px 16px 0 0; }
 .a1shelf img { width: 120px; box-shadow: 6px 8px 16px rgba(0,0,0,.3); border-left: 4px solid rgba(0,0,0,.08); }
 .a1plank { height: 16px; background: linear-gradient(#a0765a, #7a563a 30%, #543a28); border-radius: 0 0 6px 6px; margin-bottom: 12px; }
+/* japonés: frases y kanji */
+#pSeg { grid-template-columns: repeat(3, 1fr); }
+.fq { text-align: center; }
+.fq .qt { font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: .03em; }
+.fprompt { font-size: 23px; font-weight: 700; margin: 10px 0 4px; line-height: 1.35; }
+.fprompt.jp { font-size: 27px; }
+.fsub { color: var(--es); font-size: 15px; margin-bottom: 8px; }
+.fline { min-height: 60px; border: 1.5px dashed var(--accent-line); border-radius: 12px; padding: 6px; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; margin: 10px 0; }
+.tile { font-family: var(--jp); font-size: 20px; font-weight: 700; padding: 9px 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--accent-line); color: var(--text); }
+.fline .tile { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.ftiles { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 6px 0; min-height: 10px; }
+.fopts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 8px 0; }
+.fopts .opt { text-align: center; font-family: var(--jp); font-size: 24px; font-weight: 700; }
+input.input.ok { border-color: var(--ok); background: var(--ok-bg); } input.input.ko { border-color: var(--err); background: var(--err-bg); }
+.fbx { margin-top: 10px; font-size: 15px; line-height: 1.55; }
+.fbtns { display: flex; gap: 8px; } .fbtns .btn { flex: 1; }
+.kcv { display: block; margin: 6px auto; background: var(--field); border: 1px solid var(--border); border-radius: 12px; touch-action: none; }
+.kgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; margin: 10px 0; }
+.kgrid button { height: 46px; border-radius: 10px; font-family: var(--jp); font-size: 22px; background: var(--card); border: 1px solid var(--border); color: var(--text); }
+.kgrid button.due { background: var(--err-bg); color: var(--err); } .kgrid button.ok { background: var(--ok-bg); color: var(--ok); }
+.kgrid button.sel { border: 2px solid var(--accent); }
+.kmean { font-size: 20px; font-weight: 700; margin-top: 4px; }
+.kread { font-family: var(--jp); font-size: 15px; margin-top: 6px; line-height: 1.6; }
+.kmn { font-style: italic; color: var(--es); margin-top: 10px; font-size: 14px; }
+.kmsg { font-weight: 700; font-size: 14px; margin: 10px 0 4px; min-height: 20px; }
+.kword { padding: 8px 0; border-top: 1px solid var(--border); font-size: 15px; }
+.corr { margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: var(--warn-bg); font-size: 14px; line-height: 1.5; } .corr.ok { background: var(--ok-bg); }
+.cfuri { display: block; margin: 8px auto 0; }
 </style>
 </head>
 <body>
@@ -338,7 +366,7 @@ body.a1r-on .toast { z-index: 50; bottom: calc(var(--safe-b) + 190px); }
       <span class="grow"><b>Clase de japonés</b><small>Entrar a Google Meet</small></span><span class="go">›</span></a>
     <button class="classbtn hidden" id="maruBtn" style="width:100%;text-align:left;margin-top:8px">
       <span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg></span>
-      <span class="grow"><b>Marugoto A2</b><small>Audios por lección y páginas que trabajamos</small></span><span class="go">›</span></button>
+      <span class="grow"><b>Marugoto</b><small class="jp" style="font-size:15px">まるごと</small></span><span class="go">›</span></button>
     <div class="card reto"><div class="row"><b class="grow" style="font-size:17px">Reto de hoy</b></div>
       <div class="progress"><i id="retoBar"></i></div><div id="retoSteps"></div></div>
     <div class="card" id="exprCard"></div>
@@ -367,6 +395,8 @@ body.a1r-on .toast { z-index: 50; bottom: calc(var(--safe-b) + 190px); }
         <div class="path" id="cPath"></div>
         <div class="front" id="cFront"></div>
         <div class="ask" id="cAsk"></div>
+        <input class="input jp hidden" id="cWrite" placeholder="kana, kanji o rōmaji…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" style="margin-top:12px;text-align:center;font-size:20px">
+        <button class="small muted cfuri hidden" id="cFuri">Ver lectura</button>
         <div id="cBackWrap" class="hidden"><div class="back" id="cBack"></div><div class="ex" id="cEx"></div></div>
         <button class="speak" id="cSay" aria-label="Escuchar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button>
       </div>
@@ -388,6 +418,8 @@ body.a1r-on .toast { z-index: 50; bottom: calc(var(--safe-b) + 190px); }
 
   <!-- TEST -->
   <section class="page" id="p-test">
+    <div class="seg ja-only" id="pSeg"><button data-v="test">Test</button><button data-v="frases">Frases</button><button data-v="kanji">Kanji</button></div>
+    <div id="v-test">
     <div id="tSetup">
       <h2 class="pagetitle">Test</h2>
       <div class="pagesub">Elige la respuesta correcta. Las que falles bajan a tus tarjetas.</div>
@@ -410,6 +442,9 @@ body.a1r-on .toast { z-index: 50; bottom: calc(var(--safe-b) + 190px); }
       <p class="muted" id="tEndM"></p>
       <button class="btn" id="tEndBtn"></button>
     </div>
+    </div>
+    <div id="v-frases" class="hidden"></div>
+    <div id="v-kanji" class="hidden"></div>
   </section>
 
   <!-- BUSCAR -->
@@ -453,7 +488,7 @@ body.a1r-on .toast { z-index: 50; bottom: calc(var(--safe-b) + 190px); }
 <nav class="tabs" id="tabs">
   <button data-p="reto"><span class="dot" id="retoDot"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Hoy</button>
   <button data-p="tarjetas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 6V4h14v14h-4"/></svg>Tarjetas</button>
-  <button data-p="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg>Test</button>
+  <button data-p="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg><span id="testLbl">Test</span></button>
   <button data-p="buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Buscar</button>
   <button data-p="mas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg><span id="masLbl">Apuntes</span></button>
 </nav>
@@ -494,8 +529,8 @@ const STOP = new Set("to be sb sth the a an it your my of on in up out off for w
 const LANGS = {
   en: { data: "data.json", prog: "ekilingo_prog", steps: ["tarjetas", "test", "traducir", "audios", "frase"], tongue: "inglés", pdf: "apuntes.pdf", docx: "apuntes.docx",
         dirs: [["en", "Inglés → español"], ["es", "Español → inglés"], ["mix", "Mezclado"]], voice: "en", hint: "Busca en inglés o en español…" },
-  ja: { data: "data_ja.json", prog: "ekilingo_prog_ja", steps: ["tarjetas", "test", "libro", "frase"], tongue: "japonés", pdf: "apuntes_ja.pdf", docx: "apuntes_ja.docx",
-        dirs: [["en", "Japonés → español"], ["es", "Español → japonés"], ["kana", "Lectura de kanji"], ["mix", "Mezclado"]], voice: "ja", hint: "てんき, tenki, tiempo, 天気…" },
+  ja: { data: "data_ja.json", prog: "ekilingo_prog_ja", steps: ["tarjetas", "test", "frases", "kanji", "libro", "frase"], tongue: "japonés", pdf: "apuntes_ja.pdf", docx: "apuntes_ja.docx",
+        dirs: [["en", "Japonés → español"], ["es", "Español → japonés"], ["write", "Escribir en japonés"], ["listen", "Escuchar"], ["kana", "Lectura de kanji"], ["mix", "Mezclado"]], voice: "ja", hint: "てんき, tenki, tiempo, 天気…" },
   // perfil de Laura: inglés con sus apuntes, su progreso y su reto
   laura: { data: "data_laura.json", prog: "ekilingo_prog_laura", steps: ["tarjetas", "test", "traducir", "frase"], tongue: "inglés", pdf: "apuntes_laura.pdf", docx: "apuntes_laura.docx",
         dirs: [["en", "Inglés → español"], ["es", "Español → inglés"], ["mix", "Mezclado"]], voice: "en", hint: "Busca en inglés o en español…" },
@@ -674,12 +709,14 @@ async function setLang(lang, manual) {
   ENTRIES = DATA.entries; CARDS = DATA._cards; BYID = DATA._byid; BLOQUES = DATA.bloques;
   $("hsub").textContent = `${ENTRIES.length} entradas · Word del ${DATA.word_guardado}`;
   $("masLbl").textContent = "Más";
+  $("testLbl").textContent = JA ? "Practicar" : "Test";
+  if (!JA) pView = "test";
   $("masSeg").classList.remove("hidden");
   $("q").placeholder = LG.hint;
   if (changed) toast("Apuntes actualizados desde el PC"); else if (manual) toast("Ya tienes la última versión");
   loadedLang = lang;
   if (!langChanged && !changed && !manual) { updateDot(); if (current === "reto") renderReto(); return; }
-  apuntesHTML = null; audioCache = null; resetCards(); resetTest(); fillDecks(); libroSel = null; lecSel = null; diaSel = null;
+  apuntesHTML = null; audioCache = null; resetCards(); resetTest(); fillDecks(); FS.cur = null; FS.end = false; KS.k = null; KS.reto = false; libroSel = null; lecSel = null; diaSel = null;
   AX.ex = null;
   if (!JA && ["libro", "lecturas", "diario"].includes(masView)) masView = "audios";
   if (JA && masView === "audios") masView = "audiosja";
@@ -720,12 +757,13 @@ function show(p) {
   if (p === "tarjetas" && !cs.cur) renderCardsInfo();
   if (p === "buscar") renderSearch();
   if (p === "mas") renderMas();
+  if (p === "test") renderPractice();
 }
 document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => show(b.dataset.p)));
 document.querySelectorAll("#langSw button").forEach((b) => b.addEventListener("click", () => { if (b.dataset.l !== LANG) setLang(b.dataset.l); }));
 window.addEventListener("scroll", () => $("hdr").classList.toggle("scrolled", window.scrollY > 4), { passive: true });
 function updateDot() { $("retoDot").classList.toggle("on", isWeekday() && !reto().done); }
-function renderAll() { updateDot(); renderCardsInfo(); if (current === "reto") renderReto(); if (current === "buscar") renderSearch(); if (current === "mas") renderMas(); }
+function renderAll() { updateDot(); renderCardsInfo(); if (current === "test") renderPractice(); if (current === "reto") renderReto(); if (current === "buscar") renderSearch(); if (current === "mas") renderMas(); }
 
 // ------------------------------------------------------------ RETO
 const SAY_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>`;
@@ -736,7 +774,11 @@ function renderReto() {
   const steps = [];
   steps.push(["tarjetas", "Tarjetas", `${RETO_CARDS} de todos los bloques`]);
   steps.push(["test", "Test rápido", `${RETO_TEST} preguntas, una de cada bloque`]);
-  if (JA) { const sec = libroOfDay(); steps.push(["libro", "Libro Marugoto", sec ? sec.titulo : "Repasa una página del libro"]); }
+  if (JA) {
+    if (LG.steps.includes("frases")) steps.push(["frases", "Frases", `${Object.values(RETO_FRASES).reduce((a, b) => a + b, 0)} ejercicios con tus frases: ordenar, partículas, conjugar y dictado`]);
+    if (LG.steps.includes("kanji")) steps.push(["kanji", "Kanji del día", `${RETO_KANJI} kanji de tus apuntes: míralos y escríbelos con el dedo`]);
+    const sec = libroOfDay(); steps.push(["libro", "Libro Marugoto", sec ? sec.titulo : "Repasa una página del libro"]);
+  }
   else { const p = pedidoHoy(); steps.push(["traducir", "Traducir frases", p ? `Estructura de hoy: ${p.titulo} · ${RETO_TRAD} frases para traducir` : `${RETO_TRAD} frases en castellano para escribir en inglés usando tus expresiones`]); }
   if (LG.steps.includes("audios")) steps.push(["audios", "Ejercicios de audio", `${RETO_AUDIOS} frases sueltas de los ejercicios de clase, con su audio`]);
   const e = exprOfDay(), fdone = !!r.frase;
@@ -753,14 +795,16 @@ function renderReto() {
       <button class="btn sm${k === nxt ? "" : " ghost"}" data-step="${k}">${done ? "Repetir" : "Empezar"}</button></div>`;
   });
   h += `<div class="srow">${st("frase", steps.length)}<div class="grow"><b>Escribe una frase</b><small>${JA ? "Usa la estructura de hoy" : "Usa la expresión de hoy"}: <span class="${JA ? "jp" : ""}" style="color:var(--accent);font-weight:600">${e ? (JA ? rb(e.ja) : esc(e.en)) : ""}</span></small></div></div>
-    ${fdone ? `<div class="quote${JA ? " jp" : ""}">“${esc(r.frase)}”</div>` :
+    ${fdone ? `<div class="quote${JA ? " jp" : ""}">“${esc(r.frase)}”</div>${JA ? corrHTML(r.frase) : ""}` :
       `<textarea class="input${JA ? " jp" : ""}" id="frase" placeholder="Escribe tu frase en ${LG.tongue}…" autocapitalize="sentences"></textarea>
        <button class="btn block${nxt === "frase" ? "" : " ghost"}" id="fraseBtn" style="margin-top:8px">Guardar frase</button>`}`;
   $("retoSteps").innerHTML = h;
   $("retoSteps").querySelectorAll("[data-step]").forEach((b) => b.onclick = () => {
     const k = b.dataset.step;
     if (k === "tarjetas") { show("tarjetas"); startCards(true); }
-    else if (k === "test") { show("test"); startTest(true); }
+    else if (k === "test") { pView = "test"; show("test"); startTest(true); }
+    else if (k === "frases") { pView = "frases"; show("test"); fStart(true); }
+    else if (k === "kanji") kStartReto();
     else if (k === "libro") { openLibro(libroOfDay(), true); }
     else if (k === "traducir") startTraducir();
     else if (k === "audios") startTraducir("audios");
@@ -826,9 +870,10 @@ const cs = { queue: [], cur: null, done: 0, total: 0, stats: [0, 0, 0], retried:
 function fillDecks() {
   const cd = $("cDeck"), td = $("tDeck");
   const opts = (extra) => [ALL, ...BLOQUES, ...extra].map((b) => `<option>${esc(b)}</option>`).join("");
-  cd.innerHTML = opts([HARD]); td.innerHTML = opts([]);
+  const pw = JA && DATA.pj && Object.keys(DATA.pj).length ? [PALABRAS, FRASES_D] : [];
+  cd.innerHTML = opts([HARD, ...pw]); td.innerHTML = opts([]);
   const dk = CFG["deck_" + LANG], tk = CFG["tdeck_" + LANG];
-  cd.value = dk && [ALL, HARD, ...BLOQUES].includes(dk) ? dk : ALL;
+  cd.value = dk && [ALL, HARD, ...pw, ...BLOQUES].includes(dk) ? dk : ALL;
   td.value = tk && [ALL, ...BLOQUES].includes(tk) ? tk : ALL;
   $("cDir").innerHTML = LG.dirs.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
   $("cDir").value = CFG["dir_" + LANG] && LG.dirs.some(([v]) => v === CFG["dir_" + LANG]) ? CFG["dir_" + LANG] : "en";
@@ -836,6 +881,7 @@ function fillDecks() {
 function cardPool(deck) {
   const es = CARDS.filter((e) => e.es);
   if (deck === HARD) return es.filter((e) => (card(e.id) || {}).fails > 0);
+  if (deck === PALABRAS || deck === FRASES_D) { const want = deck === FRASES_D ? ["frase"] : ["palabra", "estructura"], pj = PJ(); return es.filter((e) => pj[e.id] && want.includes(pj[e.id].tipo)); }
   return es.filter((e) => deck === ALL || e.bloque === deck);
 }
 function renderCardsInfo() {
@@ -851,7 +897,7 @@ function startCards(isReto, items, label, back) {
   let q;
   if (items) q = shuffle(items.filter((e) => e.es));
   else {
-    const deck = isReto ? ALL : $("cDeck").value;
+    const deck = isReto ? (JA && cardPool(PALABRAS).length > 30 ? PALABRAS : ALL) : $("cDeck").value;
     const p = cardPool(deck), t = now();
     let due = p.filter((e) => isDue(e.id, t)).sort((a, b) => card(a.id).due - card(b.id).due);
     let rot = rotation(p.filter((e) => !isDue(e.id, t)));
@@ -877,22 +923,33 @@ function nextCard() {
   if (e.en.startsWith("❌")) d = "en";
   if (d === "kana" && !e.kanji) d = "en";
   if (e.x === "hueco") d = "hueco";
-  cs.side = d; cs.revealed = false;
+  cs.side = d; cs.revealed = false; cs.writeOk = null;
   $("cPath").textContent = [e.bloque, e.apartado, e.sub].filter(Boolean).join(" › ") + claseTag(e) + (card(e.id) ? "" : "  ·  nueva");
   if (e.x) $("cPath").textContent += e.x === "hueco" ? "  ·  ejercicio" : "  ·  frase nueva";
-  $("cFront").textContent = d === "hueco" ? e.q : d === "es" ? e.es : e.en;
-  $("cFront").className = "front" + (d === "es" ? " es-side" : (JA ? " ja" : ""));
-  $("cAsk").textContent = d === "kana" ? "¿Cómo se lee?" : d === "hueco" ? "Completa el hueco · " + e.es : "";
-  $("cBackWrap").classList.add("hidden"); $("cSay").classList.toggle("hidden", d !== "en");
+  $("cFront").textContent = d === "hueco" ? e.q : (d === "es" || d === "write") ? e.es : d === "listen" ? "🔊" : e.en;
+  $("cFront").className = "front" + ((d === "es" || d === "write") ? " es-side" : (JA ? " ja" : ""));
+  $("cFront").style.fontSize = d === "listen" ? "56px" : "";
+  $("cAsk").textContent = d === "kana" ? "¿Cómo se lee?" : d === "hueco" ? "Completa el hueco · " + e.es : d === "write" ? "Escríbelo en japonés" : d === "listen" ? "Escucha. ¿Qué significa?" : "";
+  $("cAsk").classList.remove("jp");
+  const w = $("cWrite"); w.value = ""; w.classList.remove("ok", "ko"); w.readOnly = false; w.classList.toggle("hidden", d !== "write");
+  $("cFuri").classList.toggle("hidden", !(JA && d === "en" && e.kanji && jdisp(e)));
+  if (d === "listen") setTimeout(() => voice.say(e.ja), 250);
+  $("cBackWrap").classList.add("hidden"); $("cSay").classList.toggle("hidden", d !== "en" && d !== "listen");
   $("cShow").classList.remove("hidden"); $("cGrades").classList.add("hidden");
   $("cCount").textContent = `${cs.done + 1} / ${cs.total}`; $("cBar").style.width = (cs.done / cs.total * 100) + "%";
 }
 function revealCard() {
   if (!cs.cur || cs.revealed) return;
   const e = cs.cur; cs.revealed = true;
+  $("cFuri").classList.add("hidden");
+  if (cs.side === "write") { const got = $("cWrite").value.trim(); cs.writeOk = !!got && valeJa(got, e, e.kana, e.en); sfx(cs.writeOk);
+    $("cWrite").classList.add(cs.writeOk ? "ok" : "ko"); $("cWrite").readOnly = true; $("cWrite").blur(); }
   if (JA) {
     const rd = jdisp(e);
-    if (cs.side === "es") { $("cBack").innerHTML = `${rb(e.ja)}${rd ? `<div class="reading">${esc(rd)}</div>` : ""}`; $("cBack").className = "back ja-side"; }
+    if (cs.side === "write" || cs.side === "listen") {
+      $("cBack").innerHTML = `${cs.writeOk === null ? "" : `<div style="color:var(--${cs.writeOk ? "ok" : "err"});font-size:16px">${cs.writeOk ? "✓ ¡Bien!" : "✗ Era:"}</div>`}${rb(e.ja)}${rd ? `<div class="reading">${esc(rd)}</div>` : ""}<div class="es" style="font-size:18px;margin-top:6px">${esc(e.es)}</div>`;
+      $("cBack").className = "back ja-side";
+    } else if (cs.side === "es") { $("cBack").innerHTML = `${rb(e.ja)}${rd ? `<div class="reading">${esc(rd)}</div>` : ""}`; $("cBack").className = "back ja-side"; }
     else { $("cBack").innerHTML = `${rd ? `<div class="reading">${esc(rd)}</div>` : ""}${esc(e.es)}`; $("cBack").className = "back"; }
     $("cEx").innerHTML = (e.ex || []).slice(0, 3).map((x) => `<div class="jp">→ ${rb(x)}</div>`).join("");
   } else if (cs.side === "hueco") {
@@ -904,10 +961,12 @@ function revealCard() {
   }
   $("cBackWrap").classList.remove("hidden"); $("cSay").classList.remove("hidden");
   $("cShow").classList.add("hidden"); $("cGrades").classList.remove("hidden");
-  if (cs.side !== "en") voice.say(JA ? e.ja : e.en);
+  if (cs.side !== "en" && cs.side !== "listen") voice.say(JA ? e.ja : e.en);
 }
 $("cShow").onclick = revealCard;
-$("cCard").onclick = (ev) => { if (!ev.target.closest(".speak")) revealCard(); };
+$("cCard").onclick = (ev) => { if (!ev.target.closest(".speak") && !ev.target.closest("#cWrite") && !ev.target.closest("#cFuri")) revealCard(); };
+$("cWrite").onkeydown = (ev) => { if (ev.key === "Enter") { ev.preventDefault(); revealCard(); } };
+$("cFuri").onclick = () => { if (!cs.cur || cs.revealed) return; $("cAsk").textContent = jdisp(cs.cur); $("cAsk").classList.add("jp"); $("cFuri").classList.add("hidden"); };
 $("cSay").onclick = () => cs.cur && voice.say(JA ? cs.cur.ja : cs.cur.en);
 $("cGrades").querySelectorAll("button").forEach((b) => b.onclick = () => {
   if (!cs.cur || !cs.revealed) return;
@@ -949,7 +1008,7 @@ function startTest(isReto) {
   const order = rotation(pool);   // las que menos has visto primero; las acertadas van al final
   if (isReto) { const g = {}; for (const e of order) (g[e.bloque] = g[e.bloque] || []).push(e); ts.qs = shuffle(spread(g, RETO_TEST)); }
   else ts.qs = shuffle(order.slice(0, TEST_N));
-  ts.i = 0; ts.score = 0;
+  ts.i = 0; ts.score = 0; ts.n_main = ts.qs.length; ts.tries = new Map();
   $("tSetup").classList.add("hidden"); $("tEnd").classList.add("hidden"); $("tRun").classList.remove("hidden");
   ask();
 }
@@ -988,8 +1047,16 @@ function half(e) {
   return out;
 }
 function piece(o, f) { const p = (o[f] || "").split(" / "); return p.length > 1 ? { ...o, [f]: p[Math.floor(Math.random() * p.length)] } : o; }
+function qNum() { return `${ts.reto ? "RETO · " : ""}${ts.i >= ts.n_main ? "REPASO DE FALLOS · " : ""}${Math.min(ts.i, ts.n_main - 1) + 1} de ${ts.n_main}`; }
 function ask() {
-  const e = ts.cur = half(ts.qs[ts.i]);
+  const e = ts.cur = half(ts.qs[ts.i]); ts.special = null;
+  if (JA && e.x !== "hueco") {   // japonés: también escuchar, partículas y conjugar (de tus apuntes)
+    const x = PJ()[e.id] || {}, kinds = ["normal", "normal", "normal", "normal", "escuchar"];
+    if (x.particula) kinds.push("particula", "particula");
+    if (x.verbo && conjugar(x.verbo.dic, x.verbo.grupo).masu) kinds.push("conjugar", "conjugar");
+    const k = kinds[Math.floor(Math.random() * kinds.length)];
+    if (k !== "normal" && askSpecial(e, k, x)) return;
+  }
   let fields = e.x === "hueco" ? ["a"] : ["es", "en"];
   if (JA && e.kanji) fields = e.bloque === "Kanji" ? ["kana", "kana", "es"] : ["es", "en", "kana"];
   ts.field = fields[Math.floor(Math.random() * fields.length)]; ts.answered = false;
@@ -1000,7 +1067,7 @@ function ask() {
   $("tPrompt").style.fontSize = ts.unit ? "56px" : (shown.length > 60 ? "20px" : "");
   $("tSay").classList.toggle("hidden", ts.field !== "es");
   const qt = { a: `Completa el hueco (${e.es})`, es: "¿Qué significa?", en: `¿Cómo se dice en ${LG.tongue}?`, kana: `¿Cómo se lee este kanji? (en «${e.en}»)` }[ts.field];
-  $("tLabel").textContent = `${ts.reto ? "RETO · " : ""}${ts.i + 1} de ${ts.qs.length} · ${qt}`;
+  $("tLabel").textContent = `${qNum()} · ${qt}`;
   $("tScore").textContent = `Aciertos: ${ts.score}`; $("tBar").style.width = (ts.i / ts.qs.length * 100) + "%";
   const pool = ts.field === "kana" ? (ts.pool.filter((x) => x.kanji).length > 4 ? ts.pool.filter((x) => x.kanji) : ENTRIES.filter((x) => x.kanji)) : ts.pool;
   const fake = !ts.unit && DATA.dis && DATA.dis[e.id] && DATA.dis[e.id][ts.field];   // falsas escritas por Claude
@@ -1021,11 +1088,19 @@ $("tSay").onclick = () => ts.cur && voice.say(JA ? ts.cur.ja : ts.cur.en);
 function pick(i) {
   if (ts.answered) return; ts.answered = true;
   const right = ts.options.indexOf(ts.right), ok = i === right;
-  ts.score += ok ? 1 : 0;
+  const first = ts.i < ts.n_main, q = ts.qs[ts.i];
+  if (first) ts.score += ok ? 1 : 0;
+  if (!ok && (ts.tries.get(q) || 0) < 2) { ts.tries.set(q, (ts.tries.get(q) || 0) + 1); ts.qs.push(q); }   // repaso de fallos al final
   const bs = $("tOpts").querySelectorAll(".opt");
   bs[right].classList.add("right"); if (!ok) bs[i].classList.add("wrong");
-  grade(ts.cur.id, ok ? 2 : 0);   // acertada: al final de la fila; fallada: vuelve mañana
+  if (first) grade(ts.cur.id, ok ? 2 : 0);   // acertada: al final de la fila; fallada: vuelve mañana
   sfx(ok);
+  if (ts.special) {
+    $("tFb").innerHTML = `<b style="color:var(--${ok ? "ok" : "warn"})">${ok ? "¡Bien!" : "Casi."}</b><div class="jp" style="margin-top:6px">${ts.special}</div>`;
+    $("tScore").textContent = `Aciertos: ${ts.score}`;
+    $("tNext").textContent = ts.i + 1 < ts.qs.length ? "Siguiente" : "Ver resultado"; $("tNext").classList.remove("hidden");
+    return;
+  }
   const e = ts.cur, ex = e.x === "hueco" ? e.en + " · " + e.es : e.ex && e.ex[0];
   const extra = JA ? (ts.unit ? `<div class="jp" style="margin-top:6px;font-size:18px"><b>${esc(ts.unit.k)} = ${esc(ts.unit.kana)}</b></div>` : "") + `<div class="jp" style="margin-top:6px">${rb(e.ja)} = ${esc(e.es)}${jdisp(e) ? ` <span class="muted small">(${esc(jdisp(e))})</span>` : ""}</div>` : "";
   $("tFb").innerHTML = `<b style="color:var(--${ok ? "ok" : "warn"})">${ok ? "¡Bien!" : "Casi."}</b>${extra}${ex ? `<div class="${JA ? "jp " : ""}muted" style="margin-top:4px">→ ${JA ? rb(ex) : esc(ex)}</div>` : ""}`;
@@ -1034,7 +1109,7 @@ function pick(i) {
 }
 $("tNext").onclick = () => {
   if (ts.i + 1 < ts.qs.length) { ts.i++; return ask(); }
-  const n = ts.qs.length, msg = ts.score === n ? "¡Perfecto!" : ts.score >= n * 0.7 ? "¡Muy bien!" : "Sigue repasando";
+  const n = ts.n_main, msg = ts.score === n ? "¡Perfecto!" : ts.score >= n * 0.7 ? "¡Muy bien!" : "Sigue repasando";
   $("tRun").classList.add("hidden"); $("tEnd").classList.remove("hidden");
   $("tEndT").textContent = `${ts.score} / ${n} · ${msg}`;
   if (ts.reto) {
@@ -1047,6 +1122,456 @@ $("tNext").onclick = () => {
   }
 };
 function resetTest() { $("tEnd").classList.add("hidden"); $("tRun").classList.add("hidden"); $("tSetup").classList.remove("hidden"); }
+
+// ------------------------------------------------------------ JAPONÉS: practicar (frases, kanji) — igual que practica_ja.py del PC
+const PALABRAS = "Solo palabras", FRASES_D = "Solo frases";
+const RETO_FRASES = { ord: 3, par: 2, conj: 2, dict: 1 }, RETO_KANJI = 2;
+const PJ = () => (DATA && DATA.pj) || {};
+const KJ = () => (DATA && DATA.kj && DATA.kj.orden) ? DATA.kj : { orden: [], k: {} };
+let pView = "test";
+
+// ---- conjugación (grupos 1, 2 y 3)
+const U2I = {}, U2A = {};
+[..."うくぐすつぬぶむる"].forEach((u, i) => { U2I[u] = "いきぎしちにびみり"[i]; U2A[u] = "わかがさたなばまら"[i]; });
+const TE1 = { "う": "って", "つ": "って", "る": "って", "む": "んで", "ぶ": "んで", "ぬ": "んで", "く": "いて", "ぐ": "いで", "す": "して" };
+const FORMAS = [["masu", "forma ます"], ["masen", "negativa ません"], ["mashita", "pasado ました"], ["te", "forma て"], ["ta", "pasado informal た"], ["nai", "negativa informal ない"]];
+const FORMA_T = Object.fromEntries(FORMAS);
+function conjugar(dic, g) {
+  dic = (dic || "").trim(); g = +g || 0;
+  const u = dic.slice(-1);
+  if (!dic || !(u in U2I)) return {};
+  const set = (r, a) => ({ masu: r + a[0], masen: r + a[1], mashita: r + a[2], te: r + a[3], ta: r + a[4], nai: r + a[5] });
+  if (g === 3 && dic.endsWith("する")) return set(dic.slice(0, -2), ["します", "しません", "しました", "して", "した", "しない"]);
+  if (g === 3 && dic.endsWith("くる")) return set(dic.slice(0, -2), ["きます", "きません", "きました", "きて", "きた", "こない"]);
+  if (g === 2) return u === "る" ? set(dic.slice(0, -1), ["ます", "ません", "ました", "て", "た", "ない"]) : {};
+  if (g === 1) {
+    const r = dic.slice(0, -1), i = r + U2I[u];
+    let te = r + TE1[u]; if (dic.endsWith("いく")) te = r + "って";
+    const f = { masu: i + "ます", masen: i + "ません", mashita: i + "ました", te, ta: te.slice(0, -1) + (te.endsWith("で") ? "だ" : "た"), nai: r + U2A[u] + "ない" };
+    if (dic === "ある") f.nai = "ない";
+    return f;
+  }
+  return {};
+}
+function kanjiForma(v, f) {   // 飲む + のみます → 飲みます (si la raíz cuadra)
+  const k = (v && v.kanji) || "", d = (v && v.dic) || "";
+  if (!k || !d) return "";
+  let n = 0; while (n < Math.min(k.length, d.length) && k[k.length - 1 - n] === d[d.length - 1 - n]) n++;
+  if (!n) return "";
+  const sk = k.slice(0, k.length - n), sr = d.slice(0, d.length - n);
+  return f.startsWith(sr) ? sk + f.slice(sr.length) : "";
+}
+
+// ---- escribir en japonés (rōmaji → kana) y comprobar
+const R2K = {};
+[["", "あいうえお"], ["k", "かきくけこ"], ["g", "がぎぐげご"], ["s", "さしすせそ"], ["z", "ざじずぜぞ"], ["t", "たちつてと"], ["d", "だぢづでど"],
+ ["n", "なにぬねの"], ["h", "はひふへほ"], ["b", "ばびぶべぼ"], ["p", "ぱぴぷぺぽ"], ["m", "まみむめも"], ["r", "らりるれろ"]]
+  .forEach(([r, ks]) => [..."aiueo"].forEach((v, i) => { R2K[r + v] = ks[i]; }));
+Object.assign(R2K, { ya: "や", yu: "ゆ", yo: "よ", wa: "わ", wo: "を", shi: "し", chi: "ち", tsu: "つ", fu: "ふ", ji: "じ", si: "し", ti: "ち", tu: "つ",
+  hu: "ふ", zi: "じ", di: "ぢ", du: "づ", nn: "ん", "n'": "ん", xtsu: "っ", "-": "ー", la: "ぁ", li: "ぃ", lu: "ぅ", le: "ぇ", lo: "ぉ",
+  je: "じぇ", she: "しぇ", che: "ちぇ", fa: "ふぁ", fi: "ふぃ", fe: "ふぇ", fo: "ふぉ", "ti-": "てぃ" });
+[["ky", "き"], ["gy", "ぎ"], ["sh", "し"], ["sy", "し"], ["j", "じ"], ["jy", "じ"], ["zy", "じ"], ["ch", "ち"], ["cy", "ち"], ["ty", "ち"],
+ ["ny", "に"], ["hy", "ひ"], ["by", "び"], ["py", "ぴ"], ["my", "み"], ["ry", "り"], ["dy", "ぢ"]]
+  .forEach(([c, b]) => [..."auo"].forEach((v, i) => { if (!((c + v) in R2K)) R2K[c + v] = b + "ゃゅょ"[i]; }));
+function romajiKana(s) {   // «nomimasu» → のみます, «kitte» → きって, «konnichiwa» → こんにちわ
+  s = (s || "").toLowerCase().replace(/ā/g, "aa").replace(/ī/g, "ii").replace(/ū/g, "uu").replace(/ē/g, "ee").replace(/ō/g, "ou");
+  const out = []; let i = 0;
+  const vow = (c) => !!c && "aiueoy".includes(c);
+  while (i < s.length) {
+    const c = s[i];
+    if (c === "n" && !vow(s[i + 1])) {   // ん: n ante consonante, nn, n' o al final
+      const nx = s[i + 1] || "";
+      out.push("ん"); i += (nx === "'" || (nx === "n" && !vow(s[i + 2]))) ? 2 : 1; continue;
+    }
+    if (/[a-z'\-]/.test(c)) {
+      if (i + 1 < s.length && c === s[i + 1] && !"aiueon'-".includes(c)) { out.push("っ"); i++; continue; }
+      let hit = false;
+      for (const n of [4, 3, 2, 1]) { const p = s.slice(i, i + n); if (p.length === n && p in R2K) { out.push(R2K[p]); i += n; hit = true; break; } }
+      if (!hit) { if (c === "n") out.push("ん"); i++; }
+      continue;
+    }
+    out.push(c); i++;
+  }
+  return out.join("");
+}
+const plano = (s) => (s || "").replace(/[\s　、。・〜～~!?！？「」『』（）()…,.\-]/g, "");
+const planoKana = (s) => plano(kata2hira((s || "").replace(/（[^）]*）/g, "")));
+const wae = (s) => s.replace(/は/g, "わ").replace(/へ/g, "え").replace(/を/g, "お");
+function igualJa(escrito, ...buenas) {   // kana, kanji o rōmaji; katakana = hiragana; は/へ/を escritas wa/e/o también valen
+  const a = plano(kata2hira(romajiKana(escrito)));
+  if (!a) return false;
+  return buenas.some((b) => { b = plano(kata2hira(b || "")); return !!b && (a === b || wae(a) === wae(b)); });
+}
+function valeJa(escrito, e, ...buenas) {
+  if (igualJa(escrito, ...buenas.map((b) => (b || "").replace(/（[^）]*）/g, "")))) return true;
+  if (e && e.romaji && /^[A-Za-z' \-āīūēō]+$/.test(escrito.trim() || "x")) {
+    const a = escrito.toLowerCase().replace(/[^a-z]/g, ""), b = e.romaji.toLowerCase().replace(/[^a-z]/g, "");
+    return !!a && a === b;
+  }
+  return false;
+}
+
+// ---- test: escuchar → significado, partícula del hueco y conjugación
+function askSpecial(e, k, x) {
+  let right, wrong, shown, q, fb;
+  if (k === "escuchar") {
+    const fake = (DATA.dis && DATA.dis[e.id] && DATA.dis[e.id].es) || distractors(e, "es", ts.pool.filter((o) => o.id !== e.id)).map((o) => o.es);
+    right = e.es; wrong = fake; shown = "🔊"; q = "Escucha. ¿Qué significa?";
+    fb = `${rb(e.ja)}${jdisp(e) ? ` <span class="muted small">(${esc(jdisp(e))})</span>` : ""} = ${esc(e.es)}`;
+  } else if (k === "particula") {
+    const p = x.particula;
+    right = p.a; wrong = p.f || []; shown = p.q.replace("＿", " ＿＿ "); q = `¿Qué partícula va? (${e.es})`;
+    fb = `${esc(p.q.replace("＿", "【" + p.a + "】"))} = ${esc(e.es)}`;
+  } else {
+    const v = x.verbo, forms = conjugar(v.dic, v.grupo), f = FORMAS[Math.floor(Math.random() * FORMAS.length)][0];
+    right = forms[f]; wrong = shuffle(FORMAS.map(([o]) => forms[o]).filter((t) => t !== right));
+    shown = `${v.kanji || v.dic} → ${FORMA_T[f]}`; q = `Conjuga (${v.dic} · ${v.es})`;
+    fb = FORMAS.map(([o, t]) => `${esc(t.split(" ").pop())} <b>${esc(forms[o])}</b>`).join(" · ");
+  }
+  wrong = [...new Set(wrong)].filter((w) => w && w !== right).slice(0, 3);
+  if (!right || !wrong.length) return false;
+  const opts = [{ t: right }, ...wrong.map((t) => ({ t }))];
+  ts.field = "t"; ts.unit = null; ts.right = opts[0]; ts.special = fb; ts.answered = false;
+  ts.options = shuffle(opts);
+  $("tPrompt").textContent = shown; $("tPrompt").className = "qprompt grow" + (k === "escuchar" ? "" : " ja");
+  $("tPrompt").style.fontSize = k === "escuchar" ? "56px" : (shown.length > 30 ? "22px" : "");
+  $("tSay").classList.toggle("hidden", k !== "escuchar");
+  $("tLabel").textContent = `${qNum()} · ${q}`;
+  $("tScore").textContent = `Aciertos: ${ts.score}`; $("tBar").style.width = (ts.i / ts.qs.length * 100) + "%";
+  $("tOpts").innerHTML = ts.options.map((o, n) => `<button class="opt${k === "escuchar" ? "" : " jp"}" data-i="${n}"${k === "escuchar" ? "" : ' style="font-size:19px"'}>${esc(o.t)}</button>`).join("");
+  $("tOpts").querySelectorAll(".opt").forEach((b) => b.onclick = () => pick(+b.dataset.i));
+  $("tFb").textContent = ""; $("tNext").classList.add("hidden");
+  if (k === "escuchar") setTimeout(() => voice.say(e.ja), 200);
+  return true;
+}
+
+// ---- pestaña Practicar: Test · Frases · Kanji
+function renderPractice() {
+  if (!JA) pView = "test";
+  document.querySelectorAll("#pSeg button").forEach((b) => b.classList.toggle("on", b.dataset.v === pView));
+  for (const v of ["test", "frases", "kanji"]) $("v-" + v).classList.toggle("hidden", v !== pView);
+  if (pView === "frases") fRender();
+  if (pView === "kanji") kRender();
+}
+document.querySelectorAll("#pSeg button").forEach((b) => b.onclick = () => { pView = b.dataset.v; renderPractice(); window.scrollTo(0, 0); });
+
+// ---- FRASES: ordenar, partículas, conjugar y dictado (con tus apuntes)
+const F_MODES = [["mix", "Todo mezclado"], ["ord", "Ordenar frases"], ["par", "Partículas"], ["conj", "Conjugar verbos"], ["dict", "Dictado"]];
+const F_QT = { ord: "Ordena la frase", par: "¿Qué partícula va en el hueco?", conj: "Conjuga el verbo", dict: "Escucha y escríbelo en japonés" };
+const FS = { q: [], i: 0, score: 0, n_main: 0, tries: new Map(), cur: null, answered: false, reto: false, end: false };
+function fBank() {
+  const out = { ord: [], par: [], conj: [], dict: [] }, seen = new Set(), pj = PJ();
+  for (const e of ENTRIES) {
+    const x = pj[e.id];
+    if (!x || !e.es || (e.en || "").startsWith("❌")) continue;
+    if (x.trozos && x.trozos.length > 1) out.ord.push({ id: `pj:${e.id}:ord`, k: "ord", e, x });
+    if (x.particula) out.par.push({ id: `pj:${e.id}:par`, k: "par", e, x });
+    const v = x.verbo;
+    if (v && !seen.has(v.dic) && conjugar(v.dic, v.grupo).masu) { seen.add(v.dic); out.conj.push({ id: `pj:conj:${v.dic}`, k: "conj", e, x }); }
+    const kana = planoKana(e.kana || e.en);
+    if (x.tipo === "palabra" && kana.length >= 2 && kana.length <= 9 && /^[ぁ-ゖァ-ヶー]+$/.test(kana)) out.dict.push({ id: `pj:${e.id}:dict`, k: "dict", e, x });
+  }
+  return out;
+}
+function fStart(reto) {
+  FS.reto = !!reto; FS.end = false;
+  const b = fBank(), mode = reto ? "mix" : (CFG.frases_mode || "mix"), t = now();
+  const take = (items, n) => [...items.filter((i) => isDue(i.id, t)), ...rotation(items.filter((i) => !isDue(i.id, t)))].slice(0, n);
+  let q;
+  if (mode === "mix") { const counts = reto ? RETO_FRASES : { ord: 4, par: 3, conj: 3, dict: 2 }; q = Object.entries(counts).flatMap(([k, n]) => take(b[k], n)); }
+  else q = take(b[mode], 12);
+  if (!q.length) { toast("Todavía no hay ejercicios: se preparan en el PC a partir de tus apuntes.", 4000); return fRender(); }
+  Object.assign(FS, { q: shuffle(q), i: 0, score: 0, n_main: q.length, tries: new Map() });
+  fAsk();
+}
+function fAsk() {
+  const it = FS.cur = FS.q[FS.i];
+  FS.answered = false; FS.ok = null; FS.got = "";
+  if (it.k === "ord") {
+    let tiles = it.x.trozos.slice();
+    for (let n = 0; n < 8 && tiles.join("|") === it.x.trozos.join("|"); n++) tiles = shuffle(tiles);
+    FS.pool = tiles; FS.placed = [];
+  } else if (it.k === "par") {
+    FS.opts = shuffle([it.x.particula.a, ...(it.x.particula.f || []).slice(0, 3)]);
+  } else if (it.k === "conj") {
+    const pool = FORMAS.map(([f]) => f).filter((f) => f !== "masu" || Math.random() < .5);
+    FS.form = pool[Math.floor(Math.random() * pool.length)]; FS.forms = conjugar(it.x.verbo.dic, it.x.verbo.grupo);
+  }
+  fRender();
+  if (it.k === "dict") setTimeout(fSay, 300);
+  if (it.k === "conj" || it.k === "dict") setTimeout(() => { const el = $("fIn"); if (el) el.focus(); }, 60);
+}
+function fSay() { if (FS.cur) voice.say(FS.cur.e.ja); }
+function fRender() {
+  const v = $("v-frases");
+  if (!FS.cur) {
+    if (FS.end) {
+      const n = FS.n_main, msg = FS.score === n ? "¡Perfecto!" : FS.score >= n * .7 ? "¡Muy bien!" : "Sigue practicando";
+      v.innerHTML = `<div class="center"><h2 class="pagetitle" style="margin-top:30px">${FS.score} / ${n} · ${msg}</h2>
+        <p class="muted">${FS.retoMsg || "Las que has fallado vuelven mañana."}</p>
+        <button class="btn" id="fEndBtn">${FS.retoMsg ? "Volver al reto" : "Otra ronda"}</button></div>`;
+      $("fEndBtn").onclick = () => { const back = !!FS.retoMsg; FS.end = false; FS.retoMsg = ""; if (back) show("reto"); else fRender(); };
+      return;
+    }
+    const b = fBank(), m = CFG.frases_mode || "mix";
+    v.innerHTML = `<h2 class="pagetitle">Frases</h2><div class="pagesub">Ordena, completa y conjuga con las frases de tus apuntes. Lo que fallas vuelve antes.</div>
+      <div class="card"><label class="small muted">Qué practicar</label>
+      <select class="input" id="fMode" style="margin-top:6px">${F_MODES.map(([k, t]) => `<option value="${k}"${k === m ? " selected" : ""}>${t}</option>`).join("")}</select>
+      <button class="btn block" id="fStartBtn" style="margin-top:14px">Empezar</button></div>
+      <div class="small muted center">${b.ord.length} frases para ordenar · ${b.par.length} partículas · ${b.conj.length} verbos · ${b.dict.length} palabras para dictado</div>`;
+    $("fMode").onchange = () => { CFG.frases_mode = $("fMode").value; store(DKEY, CFG); };
+    $("fStartBtn").onclick = () => fStart(false);
+    return;
+  }
+  const it = FS.cur, e = it.e, x = it.x, k = it.k;
+  let body = "", prompt = "", sub = "", pcls = "fprompt jp";
+  if (k === "ord") {
+    prompt = esc(e.es); pcls = "fprompt"; sub = "Toca los trozos en orden. Toca uno de arriba para quitarlo.";
+    body = `<div class="fline">${FS.placed.map((t, n) => `<button class="tile" data-u="${n}">${esc(t)}</button>`).join("")}</div>
+      <div class="ftiles">${FS.pool.map((t, n) => `<button class="tile" data-p="${n}">${esc(t)}</button>`).join("")}</div>`;
+  } else if (k === "par") {
+    const p = x.particula; prompt = esc(p.q.replace("＿", " ＿＿ ")); sub = esc(e.es);
+    body = `<div class="fopts">${FS.opts.map((o) => `<button class="opt${FS.answered ? (o === p.a ? " right" : o === FS.got ? " wrong" : "") : ""}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+  } else if (k === "conj") {
+    const vb = x.verbo, g = { 1: "grupo 1 (う)", 2: "grupo 2 (る)", 3: "grupo 3 (irregular)" }[vb.grupo] || "";
+    prompt = `${esc(vb.kanji || vb.dic)} → ${esc(FORMA_T[FS.form])}`; sub = `${esc(vb.dic)} · ${esc(vb.es)} · ${g}`;
+  } else { prompt = "🔊"; pcls = "fprompt"; sub = "Escribe lo que oyes (en kana o en rōmaji)"; }
+  if (k === "conj" || k === "dict")
+    body = `<input class="input jp${FS.answered ? (FS.ok ? " ok" : " ko") : ""}" id="fIn" placeholder="kana, kanji o rōmaji…" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" style="text-align:center;font-size:21px;margin-top:8px"${FS.answered ? " readonly" : ""}>`;
+  const rep = FS.i >= FS.n_main ? "REPASO DE FALLOS · " : "";
+  const btns = FS.answered ? `<button class="btn" id="fNext">${FS.i + 1 < FS.q.length ? "Siguiente" : "Ver resultado"}</button>`
+    : (k === "dict" ? `<button class="btn ghost" id="fAgain">🔊 Otra vez</button>` : "") + (k === "par" ? "" : `<button class="btn" id="fCheck">Comprobar</button>`);
+  v.innerHTML = `<div class="row small muted" style="margin-top:6px"><span class="grow">${FS.reto ? "RETO · " : ""}${rep}${Math.min(FS.i, FS.n_main - 1) + 1} de ${FS.n_main}</span><span>Aciertos: ${FS.score}</span></div>
+    <div class="progress"><i style="width:${FS.i / FS.q.length * 100}%"></i></div>
+    <div class="card fq"><div class="qt">${F_QT[k].toUpperCase()}</div>
+      <div class="${pcls}"${k !== "ord" && k !== "dict" && prompt.length > 26 ? ' style="font-size:22px"' : ""}${k === "dict" ? ' style="font-size:52px"' : ""}>${prompt}</div>
+      <div class="fsub">${sub}</div>${body}<div class="fbx" id="fFb">${FS.fb || ""}</div></div>
+    <div class="fbtns">${btns}</div>
+    <div class="center" style="margin-top:14px"><button class="small muted" id="fQuit">Terminar</button></div>`;
+  if (FS.answered && $("fIn")) $("fIn").value = FS.got;
+  v.querySelectorAll("[data-p]").forEach((b) => b.onclick = () => { if (FS.answered) return; FS.placed.push(FS.pool.splice(+b.dataset.p, 1)[0]); if (!FS.pool.length) fCheck(); else fRender(); });
+  v.querySelectorAll("[data-u]").forEach((b) => b.onclick = () => { if (FS.answered) return; FS.pool.push(FS.placed.splice(+b.dataset.u, 1)[0]); fRender(); });
+  v.querySelectorAll("[data-o]").forEach((b) => b.onclick = () => fCheck(b.dataset.o));
+  if ($("fIn")) $("fIn").onkeydown = (ev) => { if (ev.key === "Enter") { ev.preventDefault(); FS.answered ? fNext() : fCheck(); } };
+  if ($("fCheck")) $("fCheck").onclick = () => fCheck();
+  if ($("fAgain")) $("fAgain").onclick = fSay;
+  if ($("fNext")) $("fNext").onclick = fNext;
+  $("fQuit").onclick = () => { FS.cur = null; FS.end = false; FS.reto = false; FS.fb = ""; fRender(); };
+}
+function fCheck(choice) {
+  if (FS.answered || !FS.cur) return;
+  const it = FS.cur, e = it.e, x = it.x, k = it.k;
+  let ok, fb;
+  const rd = jdisp(e) ? ` <span class="muted small">(${esc(jdisp(e))})</span>` : "";
+  if (k === "ord") {
+    if (FS.pool.length) return toast("Coloca todos los trozos primero.");
+    ok = plano(FS.placed.join("")) === plano(x.trozos.join(""));
+    fb = `<div class="jp" style="font-size:18px">${x.trozos.map(esc).join(" ")}</div>${rd}`;
+  } else if (k === "par") {
+    if (choice == null) return;
+    const p = x.particula; ok = choice === p.a; FS.got = choice;
+    fb = `<div class="jp" style="font-size:18px">${esc(p.q.replace("＿", "【" + p.a + "】"))}</div>${rd}`;
+  } else {
+    const got = ($("fIn").value || "").trim();
+    if (!got) return;
+    FS.got = got;
+    if (k === "conj") {
+      const right = FS.forms[FS.form], kf = kanjiForma(x.verbo, right);
+      ok = valeJa(got, null, right, kf);
+      fb = `<div class="jp" style="font-size:19px"><b>${esc(right)}</b>${kf ? " · " + esc(kf) : ""}</div><div class="jp small muted">${FORMAS.map(([f, t]) => `${esc(t.split(" ").pop())} ${esc(FS.forms[f])}`).join(" · ")}</div>`;
+    } else {
+      ok = valeJa(got, e, e.kana, e.en);
+      fb = `<div class="jp" style="font-size:19px">${rb(e.ja)}</div>${rd}`;
+    }
+  }
+  FS.answered = true; FS.ok = ok; sfx(ok);
+  if (FS.i < FS.n_main) { FS.score += ok ? 1 : 0; grade(it.id, ok ? 2 : 0); }
+  if (!ok && (FS.tries.get(it) || 0) < 2) { FS.tries.set(it, (FS.tries.get(it) || 0) + 1); FS.q.push(it); }   // repaso de fallos al final
+  FS.fb = `<b style="color:var(--${ok ? "ok" : "warn"})">${ok ? "¡Bien!" : "Casi."}</b>${fb}<div class="es">= ${esc(e.es)}</div>`;
+  if (k !== "conj") voice.say(e.ja);
+  fRender();
+}
+function fNext() {
+  if (!FS.answered) return;
+  FS.fb = "";
+  if (FS.i + 1 < FS.q.length) { FS.i++; return fAsk(); }
+  FS.cur = null; FS.end = true; FS.retoMsg = "";
+  if (FS.reto) { FS.reto = false; const r = retoStep("frases"); FS.retoMsg = "Frases del reto: ¡hecho!" + (r.done ? " ¡Reto completado!" : ""); }
+  fRender(); window.scrollTo(0, 0);
+}
+
+// ---- KANJI: ficha, orden de trazos y escribirlos con el dedo
+const KS = { k: null, filter: "Todos", mode: "view", strokes: [], idx: 0, miss: 0, missHere: 0, drawn: null, hint: false, reto: false, rq: [], rn: 0, anim: 0, msg: "", msgCol: "" };
+const SVGNS = "http://www.w3.org/2000/svg";
+let KSVG = null;
+function strokePts(d) {   // path de KanjiVG → puntos (0..109)
+  if (!KSVG) { KSVG = document.createElementNS(SVGNS, "svg"); KSVG.setAttribute("style", "position:absolute;width:0;height:0;visibility:hidden"); document.body.appendChild(KSVG); }
+  const p = document.createElementNS(SVGNS, "path"); p.setAttribute("d", d); KSVG.appendChild(p);
+  const L = p.getTotalLength(), m = Math.max(6, Math.ceil(L / 3)), out = [];
+  for (let i = 0; i <= m; i++) { const q = p.getPointAtLength(L * i / m); out.push([q.x, q.y]); }
+  p.remove(); return out;
+}
+function trazoOk(dib, mod, tol = 22) {   // inicio, final y dirección parecidos (igual que el PC)
+  if (dib.length < 2 || mod.length < 2) return false;
+  const [ax, ay] = dib[0], [bx, by] = dib[dib.length - 1], [cx, cy] = mod[0], [dx, dy] = mod[mod.length - 1];
+  const ln = Math.hypot(dx - cx, dy - cy);
+  if (ln < 12) {   // trazo corto (un punto, un gancho): basta con estar cerca
+    const m = (P) => [P.reduce((s, p) => s + p[0], 0) / P.length, P.reduce((s, p) => s + p[1], 0) / P.length];
+    const [mx, my] = m(dib), [nx, ny] = m(mod); return Math.hypot(mx - nx, my - ny) < tol;
+  }
+  if (Math.hypot(ax - cx, ay - cy) > tol || Math.hypot(bx - dx, by - dy) > tol * 1.15) return false;
+  const v1 = [bx - ax, by - ay], n1 = Math.hypot(...v1) || 1;
+  return (v1[0] * (dx - cx) + v1[1] * (dy - cy)) / (n1 * ln) > 0.6;
+}
+function kState(k) { const c = card("kj:" + k); if (!c) return "new"; return (isDue("kj:" + k) || (c.box || 0) === 0) ? "due" : "ok"; }
+const cssv = (n) => getComputedStyle(document.body).getPropertyValue(n).trim();
+function kRender() {
+  const v = $("v-kanji"), d = KJ();
+  if (!d.orden.length) { v.innerHTML = `<h2 class="pagetitle">Kanji</h2><div class="card small muted">Todavía no hay kanji: se preparan en el PC a partir de tus apuntes.</div>`; return; }
+  if (!KS.k || !d.k[KS.k]) kShow(d.orden.find((k) => kState(k) !== "ok") || d.orden[0], false);
+  const kd = d.k[KS.k], es = (kd.es && kd.es.length ? kd.es : kd.en || []).slice(0, 4).join(", ");
+  const meta = `${kd.trazos} trazo${kd.trazos === 1 ? "" : "s"}` + (kd.jlpt ? ` · JLPT N${kd.jlpt}` : "") + (kd.grado > 0 && kd.grado <= 6 ? ` · ${kd.grado}º de primaria en Japón` : "");
+  const ks = d.orden.filter((k) => KS.filter === "Todos" || (KS.filter === "Nuevos" && kState(k) === "new") || (KS.filter === "Para repasar" && kState(k) === "due"));
+  const nOk = d.orden.filter((k) => kState(k) === "ok").length;
+  const words = (kd.words || []).map((id) => BYID[id]).filter(Boolean).slice(0, 6);
+  v.innerHTML = `<h2 class="pagetitle">Kanji</h2><div class="pagesub">Los kanji de tus apuntes: significado, lecturas, orden de trazos y escribirlos con el dedo.</div>
+    <div class="card">${KS.reto ? `<div class="small" style="color:var(--accent);font-weight:700;margin-bottom:6px">RETO DE HOY · Kanji ${KS.rn - KS.rq.length} de ${KS.rn}: mira los trazos y luego escríbelo</div>` : ""}
+      <canvas class="kcv" id="kCv"></canvas>
+      <div class="fbtns" style="margin-top:8px"><button class="btn ghost" id="kPlay">▶ Ver trazos</button><button class="btn" id="kWrite">${KS.mode === "write" ? "👁 Ver el kanji" : KS.msgCol === "ok" || KS.msgCol === "warn" ? "✍ Otra vez" : "✍ Escribir"}</button></div>
+      <div class="kmsg" id="kMsg" style="color:var(--${KS.msgCol || "muted"})">${esc(KS.msg || "Pulsa «Escribir» y dibuja los trazos con el dedo, en orden.")}</div>
+      <button class="btn block${KS.reto && KS.doneW ? "" : " hidden"}" id="kNext">${KS.rq.length ? "Siguiente kanji" : "Terminar"}</button>
+      <div class="kmean"><span class="jp">${esc(KS.k)}</span> · ${esc(es)}</div>
+      <div class="kread">On: ${esc((kd.on || []).slice(0, 4).join("、") || "—")}<br>Kun: ${esc((kd.kun || []).slice(0, 5).map((x) => x.replace(/\./g, "·")).join("、") || "—")}</div>
+      <div class="small muted" style="margin-top:4px">${meta}</div>
+      ${kd.mn ? `<div class="kmn">💡 ${esc(kd.mn)}</div>` : ""}
+      ${words.length ? `<div class="sech" style="margin:14px 0 4px">En tus apuntes</div>` + words.map((e) => `<div class="kword" data-w="${esc(e.id)}"><span class="jp">${rb(e.ja)}</span>${jdisp(e) ? ` <span class="muted small jp">${esc(jdisp(e))}</span>` : ""}<div class="es small">${esc(e.es)}</div></div>`).join("") : ""}
+    </div>
+    <div class="seg" style="grid-template-columns:repeat(3,1fr)">${["Todos", "Nuevos", "Para repasar"].map((f) => `<button data-f="${f}" class="${f === KS.filter ? "on" : ""}">${f}</button>`).join("")}</div>
+    <div class="kgrid">${ks.map((k) => `<button data-k="${esc(k)}" class="${kState(k) === "new" ? "" : kState(k)}${k === KS.k ? " sel" : ""}">${esc(k)}</button>`).join("")}</div>
+    <div class="small muted center">${d.orden.length} kanji en tus apuntes · ${nOk} ya los escribes bien</div>
+    <div class="small muted center" style="margin:6px 0 10px;font-size:11px">Trazos: KanjiVG (CC BY-SA 3.0) · Datos: KANJIDIC2 (EDRDG, CC BY-SA 4.0)</div>`;
+  v.querySelectorAll("[data-k]").forEach((b) => b.onclick = () => { kShow(b.dataset.k, true); kRender(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  v.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { KS.filter = b.dataset.f; kRender(); });
+  v.querySelectorAll("[data-w]").forEach((b) => b.onclick = () => { const e = BYID[b.dataset.w]; if (e) voice.say(e.ja); });
+  $("kPlay").onclick = () => { KS.mode = "view"; KS.msg = ""; KS.msgCol = ""; kAnimate(); kRender(); };
+  $("kWrite").onclick = () => { if (KS.mode === "write") { KS.mode = "view"; KS.msg = ""; KS.msgCol = ""; kRender(); } else kWriteStart(); };
+  $("kNext").onclick = kRetoNext;
+  kCanvas();
+}
+function kShow(k, animate) {
+  const kd = KJ().k[k]; if (!kd) return;
+  KS.k = k; KS.mode = "view"; KS.msg = ""; KS.msgCol = ""; KS.doneW = false; KS.hint = false; KS.drawn = null;
+  KS.strokes = (kd.paths || []).map(strokePts); KS.paths = kd.paths || [];
+  KS.animOn = !!animate;
+}
+function kSize() { const v = $("v-kanji"); return Math.min(300, Math.max(200, (v.clientWidth || 340) - 40)); }
+function kCanvas() {
+  const cv = $("kCv"); if (!cv) return;
+  const S = kSize(), dpr = window.devicePixelRatio || 1;
+  cv.style.width = cv.style.height = S + "px"; cv.width = cv.height = Math.round(S * dpr);
+  KS.S = S; KS.dpr = dpr;
+  cv.onpointerdown = kDown; cv.onpointermove = kMove; cv.onpointerup = cv.onpointercancel = kUp;
+  if (KS.animOn) { KS.animOn = false; kAnimate(); } else kDraw();
+}
+function kCtx() {
+  const cv = $("kCv"); if (!cv) return null;
+  const c = cv.getContext("2d"), f = KS.dpr * KS.S / 109;
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height);
+  c.setTransform(f, 0, 0, f, 0, 0);
+  c.strokeStyle = cssv("--border"); c.lineWidth = 0.6; c.setLineDash([2, 2]);
+  c.beginPath(); c.moveTo(54.5, 0); c.lineTo(54.5, 109); c.moveTo(0, 54.5); c.lineTo(109, 54.5); c.stroke(); c.setLineDash([]);
+  c.lineCap = "round"; c.lineJoin = "round"; c.lineWidth = 3.2;
+  return c;
+}
+function kLine(c, pts, col) { if (pts.length < 2) return; c.strokeStyle = col; c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (const p of pts.slice(1)) c.lineTo(p[0], p[1]); c.stroke(); }
+function kDraw() {   // dibujo estático: el kanji entero (ver) o lo que llevas escrito (escribir)
+  cancelAnimationFrame(KS.anim);
+  const c = kCtx(); if (!c) return;
+  const txt = cssv("--text");
+  if (KS.mode === "write") {
+    if (KS.hint && KS.strokes[KS.idx]) {
+      const m = KS.strokes[KS.idx]; kLine(c, m, cssv("--accent-line"));
+      c.fillStyle = cssv("--accent"); c.beginPath(); c.arc(m[0][0], m[0][1], 2.2, 0, 7); c.fill();
+    }
+    c.strokeStyle = txt; for (let i = 0; i < KS.idx; i++) c.stroke(new Path2D(KS.paths[i]));
+    if (KS.drawn) kLine(c, KS.drawn, cssv("--accent"));
+  } else { c.strokeStyle = txt; for (const p of KS.paths) c.stroke(new Path2D(p)); }
+}
+function kAnimate() {   // orden de trazos, numerados
+  cancelAnimationFrame(KS.anim);
+  const c = kCtx(); if (!c) return;
+  const txt = cssv("--text"), acc = cssv("--accent");
+  let i = 0, j = 1, pause = 0;
+  c.font = "bold 5px sans-serif";
+  const step = () => {
+    if (pause > 0) { pause--; KS.anim = requestAnimationFrame(step); return; }
+    for (let n = 0; n < 2 && i < KS.strokes.length; n++) {
+      const st = KS.strokes[i];
+      if (j === 1) { c.fillStyle = acc; c.fillText(String(i + 1), st[0][0] - 6, st[0][1] - 3); }
+      kLine(c, st.slice(j - 1, j + 1), txt);
+      j++;
+      if (j >= st.length) { i++; j = 1; pause = 10; break; }
+    }
+    if (i < KS.strokes.length) KS.anim = requestAnimationFrame(step);
+  };
+  step();
+}
+function kWriteStart() {
+  cancelAnimationFrame(KS.anim);
+  Object.assign(KS, { mode: "write", idx: 0, miss: 0, missHere: 0, drawn: null, hint: false, doneW: false, msg: `Trazo 1 de ${KS.strokes.length}`, msgCol: "muted" });
+  kRender();
+}
+function kPt(ev) { const r = $("kCv").getBoundingClientRect(); return [(ev.clientX - r.left) * 109 / r.width, (ev.clientY - r.top) * 109 / r.height]; }
+function kDown(ev) { if (KS.mode !== "write") return; ev.preventDefault(); try { $("kCv").setPointerCapture(ev.pointerId); } catch (_) {} KS.drawn = [kPt(ev)]; kDraw(); }
+function kMove(ev) { if (KS.mode !== "write" || !KS.drawn) return; ev.preventDefault(); KS.drawn.push(kPt(ev)); kDraw(); }
+function kUp(ev) {
+  if (KS.mode !== "write" || !KS.drawn) return;
+  const pts = KS.drawn; KS.drawn = null;
+  const model = KS.strokes[KS.idx];
+  if (pts.length > 1 && trazoOk(pts, model)) {
+    KS.idx++; KS.missHere = 0; KS.hint = false;
+    if (KS.idx >= KS.strokes.length) return kDone();
+    kSetMsg(`Trazo ${KS.idx + 1} de ${KS.strokes.length}`, "muted");
+  } else if (pts.length > 1 || KS.strokes[KS.idx].length < 6) {
+    KS.miss++; KS.missHere++; sfx(false);
+    if (KS.missHere >= 2) KS.hint = true;
+    kSetMsg(`Ese no es el trazo ${KS.idx + 1}. ` + (KS.hint ? "Mira la pista." : "Prueba otra vez."), "warn");
+  }
+  kDraw();
+}
+function kSetMsg(t, col) { KS.msg = t; KS.msgCol = col; const m = $("kMsg"); if (m) { m.textContent = t; m.style.color = `var(--${col})`; } }
+function kDone() {
+  const r = KS.miss === 0 ? 2 : KS.miss <= 2 ? 1 : 0;
+  grade("kj:" + KS.k, r); sfx(r > 0);
+  KS.mode = "view"; KS.doneW = true;
+  KS.msg = (r === 2 ? "¡Perfecto! Sin fallos." : `¡Hecho! Con ${KS.miss} fallo${KS.miss === 1 ? "" : "s"}.`) + (r < 2 ? " Vuelve mañana para repasarlo." : "");
+  KS.msgCol = r === 2 ? "ok" : "warn";
+  kRender();
+}
+function kStartReto() {   // los que fallaste y los siguientes nuevos (en el orden de tus apuntes)
+  const d = KJ();
+  const due = d.orden.filter((k) => kState(k) === "due"), nw = d.orden.filter((k) => kState(k) === "new");
+  const q = [...due.slice(0, 1), ...nw].slice(0, RETO_KANJI);
+  const qq = q.length ? q : d.orden.slice(0, RETO_KANJI);
+  if (!qq.length) return toast("Todavía no hay kanji: se preparan en el PC.");
+  pView = "kanji"; KS.reto = true; KS.rq = qq.slice(1); KS.rn = qq.length;
+  kShow(qq[0], true); show("test");
+}
+function kRetoNext() {
+  if (KS.rq.length) { kShow(KS.rq.shift(), true); kRender(); window.scrollTo(0, 0); return; }
+  KS.reto = false; KS.doneW = false;
+  const r = retoStep("kanji");
+  toast("Kanji del reto: ¡hecho!" + (r.done ? " ¡Reto completado!" : ""), 3500);
+  show("reto");
+}
+
+// ---- frase del reto corregida por Claude en el PC
+function corrHTML(frase) {
+  const c = (DATA.frases_corr || {})[today()];
+  if (!c || c.frase !== frase) return `<div class="small muted" style="margin-top:6px">Claude la corregirá en el PC cuando llegue tu progreso.</div>`;
+  if (c.ok) return `<div class="corr ok">✓ <b>¡Correcta!</b> ${esc(c.explicacion || "")}</div>`;
+  return `<div class="corr">✎ Mejor así: <b class="jp">${esc(c.corregida || "")}</b>${c.lectura && plano(c.lectura) !== plano(c.corregida) ? ` <span class="muted jp">(${esc(c.lectura)})</span>` : ""}${c.es ? `<div class="es">= ${esc(c.es)}</div>` : ""}<div style="margin-top:4px">${esc(c.explicacion || "")}</div></div>`;
+}
 
 // ------------------------------------------------------------ BUSCAR
 let qBloque = ALL, qTimer;
