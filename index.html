@@ -202,6 +202,7 @@ details.ap > summary::-webkit-details-marker { display: none; }
 .hidden { display: none !important; }
 body:not(.ja) .ja-only, body.ja .en-only { display: none; }
 body:not(.ja) #masSeg { grid-template-columns: repeat(2, 1fr); }
+body.ja #masSeg { grid-template-columns: repeat(5, 1fr); }
 .axex { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 14px 16px; }
 .axex b { font-size: 16px; }
 .axbar { height: 6px; background: var(--card-hi); border-radius: 3px; overflow: hidden; margin-top: 8px; }
@@ -326,7 +327,7 @@ body:not(.ja) #masSeg { grid-template-columns: repeat(2, 1fr); }
   <!-- MÁS: apuntes (y en japonés: libro, lecturas, diario) -->
   <section class="page" id="p-mas">
     <div class="seg hidden" id="masSeg">
-      <button data-v="audios" class="en-only">Traducir</button><button data-v="libro" class="ja-only">Libro</button><button data-v="lecturas" class="ja-only">Lecturas</button><button data-v="diario" class="ja-only">Diario</button><button data-v="apuntes">Apuntes</button>
+      <button data-v="audios" class="en-only">Traducir</button><button data-v="libro" class="ja-only">Libro</button><button data-v="audiosja" class="ja-only">Audios</button><button data-v="lecturas" class="ja-only">Lecturas</button><button data-v="diario" class="ja-only">Diario</button><button data-v="apuntes">Apuntes</button>
     </div>
     <div id="v-apuntes">
       <h2 class="pagetitle">Apuntes</h2>
@@ -337,6 +338,7 @@ body:not(.ja) #masSeg { grid-template-columns: repeat(2, 1fr); }
     </div>
     <div id="v-audios" class="hidden"></div>
     <div id="v-libro" class="hidden"></div>
+    <div id="v-audiosja" class="hidden"></div>
     <div id="v-lecturas" class="hidden"></div>
     <div id="v-diario" class="hidden"></div>
   </section>
@@ -425,11 +427,28 @@ const voice = { v: {},
   pick(l) { const vs = speechSynthesis.getVoices();
     if (l === "ja") return vs.find((x) => x.lang === "ja-JP" && /Kyoko|O-ren|Hattori/.test(x.name)) || vs.find((x) => x.lang.startsWith("ja")) || null;
     return vs.find((x) => x.lang === "en-GB" && /Daniel|Serena|Kate|Arthur/.test(x.name)) || vs.find((x) => x.lang === "en-GB") || vs.find((x) => x.lang.startsWith("en")) || null; },
-  say(t) { if (!("speechSynthesis" in window) || !t) return;
+  say(t) { if (!t) return;
+    if (JA && AJ.keys && AJ.keys.has(fnv(t))) {   // grabado en el PC con la voz japonesa de Windows
+      if ("speechSynthesis" in window) speechSynthesis.cancel();
+      AJ.audio.src = `audio_ja/${fnv(t)}.mp3`; AJ.audio.currentTime = 0;
+      AJ.audio.play().catch(() => this.tts(t)); return;
+    }
+    this.tts(t); },
+  tts(t) { if (!("speechSynthesis" in window) || !t) return;
     let s = t;
     if (JA) s = plain(s).replace(/\([^)]*\)/g, "").replace(/[〜～]/g, "").replace(/\//g, "、").split(/\s+—\s+/)[0];
     else s = s.replace(/\([^)]*\)/g, "").replace(/\bsb\b/g, "somebody").replace(/\bsth\b/g, "something").split(/\s+\/\s+|=/)[0];
-    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(s); const v = this.pick(LG.voice); if (v) u.voice = v; u.lang = v ? v.lang : (JA ? "ja-JP" : "en-GB"); u.rate = JA ? 0.9 : 0.95; speechSynthesis.speak(u); } };
+    const u = new SpeechSynthesisUtterance(s); const v = this.pick(LG.voice); if (v) u.voice = v; u.lang = v ? v.lang : (JA ? "ja-JP" : "en-GB"); u.rate = JA ? 0.9 : 0.95;
+    // iPhone: hablar justo después de cancel() a veces no suena → un respiro
+    if (speechSynthesis.speaking || speechSynthesis.pending) { speechSynthesis.cancel(); setTimeout(() => speechSynthesis.speak(u), 80); } else speechSynthesis.speak(u); } };
+// huella del texto (FNV-1a 32 bits sobre UTF-8): la misma que japones/voz_ja.py
+function fnv(s) { let h = 0x811c9dc5; for (const b of new TextEncoder().encode(s)) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, "0"); }
+const AJ = { keys: null, audio: new Audio() };
+fetch("audio_ja/index.json").then((r) => r.ok ? r.json() : []).then((l) => { AJ.keys = new Set(l); }).catch(() => {});
+// sonidos de acierto y fallo
+const SFX = { ok: new Audio("sfx/ok.wav"), fallo: new Audio("sfx/fallo.wav") };
+SFX.ok.preload = SFX.fallo.preload = "auto";
+function sfx(ok) { const a = SFX[ok ? "ok" : "fallo"]; try { a.currentTime = 0; a.play().catch(() => {}); } catch (_) {} }
 // frase en castellano (Traducir): voz española del móvil
 voice.sayEs = (t) => { if (!("speechSynthesis" in window) || !t) return;
   const s = t.replace(/\([^)]*\)|«[^»]*»/g, "").replace(/\s+\/\s+/g, ", ").replace(/…/g, "").replace(/\s+/g, " ").trim();
@@ -786,7 +805,7 @@ $("cCard").onclick = (ev) => { if (!ev.target.closest(".speak")) revealCard(); }
 $("cSay").onclick = () => cs.cur && voice.say(JA ? cs.cur.ja : cs.cur.en);
 $("cGrades").querySelectorAll("button").forEach((b) => b.onclick = () => {
   if (!cs.cur || !cs.revealed) return;
-  const r = +b.dataset.r; grade(cs.cur.id, r); cs.stats[r]++;
+  const r = +b.dataset.r; grade(cs.cur.id, r); cs.stats[r]++; if (r !== 1) sfx(r === 2);
   if (r === 0 && !cs.retried.has(cs.cur.id)) { cs.retried.add(cs.cur.id); cs.queue.push(cs.cur); cs.total++; }
   cs.done++; nextCard();
 });
@@ -884,6 +903,7 @@ function pick(i) {
   const bs = $("tOpts").querySelectorAll(".opt");
   bs[right].classList.add("right"); if (!ok) bs[i].classList.add("wrong");
   grade(ts.cur.id, ok ? 2 : 0);   // acertada: al final de la fila; fallada: vuelve mañana
+  sfx(ok);
   const e = ts.cur, ex = e.x === "hueco" ? e.en + " · " + e.es : e.ex && e.ex[0];
   const extra = JA ? (ts.unit ? `<div class="jp" style="margin-top:6px;font-size:18px"><b>${esc(ts.unit.k)} = ${esc(ts.unit.kana)}</b></div>` : "") + `<div class="jp" style="margin-top:6px">${rb(e.ja)} = ${esc(e.es)}${jdisp(e) ? ` <span class="muted small">(${esc(jdisp(e))})</span>` : ""}</div>` : "";
   $("tFb").innerHTML = `<b style="color:var(--${ok ? "ok" : "warn"})">${ok ? "¡Bien!" : "Casi."}</b>${extra}${ex ? `<div class="${JA ? "jp " : ""}muted" style="margin-top:4px">→ ${JA ? rb(ex) : esc(ex)}</div>` : ""}`;
@@ -1160,6 +1180,7 @@ function axCheckNow() {
   if (!r.ok) {   // solo qué está mal; la correcta sale con «Respuesta»
     if (it.usa) { const need = axWords(it.usa.split(" / ")[0].replace(/\b(sb|sth|somebody|something)\b|…|\.\.\./g, " ")); r.usaOk = need.length > 0 && axWords(txt).join(" ").includes(need.join(" ")); }
     if (AX.tries === 1) grade(it.cid, 0);
+    sfx(false);
     AX.lastR = r;
     $("axRes").innerHTML = `<div class="t" style="color:var(--err)">✗ Hay algo mal</div><div><span class="lab">TÚ</span>${axSpans(r.user, "bad")}</div>
       <div class="alt">${r.usaOk ? `Has usado bien «${esc(it.usa)}». ` : ""}Tachado = sobra o está mal · ··· = falta algo</div>`;
@@ -1169,6 +1190,7 @@ function axCheckNow() {
   }
   AX.checked = true; AX.lastOk = true;
   if (AX.tries === 1) { grade(it.cid, 2); AX.good++; }
+  sfx(true);
   axResult(r, AX.tries > 1);
 }
 function axReveal() {
@@ -1193,7 +1215,7 @@ function axResult(r, second) {
   $("axRes").innerHTML = h;
   $("axScore").textContent = `Llevas ${AX.good} bien de ${AX.i + 1}`;
   axButtons();
-  axPlay();
+  if (r.ok) setTimeout(axPlay, 450); else axPlay();   // primero el «ding» y luego la frase
 }
 function axPlay() {
   if (!AX.cur) return;
@@ -1206,7 +1228,7 @@ function axForceOk() {
   if (!AX.cur || AX.lastOk || (!AX.checked && !AX.tries)) return;
   const c = card(AX.cur.cid);
   if (c) { c.fails = Math.max(0, (c.fails || 0) - 1); c.seen = Math.max(0, (c.seen || 0) - 1); }
-  grade(AX.cur.cid, 2);
+  grade(AX.cur.cid, 2); sfx(true);
   AX.lastOk = true; AX.good++;
   toast("Contada como bien");
   if (!AX.checked) { AX.checked = true; axResult(AX.lastR || { ok: false, typo: false, best: AX.cur.en, user: [], marks: AX.cur.en.split(/\s+/).map((t) => [t, false]) }); }
@@ -1221,7 +1243,9 @@ function renderMas() {
   if (!JA && !["apuntes", "audios"].includes(masView)) masView = "audios";
   if (JA && masView === "audios") masView = "libro";
   document.querySelectorAll("#masSeg button").forEach((b) => b.classList.toggle("on", b.dataset.v === masView));
-  for (const v of ["apuntes", "audios", "libro", "lecturas", "diario"]) $("v-" + v).classList.toggle("hidden", v !== masView);
+  if (!JA && masView === "audiosja") masView = "audios";
+  for (const v of ["apuntes", "audios", "libro", "audiosja", "lecturas", "diario"]) $("v-" + v).classList.toggle("hidden", v !== masView);
+  if (masView === "audiosja") renderAudiosJa();
   if (masView === "audios") renderAudios();
   if (masView === "apuntes") { renderApuntes(); prefetchDocs(); }
   if (masView === "libro") renderLibro();
@@ -1290,7 +1314,7 @@ async function renderLibro() {
     const byLesson = {};
     for (const t of tracks) { const k = t.book + "|" + t.lesson; (byLesson[k] = byLesson[k] || []).push(t); }
     h += `<div class="grouph">AUDIOS DEL LIBRO (A2)</div>`;
-    if (!tracks.length) h += `<div class="note">Todavía no has importado los audios. Toca el botón de gráficas (arriba a la derecha) › «Importar audios» y elige el archivo «EKILINGO_audios_A2_para_el_movil.zip».</div>`;
+    if (!tracks.length) h += `<div class="note">Todavía no has importado los audios. Ve a Más › Audios › «Importar audios» y elige el archivo «EKILINGO_audios_A2_para_el_movil.zip» (Google Drive › EKI TOOLS › EKILINGO).</div>`;
     for (const k of Object.keys(byLesson).sort()) { const [b, l] = k.split("|"); h += `<button class="listbtn" data-les="${esc(k)}"><div class="grow jp">${b === "katsudou" ? "かつどう" : "りかい"} · Lección ${+l}<small>Topic ${Math.ceil(+l / 2)} · ${byLesson[k].length} pistas</small></div>›</button>`; }
     v.innerHTML = h;
     v.querySelectorAll("[data-sec]").forEach((b) => b.onclick = () => { libroSel = secs[+b.dataset.sec]; libroReto = false; renderLibro(); window.scrollTo(0, 0); });
@@ -1320,6 +1344,31 @@ async function renderLibro() {
   if ($("lbDone")) $("lbDone").onclick = () => { libroReto = false; libroSel = null; retoStep("libro"); show("reto"); };
   v.querySelectorAll("[data-track]").forEach((b) => { b.onclick = () => playTrack(b.dataset.track, b); if (b.dataset.track === playingKey) playingBtn = b; });
   syncPl();
+}
+let ajSel = null;
+async function renderAudiosJa() {   // audios del libro Marugoto A2, por lección
+  const v = $("v-audiosja");
+  const tracks = await audioList();
+  if (ajSel) {
+    const [b, l] = ajSel.split("|");
+    v.innerHTML = `<button class="small muted" id="ajBack" style="margin:8px 0">‹ Audios</button><h2 class="pagetitle jp">${b === "katsudou" ? "かつどう" : "りかい"} · Lección ${+l}</h2><div class="pagesub">Pulsa ▶ para escuchar. «(lento)» son versiones con pausas.</div>` + tracksHTML(tracks.filter((t) => t.book === b && t.lesson === +l));
+    $("ajBack").onclick = () => { ajSel = null; renderAudiosJa(); window.scrollTo(0, 0); };
+    v.querySelectorAll("[data-track]").forEach((x) => { x.onclick = () => playTrack(x.dataset.track, x); if (x.dataset.track === playingKey) playingBtn = x; });
+    syncPl();
+    return;
+  }
+  let h = `<h2 class="pagetitle">Audios del libro</h2><div class="pagesub">Marugoto A2: かつどう y りかい, por lección. Funcionan sin internet.</div>`;
+  if (!tracks.length) h += `<div class="card"><p style="margin:0 0 10px">Los audios se guardan una vez en el móvil desde el archivo <b>EKILINGO_audios_A2_para_el_movil.zip</b> (Google Drive › EKI TOOLS › EKILINGO).</p>
+    <button class="btn block" id="ajImport">Importar audios (.zip)</button><div class="small muted" id="ajInfo" style="margin-top:8px"></div></div>`;
+  const byLesson = {};
+  for (const t of tracks) { const k = t.book + "|" + t.lesson; (byLesson[k] = byLesson[k] || []).push(t); }
+  let cur = null;
+  for (const k of Object.keys(byLesson).sort()) { const [b, l] = k.split("|");
+    if (b !== cur) { cur = b; h += `<div class="grouph jp">${b === "katsudou" ? "かつどう (actividades)" : "りかい (comprensión)"}</div>`; }
+    h += `<button class="listbtn" data-les="${esc(k)}"><div class="grow jp">Lección ${+l}<small>Topic ${Math.ceil(+l / 2)} · ${byLesson[k].length} pistas</small></div>›</button>`; }
+  v.innerHTML = h;
+  if ($("ajImport")) $("ajImport").onclick = () => $("sAudioFile").click();
+  v.querySelectorAll("[data-les]").forEach((b) => b.onclick = () => { ajSel = b.dataset.les; renderAudiosJa(); window.scrollTo(0, 0); });
 }
 function tracksHTML(list) { return `<div class="card">${list.map((t) => `<button class="track" data-track="${esc(t.key)}"><span class="pl">▶</span><span class="grow">${esc(t.label)}</span></button>`).join("")}</div>`; }
 
@@ -1364,7 +1413,7 @@ $("playerX").onclick = () => { $("audio").pause(); $("player").classList.remove(
 ["play", "playing", "pause", "ended"].forEach((ev) => $("audio").addEventListener(ev, syncPl));
 async function importAudioZip(file) {
   // .zip sin comprimir (ZIP_STORED): se leen las cabeceras y cada mp3 se guarda tal cual en el móvil
-  const info = $("sAudioInfo");
+  const info = { set textContent(t) { $("sAudioInfo").textContent = t; if ($("ajInfo")) $("ajInfo").textContent = t; } };
   const tail = new DataView(await file.slice(Math.max(0, file.size - 70000)).arrayBuffer());
   let eocd = -1; for (let i = tail.byteLength - 22; i >= 0; i--) if (tail.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
   if (eocd < 0) return toast("Ese archivo no parece un .zip.");
@@ -1387,6 +1436,7 @@ async function importAudioZip(file) {
   }
   audioCache = null;
   info.textContent = `${saved} audios guardados en el móvil. Ya funcionan sin internet.`;
+  if (masView === "audiosja" || masView === "libro") renderMas();
   toast(`${saved} audios importados`);
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   if (current === "mas") renderMas();
