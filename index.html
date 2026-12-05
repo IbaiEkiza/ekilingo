@@ -1434,7 +1434,7 @@ async function a1Keys() {
   for (const k of keys) {
     let m = k.match(/^a1\/pag\/p(\d+)\.jpg$/); if (m) { pages.add(+m[1]); continue; }
     m = k.match(/^a1\/katsudou\/L(\d+)\/(.+)\.mp3$/i);
-    if (m) (aud[+m[1]] = aud[+m[1]] || []).push({ key: k, label: m[2].replace(/^\d+n?_/, "").replace(/n$/, (x) => /^\d+n_/.test(m[2]) ? "" : x).replace(/_/g, " ") + (/^\d+n_/.test(m[2]) ? "  (lento)" : "") });
+    if (m) (aud[+m[1]] = aud[+m[1]] || []).push({ key: k, label: m[2].replace(/^sa0*(\d+)_?/i, "Pista $1 ").replace(/^\d+n?_/, "").replace(/n$/, (x) => /^\d+n_/.test(m[2]) ? "" : x).replace(/_/g, " ") + (/^\d+n_/.test(m[2]) ? "  (lento)" : "") });
   }
   for (const l in aud) aud[l].sort((a, b) => a.key.localeCompare(b.key));
   return { pages, aud };
