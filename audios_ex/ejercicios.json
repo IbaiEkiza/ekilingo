@@ -3660,5 +3660,264 @@
     "clip_es": null
    }
   ]
+ },
+ {
+  "id": "n_04translationl",
+  "titulo": "Translation List 4",
+  "carpeta": "04_TRANSLATION LIST",
+  "audio": "04_TRANSLATION LIST/WhatsApp Audio 2026-12-05 at 15.31.44.mpeg",
+  "items": [
+   {
+    "n": 1,
+    "es": "¿Puedo estar en tu clase también?",
+    "en": "Can I be in your class too?",
+    "alts": [
+     "Can I be in your class too?"
+    ],
+    "clip": "clips/n_04translationl/1.mp3",
+    "clip_es": "clips/n_04translationl/1_es.mp3"
+   },
+   {
+    "n": 2,
+    "es": "Por supuesto que sí.",
+    "en": "Of course you can.",
+    "alts": [
+     "Of course you can."
+    ],
+    "clip": "clips/n_04translationl/2.mp3",
+    "clip_es": "clips/n_04translationl/2_es.mp3"
+   },
+   {
+    "n": 3,
+    "es": "¿Qué tengo que hacer?",
+    "en": "What do I have to do?",
+    "alts": [
+     "What do I have to do?"
+    ],
+    "clip": "clips/n_04translationl/3.mp3",
+    "clip_es": "clips/n_04translationl/3_es.mp3"
+   },
+   {
+    "n": 4,
+    "es": "¿Con quién tengo que hablar?",
+    "en": "Who do I have to talk to?",
+    "alts": [
+     "Who do I have to talk to?"
+    ],
+    "clip": "clips/n_04translationl/4.mp3",
+    "clip_es": "clips/n_04translationl/4_es.mp3"
+   },
+   {
+    "n": 5,
+    "es": "¿Dónde tengo que ir?",
+    "en": "Where do I have to go?",
+    "alts": [
+     "Where do I have to go?"
+    ],
+    "clip": "clips/n_04translationl/5.mp3",
+    "clip_es": "clips/n_04translationl/5_es.mp3"
+   },
+   {
+    "n": 6,
+    "es": "¿Cuánto tengo que pagar?",
+    "en": "How much do I have to pay?",
+    "alts": [
+     "How much do I have to pay?"
+    ],
+    "clip": "clips/n_04translationl/6.mp3",
+    "clip_es": "clips/n_04translationl/6_es.mp3"
+   },
+   {
+    "n": 7,
+    "es": "¿Con qué frecuencia tengo que venir?",
+    "en": "How often do I have to come?",
+    "alts": [
+     "How often do I have to come?"
+    ],
+    "clip": "clips/n_04translationl/7.mp3",
+    "clip_es": "clips/n_04translationl/7_es.mp3"
+   },
+   {
+    "n": 8,
+    "es": "¿Quién será el profesor?",
+    "en": "Who will be the teacher?",
+    "alts": [
+     "Who'll be the teacher?",
+     "Who will be the teacher?"
+    ],
+    "clip": "clips/n_04translationl/8.mp3",
+    "clip_es": "clips/n_04translationl/8_es.mp3"
+   },
+   {
+    "n": 9,
+    "es": "¿Me tratará ella como a los demás?",
+    "en": "Will she treat me like the rest?",
+    "alts": [
+     "Will she treat me like the rest?"
+    ],
+    "clip": "clips/n_04translationl/9.mp3",
+    "clip_es": "clips/n_04translationl/9_es.mp3"
+   },
+   {
+    "n": 10,
+    "es": "¿Qué hará ella si no bailo bien?",
+    "en": "What will she do if I don't dance well?",
+    "alts": [
+     "What will she do if I don't dance well?"
+    ],
+    "clip": "clips/n_04translationl/10.mp3",
+    "clip_es": "clips/n_04translationl/10_es.mp3"
+   },
+   {
+    "n": 11,
+    "es": "Espero que sea una persona paciente.",
+    "en": "I hope she's a patient person.",
+    "alts": [
+     "I hope she's a patient person."
+    ],
+    "clip": "clips/n_04translationl/11.mp3",
+    "clip_es": "clips/n_04translationl/11_es.mp3"
+   },
+   {
+    "n": 12,
+    "es": "¿Crees que me gustará la clase?",
+    "en": "Do you think I'll like the class?",
+    "alts": [
+     "Do you think I'll like the class?"
+    ],
+    "clip": "clips/n_04translationl/12.mp3",
+    "clip_es": "clips/n_04translationl/12_es.mp3"
+   },
+   {
+    "n": 13,
+    "es": "Estoy seguro de que te gustará.",
+    "en": "I'm sure you'll like it.",
+    "alts": [
+     "I'm sure you'll like it."
+    ],
+    "clip": "clips/n_04translationl/13.mp3",
+    "clip_es": "clips/n_04translationl/13_es.mp3"
+   },
+   {
+    "n": 14,
+    "es": "¿Cómo puedes estar tan seguro?",
+    "en": "How can you be so sure?",
+    "alts": [
+     "How can you be so sure?"
+    ],
+    "clip": "clips/n_04translationl/14.mp3",
+    "clip_es": "clips/n_04translationl/14_es.mp3"
+   },
+   {
+    "n": 15,
+    "es": "Porque lo sé todo.",
+    "en": "Because I know everything.",
+    "alts": [
+     "Because I know everything."
+    ],
+    "clip": "clips/n_04translationl/15.mp3",
+    "clip_es": "clips/n_04translationl/15_es.mp3"
+   },
+   {
+    "n": 16,
+    "es": "Espero que tengas razón.",
+    "en": "I hope you're right.",
+    "alts": [
+     "I hope you're right."
+    ],
+    "clip": "clips/n_04translationl/16.mp3",
+    "clip_es": "clips/n_04translationl/16_es.mp3"
+   },
+   {
+    "n": 17,
+    "es": "Casi siempre tengo razón.",
+    "en": "I'm almost always right.",
+    "alts": [
+     "I'm almost always right."
+    ],
+    "clip": "clips/n_04translationl/17.mp3",
+    "clip_es": "clips/n_04translationl/17_es.mp3"
+   },
+   {
+    "n": 18,
+    "es": "No llegaré allí hasta la medianoche.",
+    "en": "I won't get there until midnight.",
+    "alts": [
+     "I won't get there until midnight."
+    ],
+    "clip": "clips/n_04translationl/18.mp3",
+    "clip_es": "clips/n_04translationl/18_es.mp3"
+   },
+   {
+    "n": 19,
+    "es": "No le va a gustar (a él).",
+    "en": "He's not going to like it.",
+    "alts": [
+     "He's not going to like it."
+    ],
+    "clip": "clips/n_04translationl/19.mp3",
+    "clip_es": "clips/n_04translationl/19_es.mp3"
+   },
+   {
+    "n": 20,
+    "es": "¿Por qué no le va a gustar?",
+    "en": "Why isn't he going to like it?",
+    "alts": [
+     "Why isn't he going to like it?"
+    ],
+    "clip": "clips/n_04translationl/20.mp3",
+    "clip_es": "clips/n_04translationl/20_es.mp3"
+   },
+   {
+    "n": 21,
+    "es": "Nunca le gusta nada.",
+    "en": "He never likes anything.",
+    "alts": [
+     "He never likes anything."
+    ],
+    "clip": "clips/n_04translationl/21.mp3",
+    "clip_es": "clips/n_04translationl/21_es.mp3"
+   },
+   {
+    "n": 22,
+    "es": "¿Crees que lo aprobará?",
+    "en": "Do you think he'll approve it?",
+    "alts": [
+     "Do you think he'll approve it?"
+    ],
+    "clip": "clips/n_04translationl/22.mp3",
+    "clip_es": "clips/n_04translationl/22_es.mp3"
+   },
+   {
+    "n": 23,
+    "es": "Hará lo que quiera.",
+    "en": "He'll do whatever he wants.",
+    "alts": [
+     "He'll do whatever he wants."
+    ],
+    "clip": "clips/n_04translationl/23.mp3",
+    "clip_es": "clips/n_04translationl/23_es.mp3"
+   },
+   {
+    "n": 24,
+    "es": "¿Tomará una decisión pronto?",
+    "en": "Will he make a decision soon?",
+    "alts": [
+     "Will he make a decision soon?"
+    ],
+    "clip": "clips/n_04translationl/24.mp3",
+    "clip_es": "clips/n_04translationl/24_es.mp3"
+   },
+   {
+    "n": 25,
+    "es": "Él siempre hace lo que quiere.",
+    "en": "He always does what he wants.",
+    "alts": [
+     "He always does what he wants."
+    ],
+    "clip": "clips/n_04translationl/25.mp3",
+    "clip_es": "clips/n_04translationl/25_es.mp3"
+   }
+  ]
  }
 ]
