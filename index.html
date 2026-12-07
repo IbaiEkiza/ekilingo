@@ -773,7 +773,8 @@ function renderReto() {
   $("retoFecha").textContent = `${DIAS[d.getDay()][0].toUpperCase() + DIAS[d.getDay()].slice(1)} ${d.getDate()} de ${MESES[d.getMonth()]} · ${isWeekday() ? "unos 15 minutos" : "fin de semana: es opcional"}`;
   const steps = [];
   steps.push(["tarjetas", "Tarjetas", `${RETO_CARDS} de todos los bloques`]);
-  steps.push(["test", "Test rápido", `${RETO_TEST} preguntas, una de cada bloque`]);
+  { const nv = DATA.altas ? altasReto(CARDS.filter((e) => e.es && !e.en.startsWith("❌"))).length : 0;
+    steps.push(["test", "Test rápido", `${RETO_TEST} preguntas, una de cada bloque` + (nv ? ` + ${nv} apunte${nv > 1 ? "s" : ""} nuevo${nv > 1 ? "s" : ""} de tu Word` : "")]); }
   if (JA) {
     if (LG.steps.includes("frases")) steps.push(["frases", "Frases", `${Object.values(RETO_FRASES).reduce((a, b) => a + b, 0)} ejercicios con tus frases: ordenar, partículas, conjugar y dictado`]);
     if (LG.steps.includes("kanji")) steps.push(["kanji", "Kanji del día", `${RETO_KANJI} kanji de tus apuntes: míralos y escríbelos con el dedo`]);
@@ -1006,11 +1007,23 @@ function startTest(isReto) {
   if (pool.length < 4) return toast("No hay suficientes entradas en este bloque.");
   ts.pool = pool;
   const order = rotation(pool);   // las que menos has visto primero; las acertadas van al final
-  if (isReto) { const g = {}; for (const e of order) (g[e.bloque] = g[e.bloque] || []).push(e); ts.qs = shuffle(spread(g, RETO_TEST)); }
+  if (isReto) {   // las de siempre (una de cada bloque) + lo que añadiste al Word antes de hoy y aún no ha salido
+    const nuevas = altasReto(pool), ids = new Set(nuevas.map((e) => e.id)), g = {};
+    for (const e of order) if (!ids.has(e.id)) (g[e.bloque] = g[e.bloque] || []).push(e);
+    ts.qs = shuffle([...spread(g, RETO_TEST), ...nuevas]);
+    if (nuevas.length) toast(`Hoy el test lleva además ${nuevas.length} apunte${nuevas.length > 1 ? "s" : ""} nuevo${nuevas.length > 1 ? "s" : ""} de tu Word.`, 3500);
+  }
   else ts.qs = shuffle(order.slice(0, TEST_N));
   ts.i = 0; ts.score = 0; ts.n_main = ts.qs.length; ts.tries = new Map();
   $("tSetup").classList.add("hidden"); $("tEnd").classList.add("hidden"); $("tRun").classList.remove("hidden");
   ask();
+}
+// apuntes añadidos al Word (DATA.altas = {id: fecha}): salen en el test del reto del día siguiente (igual que altas.py)
+function altasReto(pool) {
+  const A = DATA.altas || {}, hoy = today(), d = new Date(); d.setDate(d.getDate() - 14); const desde = iso(d);
+  return pool.filter((e) => { const a = A[e.id]; if (!a || a >= hoy || a < desde) return false;
+    const c = card(e.id) || {}; return !c.last || c.last <= a || c.last === hoy; })
+    .sort((x, y) => (A[x.id] < A[y.id] ? -1 : 1)).slice(0, 12);
 }
 function distractors(e, f, pool) {
   const same = shuffle(pool.filter((x) => x !== e && x[f] && x.apartado === e.apartado && x[f] !== e[f]));
