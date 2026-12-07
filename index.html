@@ -332,6 +332,7 @@ body.a1r-on .toast { z-index: 50; bottom: calc(var(--safe-b) + 190px); }
 input.input.ok { border-color: var(--ok); background: var(--ok-bg); } input.input.ko { border-color: var(--err); background: var(--err-bg); }
 .fbx { margin-top: 10px; font-size: 15px; line-height: 1.55; }
 .fbtns { display: flex; gap: 8px; } .fbtns .btn { flex: 1; }
+.fbtns.kb { gap: 6px; } .fbtns.kb .btn { white-space: nowrap; padding-left: 4px; padding-right: 4px; font-size: 14px; }
 .kcv { display: block; margin: 6px auto; background: var(--field); border: 1px solid var(--border); border-radius: 12px; touch-action: none; }
 .kgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 6px; margin: 10px 0; }
 .kgrid button { height: 46px; border-radius: 10px; font-family: var(--jp); font-size: 22px; background: var(--card); border: 1px solid var(--border); color: var(--text); }
@@ -1450,7 +1451,7 @@ function kRender() {
   v.innerHTML = `<h2 class="pagetitle">Kanji</h2><div class="pagesub">Los kanji de tus apuntes: significado, lecturas, orden de trazos y escribirlos con el dedo.</div>
     <div class="card">${KS.reto ? `<div class="small" style="color:var(--accent);font-weight:700;margin-bottom:6px">RETO DE HOY · Kanji ${KS.rn - KS.rq.length} de ${KS.rn}: mira los trazos y luego escríbelo</div>` : ""}
       <canvas class="kcv" id="kCv"></canvas>
-      <div class="fbtns" style="margin-top:8px"><button class="btn ghost" id="kPlay">▶ Ver trazos</button><button class="btn" id="kWrite">${KS.mode === "write" ? "👁 Ver el kanji" : KS.msgCol === "ok" || KS.msgCol === "warn" ? "✍ Otra vez" : "✍ Escribir"}</button></div>
+      <div class="fbtns kb" style="margin-top:8px"><button class="btn ghost" id="kPlay">▶ Trazos</button><button class="btn" id="kWrite">${KS.mode === "write" ? "👁 Ver kanji" : KS.msgCol === "ok" || KS.msgCol === "warn" ? "✍ Otra vez" : "✍ Escribir"}</button><button class="btn ghost" id="kSig">Siguiente ›</button></div>
       <div class="kmsg" id="kMsg" style="color:var(--${KS.msgCol || "muted"})">${esc(KS.msg || "Pulsa «Escribir» y dibuja los trazos con el dedo, en orden.")}</div>
       <button class="btn block${KS.reto && KS.doneW ? "" : " hidden"}" id="kNext">${KS.rq.length ? "Siguiente kanji" : "Terminar"}</button>
       <div class="kmean"><span class="jp">${esc(KS.k)}</span> · ${esc(es)}</div>
@@ -1469,7 +1470,17 @@ function kRender() {
   $("kPlay").onclick = () => { KS.mode = "view"; KS.msg = ""; KS.msgCol = ""; kAnimate(); kRender(); };
   $("kWrite").onclick = () => { if (KS.mode === "write") { KS.mode = "view"; KS.msg = ""; KS.msgCol = ""; kRender(); } else kWriteStart(); };
   $("kNext").onclick = kRetoNext;
+  $("kSig").onclick = kSiguiente;
   kCanvas();
+}
+function kSiguiente() {   // el siguiente sin bajar a la cuadrícula: el del reto, o el siguiente de la lista con el filtro
+  if (KS.reto) return KS.doneW ? kRetoNext() : toast("En el reto, escríbelo primero para pasar al siguiente");
+  const o = KJ().orden, i = o.indexOf(KS.k), f = KS.filter;
+  for (let j = 1; j <= o.length; j++) {
+    const k = o[(i + j) % o.length], st = kState(k);
+    if (f === "Todos" || (f === "Nuevos" && st === "new") || (f === "Para repasar" && st === "due")) { kShow(k, true); return kRender(); }
+  }
+  toast("No quedan más kanji con ese filtro");
 }
 function kShow(k, animate) {
   const kd = KJ().k[k]; if (!kd) return;
