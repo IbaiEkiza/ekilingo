@@ -550,7 +550,8 @@ const rb = (s) => esc(s).replace(RUBY, (m, b, r) => `<ruby>${b}<rt>${r.split("�
 const plain = (s) => (s || "").replace(RUBY, "$1");
 const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 const today = () => iso(new Date());
-const isWeekday = (d = new Date()) => d.getDay() >= 1 && d.getDay() <= 5;
+// día de reto: de lunes a viernes; en japonés el martes no (clase)
+const isWeekday = (d = new Date()) => d.getDay() >= 1 && d.getDay() <= 5 && !(LANG === "ja" && d.getDay() === 2);
 const now = () => Date.now() / 1000;
 function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 function sample(a, n) { return shuffle(a.slice()).slice(0, n); }
@@ -636,7 +637,7 @@ function retoStreak() {
   const d = new Date(); let n = 0;
   if (!reto(iso(d)).done) d.setDate(d.getDate() - 1);
   for (let k = 0; k < 4000; k++) {
-    if (d.getDay() === 0 || d.getDay() === 6) { d.setDate(d.getDate() - 1); continue; }
+    if (!isWeekday(d)) { d.setDate(d.getDate() - 1); continue; }
     if (reto(iso(d)).done) { n++; d.setDate(d.getDate() - 1); } else return n;
   }
   return n;
@@ -771,7 +772,7 @@ const SAY_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 function renderReto() {
   if (!DATA) return;
   const d = new Date(), r = reto();
-  $("retoFecha").textContent = `${DIAS[d.getDay()][0].toUpperCase() + DIAS[d.getDay()].slice(1)} ${d.getDate()} de ${MESES[d.getMonth()]} · ${isWeekday() ? "unos 15 minutos" : "fin de semana: es opcional"}`;
+  $("retoFecha").textContent = `${DIAS[d.getDay()][0].toUpperCase() + DIAS[d.getDay()].slice(1)} ${d.getDate()} de ${MESES[d.getMonth()]} · ${isWeekday() ? "unos 15 minutos" : d.getDay() === 2 ? "martes: tienes clase, es opcional" : "fin de semana: es opcional"}`;
   const steps = [];
   steps.push(["tarjetas", "Tarjetas", `${RETO_CARDS} de todos los bloques`]);
   { const nv = DATA.altas ? altasReto(CARDS.filter((e) => e.es && !e.en.startsWith("❌"))).length : 0;
@@ -837,14 +838,14 @@ function renderReto() {
 
   // semana
   const n = retoStreak();
-  $("rStreakTxt").textContent = `${n} día${n === 1 ? "" : "s"} laborable${n === 1 ? "" : "s"} seguido${n === 1 ? "" : "s"} con el reto hecho. Los fines de semana no rompen la racha.`;
+  $("rStreakTxt").textContent = `${n} día${n === 1 ? "" : "s"} laborable${n === 1 ? "" : "s"} seguido${n === 1 ? "" : "s"} con el reto hecho. Los fines de semana${JA ? " y los martes" : ""} no rompen la racha.`;
   const mon = new Date(d); mon.setDate(d.getDate() - ((d.getDay() + 6) % 7));
   const desde = PROG.reto_desde || today();
   let wk = "";
   for (let i = 0; i < 7; i++) {
     const x = new Date(mon); x.setDate(mon.getDate() + i); const k = iso(x), rr = reto(k);
     let cls = "", tx = "";
-    if (rr.done) { cls = "ok"; tx = "✓"; } else if (i < 5 && k < today() && k >= desde) { cls = "ko"; tx = "✗"; }
+    if (rr.done) { cls = "ok"; tx = "✓"; } else if (isWeekday(x) && k < today() && k >= desde) { cls = "ko"; tx = "✗"; }
     if (k === today()) cls += " today";
     wk += `<div>${"LMXJVSD"[i]}<span class="${cls}">${tx}</span></div>`;
   }
