@@ -47,6 +47,17 @@ header.top .sub { font-family: var(--sans); font-size: 11.5px; color: var(--mute
 .lang { display: flex; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 3px; flex: none; }
 .lang button { padding: 6px 9px; border-radius: 9px; font-size: 13px; font-weight: 700; color: var(--muted); font-family: var(--jp); }
 .lang button.on { background: var(--accent); color: var(--on-accent); }
+.lang:empty { display: none; }
+.profbtn { flex: none; width: 40px; height: 40px; border-radius: 12px; padding: 0; overflow: hidden; border: 2px solid var(--accent); }
+.profbtn img { width: 100%; height: 100%; display: block; border-radius: 0; }
+.pfs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pf { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); text-align: left; }
+.pf.on { border: 2px solid var(--accent); background: var(--accent-dim); }
+.pf img { width: 52px; height: 52px; border-radius: 14px; flex: none; } .pf b { display: block; font-size: 16px; } .pf span { font-size: 12px; color: var(--muted); }
+.avs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.avs button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; border-radius: 12px; font-size: 10.5px; color: var(--muted); background: none; border: 2px solid transparent; }
+.avs button.on { border-color: var(--accent); background: var(--accent-dim); }
+.avs img { width: 58px; height: 58px; border-radius: 16px; }
 main { padding: 4px 16px calc(var(--safe-b) + 150px); max-width: 640px; margin: 0 auto; }
 .page { display: none; } .page.on { display: block; }
 nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: rgba(255,255,255,.95);
@@ -212,8 +223,14 @@ body.ja #masSeg { grid-template-columns: repeat(4, 1fr); }
 .a1pg { margin: 0 0 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .a1pg img { width: 100%; display: block; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.15); background: #fff; }
 .a1pg.zoom img { width: 220%; max-width: none; }
-.axex { display: block; width: 100%; text-align: left; margin: 8px 0; padding: 14px 16px; }
-.axex b { font-size: 16px; }
+.axgal { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.axex { display: flex; flex-direction: column; width: 100%; text-align: left; margin: 0; padding: 12px 13px; min-height: 150px; }
+.axex .em { font-size: 26px; line-height: 1; } .axex .nfr { float: right; font-size: 11px; color: var(--muted); margin-top: 4px; }
+.axex b { font-size: 15px; line-height: 1.25; margin-top: 8px; } .axex .tm { font-size: 12px; color: var(--muted); margin-top: 3px; flex: 1; }
+.axex .ok { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+.axqs { margin-top: 14px; } .axqs button { display: flex; gap: 10px; width: 100%; text-align: left; padding: 9px 12px; border-radius: 10px; font-size: 14px; color: var(--text); background: none; }
+.axqs button .m { flex: none; width: 26px; color: var(--muted); font-weight: 700; } .axqs button.ok .m { color: var(--ok); } .axqs button.err .m { color: var(--err); }
+.axqs button.ok { color: var(--ok); } .axqs button.err { color: var(--err); } .axqs button.on { background: var(--accent-dim); font-weight: 700; }
 .axbar { height: 6px; background: var(--card-hi); border-radius: 3px; overflow: hidden; margin-top: 8px; }
 .axbar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
 .axcard { padding: 18px 16px; }
@@ -352,7 +369,8 @@ input.input.ok { border-color: var(--ok); background: var(--ok-bg); } input.inpu
 <header class="top" id="hdr">
   <img src="favicon.png" alt="">
   <h1>EKILINGO<span class="sub" id="hsub">Repasa tus apuntes</span></h1>
-  <div class="lang" id="langSw"><button data-l="en">Ibai</button><button data-l="laura">Laura</button><button data-l="ja">日本</button></div>
+  <div class="lang" id="langSw"></div>
+  <button class="profbtn" id="profBtn" aria-label="Perfil"><img id="profImg" src="avatares/sol.png" alt=""></button>
   <button class="iconbtn" id="btnMore" aria-label="Progreso y sincronización">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
   </button>
@@ -462,7 +480,7 @@ input.input.ok { border-color: var(--ok); background: var(--ok-bg); } input.inpu
   <!-- MÁS: apuntes (y en japonés: libro, lecturas, diario) -->
   <section class="page" id="p-mas">
     <div class="seg hidden" id="masSeg">
-      <button data-v="audios" class="en-only">Traducir</button><button data-v="audiosja" class="ja-only">Marugoto</button><button data-v="lecturas" class="ja-only">Lecturas</button><button data-v="diario" class="ja-only">Diario</button><button data-v="apuntes">Apuntes</button>
+      <button data-v="audios" class="en-only">Audios</button><button data-v="audiosja" class="ja-only">Marugoto</button><button data-v="lecturas" class="ja-only">Lecturas</button><button data-v="diario" class="ja-only">Diario</button><button data-v="apuntes">Apuntes</button>
     </div>
     <div id="v-apuntes">
       <h2 class="pagetitle">Apuntes</h2>
@@ -495,6 +513,15 @@ input.input.ok { border-color: var(--ok); background: var(--ok-bg); } input.inpu
   <button data-p="mas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/></svg><span id="masLbl">Apuntes</span></button>
 </nav>
 
+<div class="sheet-bg" id="pSheetBg"></div>
+<div class="sheet" id="pSheet">
+  <div class="grab"></div>
+  <h2 style="font-size:22px;margin:4px 0 12px">Perfiles</h2>
+  <div class="pfs" id="pfList"></div>
+  <h2 style="font-size:18px;margin:20px 0 10px" id="avTitle">Tu icono</h2>
+  <div class="avs" id="avList"></div>
+  <button class="btn ghost block" id="pClose" style="margin-top:16px">Cerrar</button>
+</div>
 <div class="sheet-bg" id="sheetBg"></div>
 <div class="sheet" id="sheet">
   <div class="grab"></div>
@@ -699,7 +726,8 @@ async function setLang(lang, manual) {
   $("classBtn").classList.toggle("hidden", !JA);
   $("maruBtn").classList.toggle("hidden", !JA);
   $("maruBtn").onclick = () => { libroSel = null; ajSel = null; masView = "audiosja"; show("mas"); window.scrollTo(0, 0); };
-  document.querySelectorAll("#langSw button").forEach((b) => b.classList.toggle("on", b.dataset.l === lang));
+  CFG.ultimo = CFG.ultimo || {}; CFG.ultimo[perfilDe(lang)] = lang; store(DKEY, CFG);
+  renderProfileHdr();
   PROG = load(LG.prog, null) || newProg();
   PROG.cards = PROG.cards || {}; PROG.days = PROG.days || []; PROG.retos = PROG.retos || {}; PROG.reto_desde = PROG.reto_desde || today();
   let d = await fetchData(lang, manual);
@@ -764,7 +792,34 @@ function show(p) {
   if (p === "test") renderPractice();
 }
 document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => show(b.dataset.p)));
-document.querySelectorAll("#langSw button").forEach((b) => b.addEventListener("click", () => { if (b.dataset.l !== LANG) setLang(b.dataset.l); }));
+// perfiles: cada persona ve solo lo suyo (Ibai: inglés y japonés; Laura: su inglés) y elige su icono (avatares.py)
+const PERFILES = { ibai: { name: "Ibai", langs: ["en", "ja"], av: "sol" }, laura: { name: "Laura", langs: ["laura"], av: "sol_rosa" } };
+const LANG_LBL = { en: "EN", ja: "日本", laura: "EN" }, LANG_LONG = { en: "Inglés", ja: "日本語", laura: "Inglés" };
+const AVATARES = [["sol", "EKI sol"], ["sol_rosa", "EKI rosa"], ["sol_azul", "EKI azul"], ["sol_menta", "EKI menta"], ["sol_lila", "EKI lila"], ["sol_gafas", "EKI con gafas"], ["sol_japon", "EKI en Japón"], ["sol_grado", "EKI graduado"], ["sol_siesta", "EKI siesta"], ["gato", "Gato"], ["zorro", "Zorro"], ["panda", "Panda"], ["oso", "Oso"], ["conejo", "Conejo"], ["rana", "Rana"], ["pinguino", "Pingüino"], ["buho", "Búho"], ["koala", "Koala"], ["cerdito", "Cerdito"], ["tigre", "Tigre"], ["perro", "Perro"], ["lobo", "Lobo"], ["pollito", "Pollito"]];
+const perfilDe = (lang) => Object.keys(PERFILES).find((k) => PERFILES[k].langs.includes(lang)) || "ibai";
+const avatarDe = (p) => ((CFG.avatar || {})[p]) || PERFILES[p].av;
+function renderProfileHdr() {
+  const p = perfilDe(LANG), langs = PERFILES[p].langs;
+  $("langSw").innerHTML = langs.length > 1 ? langs.map((l) => `<button data-l="${l}" class="${l === LANG ? "on" : ""}">${LANG_LBL[l]}</button>`).join("") : "";
+  $("langSw").querySelectorAll("button").forEach((b) => b.onclick = () => { if (b.dataset.l !== LANG) setLang(b.dataset.l); });
+  $("profImg").src = `avatares/${avatarDe(p)}.png`;
+}
+function openProfiles() {
+  const cur = perfilDe(LANG);
+  $("pfList").innerHTML = Object.entries(PERFILES).map(([k, v]) => `<button class="pf${k === cur ? " on" : ""}" data-p="${k}"><img src="avatares/${avatarDe(k)}.png" alt=""><div><b>${v.name}</b><span>${v.langs.map((l) => LANG_LONG[l]).join(" · ")}</span></div></button>`).join("");
+  $("avTitle").textContent = `Tu icono · ${PERFILES[cur].name}`;
+  $("avList").innerHTML = AVATARES.map(([k, n]) => `<button data-a="${k}" class="${k === avatarDe(cur) ? "on" : ""}"><img src="avatares/${k}.png" alt="" loading="lazy">${esc(n)}</button>`).join("");
+  $("pfList").querySelectorAll("[data-p]").forEach((b) => b.onclick = () => {
+    closeProfiles(); const p = b.dataset.p; if (p === cur) return;
+    const last = (CFG.ultimo || {})[p]; setLang(PERFILES[p].langs.includes(last) ? last : PERFILES[p].langs[0]); window.scrollTo(0, 0);
+  });
+  $("avList").querySelectorAll("[data-a]").forEach((b) => b.onclick = () => {
+    CFG.avatar = CFG.avatar || {}; CFG.avatar[cur] = b.dataset.a; store(DKEY, CFG); renderProfileHdr(); openProfiles(); toast("Icono cambiado");
+  });
+  $("pSheet").classList.add("on"); $("pSheetBg").classList.add("on");
+}
+function closeProfiles() { $("pSheet").classList.remove("on"); $("pSheetBg").classList.remove("on"); }
+$("profBtn").onclick = openProfiles; $("pClose").onclick = closeProfiles; $("pSheetBg").onclick = closeProfiles;
 window.addEventListener("scroll", () => $("hdr").classList.toggle("scrolled", window.scrollY > 4), { passive: true });
 function updateDot() { $("retoDot").classList.toggle("on", isWeekday() && !reto().done); }
 function renderAll() { updateDot(); renderCardsInfo(); if (current === "test") renderPractice(); if (current === "reto") renderReto(); if (current === "buscar") renderSearch(); if (current === "mas") renderMas(); }
@@ -1702,18 +1757,19 @@ async function renderAudios() {
   if ((AX.src || AX.reto) && v.childElementCount) return;   // hay una sesión a medias: no se toca
   const list = await axLoad();
   if (AX.src || AX.reto) return axShow();
-  let h = `<h2 class="pagetitle">Audios y traducir</h2><div class="pagesub">Lee la frase en castellano, escríbela en inglés y escúchala para comprobar.</div>`;
-  const group = (label, srcs) => {
+  let h = `<h2 class="pagetitle">Audios</h2><div class="pagesub">Elige un audio: lee cada frase en castellano, escríbela en inglés y escúchala.</div>`;
+  const group = (label, srcs) => {   // galería: una ficha por audio
     if (!srcs.length) return;
-    h += `<div class="sech">${label}</div>`;
+    h += `<div class="sech">${label} · ${srcs.length}</div><div class="axgal">`;
     for (const s of srcs) {
       const ok = axOkN(s), n = s.items.length;
-      h += `<button class="card axex" data-id="${esc(s.id)}"><b>${esc(s.titulo)}</b><div class="small muted">${ok} de ${n} bien${s.audio || s.expr ? "" : " · sin audio"}</div><div class="axbar"><i style="width:${Math.round(100 * ok / n)}%"></i></div></button>`;
+      const tema = s.tema || (s.expr ? `Pedido: «${s.expr}»` : "");
+      h += `<button class="card axex" data-id="${esc(s.id)}"><div><span class="em">${esc(s.emoji || (s.expr ? "✍" : "🎧"))}</span><span class="nfr">${n} frases${s.audio || s.expr ? "" : " · sin audio"}</span></div><b>${esc(s.titulo)}</b><div class="tm">${esc(tema)}</div><div class="axbar"><i style="width:${Math.round(100 * ok / n)}%;background:var(--ok)"></i></div><div class="ok">${ok} de ${n} bien</div></button>`;
     }
+    h += `</div>`;
   };
   group("Tus pedidos", DATA.pedidos || []);
-  if (!(DATA.pedidos || []).length) h += `<div class="small muted" style="margin-top:12px">Pide ejercicios de una expresión (p. ej. «nowhere near as») en la pestaña Traducir del PC y aparecerán aquí.</div>`;
-  group("Ejercicios de audio", list || []);
+  for (const g of ["Gramática", "Get", "Situaciones", "Vocabulario", "Otros"]) group(g, (list || []).filter((s) => (s.grupo || "Otros") === g));
   if (!list) h += `<p class="muted">Abre la app una vez con conexión para descargar los ejercicios de audio.</p>`;
   v.innerHTML = h;
   v.querySelectorAll(".axex").forEach((b) => b.onclick = () => axOpen(axSrcs().find((x) => x.id === b.dataset.id)));
@@ -1782,8 +1838,8 @@ async function startTraducir(kind = "traducir") {   // paso «Traducir» o «Eje
 }
 function axHead() {
   const pct = Math.round(100 * AX.i / Math.max(1, AX.q.length));
-  const name = AX.reto ? (AX.retoKind === "audios" ? "Reto de hoy · ejercicios de audio" : "Reto de hoy · " + (AX.ped ? AX.ped.titulo : "traducir")) : AX.src.titulo;
-  return `<div class="row" style="margin-top:6px"><button class="btn ghost sm" id="axBack">‹ ${AX.reto ? "Hoy" : "Ejercicios"}</button><div class="grow"></div>
+  const name = AX.reto ? (AX.retoKind === "audios" ? "Reto de hoy · ejercicios de audio" : "Reto de hoy · " + (AX.ped ? AX.ped.titulo : "traducir")) : (AX.src.emoji ? AX.src.emoji + " " : "") + AX.src.titulo;
+  return `<div class="row" style="margin-top:6px"><button class="btn ghost sm" id="axBack">‹ ${AX.reto ? "Hoy" : "Todos los audios"}</button><div class="grow"></div>
     ${AX.reto ? "" : `<select class="input axmode" id="axMode"><option value="mezcla">Mezcladas</option><option value="orden">En orden</option><option value="falladas">Solo falladas</option></select>`}</div>
     <div class="sech" style="margin-top:14px">${esc(name)}${AX.i < AX.q.length ? ` · frase ${AX.i + 1} de ${AX.q.length}` : ""}</div>
     <div class="axbar" style="margin-top:0"><i style="width:${pct}%"></i></div>`;
@@ -1820,12 +1876,30 @@ function axShow() {
     <textarea class="input axin" id="axIn" rows="2" placeholder="Escribe la frase en inglés…" autocapitalize="sentences" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done"></textarea>
     <div class="axres" id="axRes"></div>
     <div class="axbtns" id="axBtns"></div></div>
-    <div class="small muted center" id="axScore">${AX.i ? `Llevas ${AX.good} bien de ${AX.i}` : "Escribe y pulsa Comprobar"}</div>`;
+    <div class="small muted center" id="axScore">${AX.i ? `Llevas ${AX.good} bien de ${AX.i}` : "Escribe y pulsa Comprobar"}</div>` + axQs();
   axBindHead();
+  axBindQs();
   $("axIn").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); axCheckNow(); } });
   $("axEs").onclick = axPlayEs;
   axButtons();
   axPlayEs();   // te la lee en castellano antes de responder
+}
+// el audio elegido desglosado: todas sus frases (tocar una = ir a ella)
+function axQs() {
+  const items = AX.src && !AX.reto ? AX.src.items.map((it) => axWrap(AX.src, it)) : AX.q;
+  let h = `<div class="sech" style="margin-top:18px">${items.length} frases${AX.src && !AX.reto ? ` · ${axOkN(AX.src)} bien` : ""}</div><div class="card axqs">`;
+  items.forEach((w, k) => {
+    const c = card(w.cid) || {}, st = (c.box || 0) > 0 ? "ok" : c.fails ? "err" : "";
+    h += `<button data-q="${esc(w.cid)}" class="${st}${AX.cur && AX.cur.cid === w.cid ? " on" : ""}"><span class="m">${st === "ok" ? "✓" : st === "err" ? "✗" : k + 1}</span><span>${esc(w.es)}</span></button>`;
+  });
+  return h + `</div>`;
+}
+function axBindQs() {
+  document.querySelectorAll(".axqs [data-q]").forEach((b) => b.onclick = () => {
+    let i = AX.q.findIndex((w) => w.cid === b.dataset.q);
+    if (i < 0) { const src = AX.src; const it = src && src.items.find((x) => `ax_${src.id}_${x.n}` === b.dataset.q); if (!it) return; AX.q.splice(AX.i, 0, axWrap(src, it)); i = AX.i; }
+    AX.i = i; axShow(); window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 }
 function axPlayEs() {
   if (!AX.cur) return;
