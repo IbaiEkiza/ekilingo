@@ -208,6 +208,21 @@ body.playing-on #v-audiosja { padding-bottom: 130px; }
 .sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; background: var(--panel); border-radius: 20px 20px 0 0; border-top: 1px solid var(--border);
   max-height: 88dvh; overflow-y: auto; padding: 10px 16px calc(var(--safe-b) + 20px); transform: translateY(105%); transition: transform .25s ease; }
 .sheet.on { transform: none; } .sheet-bg.on { display: block; }
+/* animaciones (solo opacidad y movimiento: no gastan, las hace la tarjeta gráfica) */
+@keyframes pageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.22) translateY(-2px); } 100% { transform: scale(1); } }
+@keyframes cardIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
+.page.on { animation: pageIn .22s ease-out; }
+.page.entra .card { animation: cardIn .3s ease-out backwards; }   /* solo al entrar en la pestaña */
+.page.entra .card:nth-of-type(2) { animation-delay: .04s; } .page.entra .card:nth-of-type(3) { animation-delay: .08s; }
+.page.entra .card:nth-of-type(n+4) { animation-delay: .12s; }
+nav.tabs button.on svg { animation: pop .3s ease-out; }
+.sheet-bg.on { animation: fadeIn .2s ease-out; }
+.sheet { transition: transform .3s cubic-bezier(.2, .9, .3, 1.05); }
+.avs button, .cols button, .axex, .btn { transition: transform .12s ease, box-shadow .12s ease, background .2s; }
+.avs button:active, .axex:active { transform: scale(.94); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 .sheet .grab { width: 40px; height: 5px; border-radius: 3px; background: var(--border); margin: 0 auto 10px; }
 .bar { height: 8px; background: var(--field); border-radius: 4px; overflow: hidden; margin-top: 6px; }
 .bar i { display: block; height: 100%; background: var(--ok); }
@@ -819,7 +834,8 @@ function spread(groups, n) {
 let current = "reto", masView = "apuntes";
 function show(p) {
   current = p;
-  document.querySelectorAll(".page").forEach((s) => s.classList.toggle("on", s.id === "p-" + p));
+  document.querySelectorAll(".page").forEach((s) => { s.classList.toggle("on", s.id === "p-" + p); s.classList.remove("entra"); });
+  const pg = $("p-" + p); if (pg) { void pg.offsetWidth; pg.classList.add("entra"); clearTimeout(pg._entra); pg._entra = setTimeout(() => pg.classList.remove("entra"), 600); }
   document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.p === p));
   CFG.page = p; store(DKEY, CFG);
   window.scrollTo(0, 0);
