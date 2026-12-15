@@ -2536,4 +2536,152 @@ function stepTrack(d) {
   const q = queueKeys(), i = q.indexOf(playingKey); if (i < 0 || !q[i + d]) return;
   const k = q[i + d], b = [...document.querySelectorAll("[data-track]")].find((x) => x.dataset.track === k);
   playTrack(k, b, A1R.open ? a1Label(k) : undefined); if (b) b.scrollIntoView({ block: "nearest" });
-}
+}
+$("playerPrev").onclick = () => stepTrack(-1);
+$("playerNext").onclick = () => stepTrack(1);
+$("playerX").onclick = () => { $("audio").pause(); $("player").classList.remove("on"); document.body.classList.remove("playing-on"); playingKey = null; playingBtn = null; syncPl(); };
+["play", "playing", "pause", "ended"].forEach((ev) => $("audio").addEventListener(ev, syncPl));
+async function importAudioZip(file) {
+  // .zip sin comprimir (ZIP_STORED): se leen las cabeceras y cada mp3 se guarda tal cual en el móvil
+  const info = { set textContent(t) { $("sAudioInfo").textContent = t; if ($("ajInfo")) $("ajInfo").textContent = t; } };
+  const tail = new DataView(await file.slice(Math.max(0, file.size - 70000)).arrayBuffer());
+  let eocd = -1; for (let i = tail.byteLength - 22; i >= 0; i--) if (tail.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) return toast("Ese archivo no parece un .zip.");
+  let count = tail.getUint16(eocd + 10, true), cdSize = tail.getUint32(eocd + 12, true), cdOff = tail.getUint32(eocd + 16, true);
+  if (cdOff === 0xffffffff || count === 0xffff) return toast("El .zip es demasiado grande para leerlo aquí.");
+  const cd = new DataView(await file.slice(cdOff, cdOff + cdSize).arrayBuffer());
+  const dec = new TextDecoder("utf-8"); let p = 0, done = 0, saved = 0, pags = 0;
+  const official = /MarugotoStarter.*Activit/i.test(file.name || "");
+  for (let n = 0; n < count; n++) {
+    if (cd.getUint32(p, true) !== 0x02014b50) break;
+    const method = cd.getUint16(p + 10, true), csize = cd.getUint32(p + 20, true), usize = cd.getUint32(p + 24, true), nlen = cd.getUint16(p + 28, true), elen = cd.getUint16(p + 30, true), clen = cd.getUint16(p + 32, true), loff = cd.getUint32(p + 42, true);
+    let name = dec.decode(new Uint8Array(cd.buffer, cd.byteOffset + p + 46, nlen));
+    p += 46 + nlen + elen + clen;
+    if (!/\.(mp3|jpg|json)$/i.test(name)) continue;
+    if (official) {   // zip oficial de la Japan Foundation (A1 Starter かつどう): cada mp3 a su lección
+      const f = name.split("/").pop(), m = name.match(/Lesson[ _-]*0*(\d+)/i) || name.match(/(?:^|\/)L0*(\d+)(?:\/|$)/);
+      const l = m && +m[1] >= 1 && +m[1] <= 18 ? +m[1] : 0;
+      name = `a1/katsudou/L${String(l).padStart(2, "0")}/${f}`;
+    }
+    if (method !== 0 && !(method === 8 && "DecompressionStream" in window)) { info.textContent = "Este .zip no se puede leer en este móvil."; return; }
+    const lh = new DataView(await file.slice(loff, loff + 30).arrayBuffer());
+    const start = loff + 30 + lh.getUint16(26, true) + lh.getUint16(28, true);
+    const jpg = /\.jpg$/i.test(name), json = /\.json$/i.test(name), type = jpg ? "image/jpeg" : json ? "application/json" : "audio/mpeg";
+    let blob = file.slice(start, start + csize);
+    if (method === 8) blob = await new Response(blob.stream().pipeThrough(new DecompressionStream("deflate-raw"))).blob();
+    if (method === 8 && usize && blob.size !== usize) continue;
+    await dbPut(name, new Blob([await blob.arrayBuffer()], { type }));
+    if (jpg) pags++; else if (!json) saved++; done++;
+    if (done % 10 === 0) info.textContent = `Guardando… ${done} de ${count}`;
+  }
+  audioCache = null; a1D = null;
+  info.textContent = `${saved} audios${pags ? ` y ${pags} páginas` : ""} guardados en el móvil. Ya funcionan sin internet.`;
+  if (masView === "audiosja" || masView === "libro") renderMas();
+  toast(saved || pags ? `${saved} audios${pags ? ` y ${pags} páginas` : ""} importados` : "Libro interactivo de A1 importado");
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+  if (current === "mas") renderMas();
+}
+
+// ---- lecturas
+let lecSel = null, lecFuri = true, lecTrad = false;
+function renderLecturas() {
+  const v = $("v-lecturas"); const lecs = DATA.lecturas || [];
+  if (lecSel === null) {
+    let h = `<h2 class="pagetitle">Lecturas</h2><div class="pagesub">Textos de clase con furigana y traducción.</div>`;
+    lecs.forEach((l, i) => h += `<button class="listbtn" data-lec="${i}"><div class="grow">${esc(l.titulo)}<small>${l.parrafos.length} párrafos</small></div>›</button>`);
+    h += `<div class="grouph">LECTURAS EN INTERNET</div>`;
+    for (const l of DATA.links || []) h += `<a class="listbtn" style="text-decoration:none;color:inherit" href="${esc(l.url)}" target="_blank" rel="noopener"><div class="grow jp">${esc(l.titulo)}<small>${l.clase && l.clase.length ? "Clase " + l.clase.join(", ") : ""}</small></div>↗</a>`;
+    v.innerHTML = h;
+    v.querySelectorAll("[data-lec]").forEach((b) => b.onclick = () => { lecSel = +b.dataset.lec; renderLecturas(); window.scrollTo(0, 0); });
+    return;
+  }
+  const l = lecs[lecSel];
+  let h = `<button class="small muted" id="lcBack" style="margin:8px 0">‹ Lecturas</button><h2 class="pagetitle" style="font-size:22px">${esc(l.titulo)}</h2>`;
+  if (l.nota) h += `<div class="note jp">${rb(l.nota)}</div>`;
+  h += `<div class="docbtns" style="margin:8px 0"><button class="btn ghost" id="lcFuri">${lecFuri ? "Quitar furigana" : "Poner furigana"}</button><button class="btn ghost" id="lcTrad">${lecTrad ? "Ocultar traducción" : "Ver traducción"}</button></div><div class="card lectura">`;
+  l.parrafos.forEach((p, i) => { h += `<p class="ja" data-p="${i}">${lecFuri ? rb(p.ja) : esc(plain(p.ja))}</p>${lecTrad && p.es ? `<p class="tr">${esc(p.es)}</p>` : ""}`; });
+  h += `</div>`;
+  if (l.vocab && l.vocab.length) h += `<div class="grouph">PALABRAS DE LA LECTURA</div><div class="card">${l.vocab.map((x) => `<div class="ent"><b class="ja">${rb(x.ja)}</b> <span class="es">— ${esc(x.es)}</span></div>`).join("")}</div>`;
+  v.innerHTML = h;
+  $("lcBack").onclick = () => { lecSel = null; renderLecturas(); };
+  $("lcFuri").onclick = () => { lecFuri = !lecFuri; renderLecturas(); };
+  $("lcTrad").onclick = () => { lecTrad = !lecTrad; renderLecturas(); };
+  v.querySelectorAll("p.ja").forEach((p) => p.onclick = () => voice.say(l.parrafos[+p.dataset.p].ja));
+}
+
+// ---- diario de clases
+let diaSel = null;
+function renderDiario() {
+  const v = $("v-diario"); const dia = (DATA.diario || []).slice().sort((a, b) => b.n - a.n);
+  const items = (n) => ENTRIES.filter((e) => (e.clase || []).includes(n));
+  if (diaSel === null) {
+    let h = `<h2 class="pagetitle">Diario de clases</h2><div class="pagesub">Cada clase con Hitomi-sensei y las palabras que salieron.</div>`;
+    for (const d of dia) h += `<button class="listbtn" data-d="${d.n}"><div class="grow">Clase ${d.n} · ${esc(d.fecha)}<small>${esc(d.texto.slice(0, 70))}${d.texto.length > 70 ? "…" : ""} · ${items(d.n).length} palabras</small></div>›</button>`;
+    v.innerHTML = h;
+    v.querySelectorAll("[data-d]").forEach((b) => b.onclick = () => { diaSel = +b.dataset.d; renderDiario(); window.scrollTo(0, 0); });
+    return;
+  }
+  const d = dia.find((x) => x.n === diaSel), list = items(diaSel);
+  let h = `<button class="small muted" id="dBack" style="margin:8px 0">‹ Diario</button><h2 class="pagetitle">Clase ${d.n} · ${esc(d.fecha)}</h2>
+    <div class="es" style="margin:6px 0">${esc(d.texto)}</div>${d.temas.length ? `<div class="small muted">Temas: ${esc(d.temas.join(" · "))}</div>` : ""}
+    ${list.length ? `<button class="btn block" id="dCards" style="margin:12px 0">Repasar sus ${list.length} palabras</button><div class="card">${list.map(entLine).join("")}</div>` : `<div class="note">Esta clase no tiene palabras apuntadas.</div>`}`;
+  v.innerHTML = h;
+  bindEnts(v);
+  $("dBack").onclick = () => { diaSel = null; renderDiario(); };
+  if ($("dCards")) $("dCards").onclick = () => { startCards(false, list, "Clase " + d.n, () => show("mas")); show("tarjetas"); };
+}
+
+// ------------------------------------------------------------ PROGRESO / SINCRONIZAR
+async function openSheet() {
+  const es = CARDS.filter((e) => e.es);
+  const seen = es.filter((e) => card(e.id)).length, mast = es.filter((e) => (card(e.id) || {}).box >= MASTERED).length;
+  $("sTitle").textContent = "Progreso · " + (JA ? "日本語" : "English");
+  $("sStats").innerHTML = `<div><b>${retoStreak()}</b><span>racha de retos</span></div><div><b>${seen}</b><span>vistas de ${es.length}</span></div><div><b>${mast}</b><span>dominadas</span></div>`;
+  $("sBloques").innerHTML = BLOQUES.map((b) => { const l = es.filter((e) => e.bloque === b); const m = l.filter((e) => (card(e.id) || {}).box >= MASTERED).length; const v = l.filter((e) => card(e.id)).length;
+    return `<div style="margin:10px 0"><div class="row small"><span class="grow">${esc(b)}</span><span class="muted">${m} dominadas · ${v}/${l.length}</span></div><div class="bar"><i style="width:${l.length ? v / l.length * 100 : 0}%"></i></div></div>`; }).join("");
+  $("sAudio").classList.toggle("hidden", !JA);
+  if (JA) { const t = await audioList(); if (!/Guardando/.test($("sAudioInfo").textContent)) $("sAudioInfo").textContent = t.length ? `${t.length} audios guardados en el móvil.` : "Elige el archivo «EKILINGO_audios_A2_para_el_movil.zip» (está en Google Drive › EKI TOOLS › EKILINGO; o desde Archivos). Se guarda dentro de la app y funciona sin internet."; }
+  $("sInfo").textContent = DATA ? `Apuntes del Word del ${DATA.word_guardado}. Último envío al PC: ${CFG.lastExport || "nunca"}.` : "";
+  $("sheet").classList.add("on"); $("sheetBg").classList.add("on");
+}
+function closeSheet() { $("sheet").classList.remove("on"); $("sheetBg").classList.remove("on"); }
+$("btnMore").onclick = openSheet; $("sClose").onclick = closeSheet; $("sheetBg").onclick = closeSheet;
+$("sAudioBtn").onclick = () => $("sAudioFile").click();
+$("sAudioFile").onchange = async () => { const f = $("sAudioFile").files[0]; if (f) { $("sAudioInfo").textContent = "Guardando audios…"; try { await importAudioZip(f); } catch (e) { $("sAudioInfo").textContent = "No he podido guardar los audios: " + e; } } $("sAudioFile").value = ""; };
+$("sExport").onclick = async () => {
+  const d = new Date(); const stamp = `${today()}_${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}`;
+  const body = { app: "EKILINGO", origen: "movil", fecha: new Date().toISOString(), progreso: load(LANGS.en.prog, newProg()), progreso_ja: load(LANGS.ja.prog, newProg()), progreso_laura: load(LANGS.laura.prog, newProg()) };
+  const file = new File([JSON.stringify(body)], `EKILINGO_progreso_movil_${stamp}.json`, { type: "application/json" });
+  const done = () => { CFG.lastExport = `${d.toLocaleDateString("es-ES")} ${d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}`; store(DKEY, CFG); openSheet(); };
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: "Progreso EKILINGO" }); done(); } catch (_) {} }
+  else { const u = URL.createObjectURL(file); const a = document.createElement("a"); a.href = u; a.download = file.name; a.click(); done(); }
+};
+$("sImport").onclick = () => $("sFile").click();
+$("sFile").onchange = async () => {
+  const f = $("sFile").files[0]; if (!f) return;
+  try { const j = JSON.parse(await f.text()); const p = j.progreso || j; if (!p.cards) throw 0;
+    store(LANGS.en.prog, merge(load(LANGS.en.prog, newProg()), p));
+    if (j.progreso_ja && j.progreso_ja.cards) store(LANGS.ja.prog, merge(load(LANGS.ja.prog, newProg()), j.progreso_ja));
+    if (j.progreso_laura && j.progreso_laura.cards) store(LANGS.laura.prog, merge(load(LANGS.laura.prog, newProg()), j.progreso_laura));
+    PROG = load(LG.prog, newProg()); renderAll(); openSheet(); toast("Progreso importado y mezclado"); }
+  catch (_) { toast("Ese archivo no es un progreso de EKILINGO."); }
+  $("sFile").value = "";
+};
+$("sUpdate").onclick = () => setLang(LANG, true);
+
+// ------------------------------------------------------------ arranque
+CFG = load(DKEY, {});
+// el progreso de inglés de la versión anterior seguía en la misma clave (ekilingo_prog): se conserva tal cual
+masView = CFG.masView || "apuntes";
+(async () => {
+  await setLang(LANGS[CFG.lang] ? CFG.lang : "en");
+  show(isWeekday() && !reto().done ? "reto" : (CFG.page || "reto"));
+  // precarga el otro idioma para que funcione sin conexión
+  for (const l of Object.keys(LANGS)) if (l !== LANG) fetchData(l).then((d) => { if (d) CACHE[d.lang || l] = prepare(d); });
+})();
+document.addEventListener("visibilitychange", () => { if (!document.hidden && DATA) { setLang(LANG); } });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+</script>
+</body>
+</html>
