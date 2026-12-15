@@ -27,6 +27,7 @@
 }
 /* japonés: todo en rojo */
 body.ja { --accent: #c62f3a; --accent-hi: #da4450; --accent-dim: #fbe6e7; --accent-line: #f0c3c7; }
+body.laura { --accent: #d6337f; --accent-hi: #e5559a; --accent-dim: #fde7f1; --accent-line: #f6c3da; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; }
 body { min-height: 100dvh; overscroll-behavior-y: none; }
@@ -694,6 +695,7 @@ async function setLang(lang, manual) {
   const langChanged = loadedLang !== lang;
   LANG = lang; LG = LANGS[lang]; JA = lang === "ja"; CFG.lang = lang; store(DKEY, CFG);
   document.body.classList.toggle("ja", JA);
+  document.body.classList.toggle("laura", lang === "laura");
   $("classBtn").classList.toggle("hidden", !JA);
   $("maruBtn").classList.toggle("hidden", !JA);
   $("maruBtn").onclick = () => { libroSel = null; ajSel = null; masView = "audiosja"; show("mas"); window.scrollTo(0, 0); };

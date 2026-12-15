@@ -1,7 +1,7 @@
 [
  {
   "id": "tl1",
-  "titulo": "Translation list 1 · Will / cuando",
+  "titulo": "Lo haré cuando pueda",
   "carpeta": "01",
   "audio": "01/Translation list 1.mpeg",
   "items": [
@@ -277,11 +277,15 @@
     "clip": "clips/tl1/25.mp3",
     "clip_es": "clips/tl1/25_es.mp3"
    }
-  ]
+  ],
+  "original": "Translation list 1 · Will / cuando",
+  "tema": "Will con «cuando» y «en cuanto»",
+  "grupo": "Gramática",
+  "emoji": "⏳"
  },
  {
   "id": "tl2",
-  "titulo": "Translation list 2",
+  "titulo": "No pasará nada",
   "carpeta": "02",
   "audio": "02/Translation list 2.mpeg",
   "items": [
@@ -540,11 +544,15 @@
     "clip": "clips/tl2/25.mp3",
     "clip_es": "clips/tl2/25_es.mp3"
    }
-  ]
+  ],
+  "original": "Translation list 2",
+  "tema": "Preguntas con will · el secreto",
+  "grupo": "Gramática",
+  "emoji": "🤫"
  },
  {
   "id": "tl3",
-  "titulo": "Translation list 3 · ¿Quién quiere hacerlo primero?",
+  "titulo": "¿Quién quiere hacerlo primero?",
   "carpeta": "3_QUIEN QUIERE HACERLO PRIMERO",
   "audio": "3_QUIEN QUIERE HACERLO PRIMERO/WhatsApp Audio 2026-11-25 at 12.14.20.mpeg",
   "items": [
@@ -798,11 +806,15 @@
     "clip": "clips/tl3/25.mp3",
     "clip_es": "clips/tl3/25_es.mp3"
    }
-  ]
+  ],
+  "original": "Translation list 3 · ¿Quién quiere hacerlo primero?",
+  "tema": "El club y la clase de baile · will / won't",
+  "grupo": "Gramática",
+  "emoji": "💃"
  },
  {
   "id": "get13",
-  "titulo": "List 13 · Get",
+  "titulo": "Me estoy cansando",
   "carpeta": "13_GET",
   "audio": "13_GET/WhatsApp Audio 2026-07-30 at 11.19.30.mpeg",
   "items": [
@@ -1058,11 +1070,15 @@
     "clip": "clips/get13/25.mp3",
     "clip_es": "clips/get13/25_es.mp3"
    }
-  ]
+  ],
+  "original": "List 13 · Get",
+  "tema": "Get = ponerse, volverse, llegar",
+  "grupo": "Get",
+  "emoji": "😩"
  },
  {
   "id": "get14",
-  "titulo": "List 14 · Ya superarás la enfermedad (get)",
+  "titulo": "Ya superarás la enfermedad",
   "carpeta": "SUPERARÁS LA ENFERMEDAD",
   "audio": "SUPERARÁS LA ENFERMEDAD/WhatsApp Audio 2026-08-18 at 12.36.24.mpeg",
   "items": [
@@ -1322,7 +1338,11 @@
     "clip": "clips/get14/25.mp3",
     "clip_es": "clips/get14/25_es.mp3"
    }
-  ]
+  ],
+  "original": "List 14 · Ya superarás la enfermedad (get)",
+  "tema": "Más usos de get: get over, get by, get through…",
+  "grupo": "Get",
+  "emoji": "💪"
  },
  {
   "id": "asisto",
@@ -1588,11 +1608,15 @@
     "clip": "clips/asisto/25.mp3",
     "clip_es": "clips/asisto/25_es.mp3"
    }
-  ]
+  ],
+  "original": "Asisto a muchas reuniones",
+  "tema": "Presente simple: hábitos y rutinas",
+  "grupo": "Gramática",
+  "emoji": "📅"
  },
  {
   "id": "inonat",
-  "titulo": "Prepositions of time: in, on & at",
+  "titulo": "El martes, en abril, a las cinco",
   "carpeta": "20_IN_ON_AT",
   "audio": "20_IN_ON_AT/WhatsApp Audio 2026-04-17 at 19.35.22.mpeg",
   "items": [
@@ -1878,11 +1902,15 @@
     "clip_es": "clips/inonat/G_es.mp3",
     "del_audio": true
    }
-  ]
+  ],
+  "original": "Prepositions of time: in, on & at",
+  "tema": "In, on y at para el tiempo",
+  "grupo": "Gramática",
+  "emoji": "🕔"
  },
  {
   "id": "getsb",
-  "titulo": "To get someone to do something",
+  "titulo": "Conseguí que mi hermano…",
   "carpeta": "20_TO GET SB TO DO STH",
   "audio": "20_TO GET SB TO DO STH/WhatsApp Audio 2026-05-01 at 13.48.13.mpeg",
   "items": [
@@ -2163,11 +2191,15 @@
     "clip_es": "clips/getsb/G_es.mp3",
     "del_audio": true
    }
-  ]
+  ],
+  "original": "To get someone to do something",
+  "tema": "Get someone to do something",
+  "grupo": "Get",
+  "emoji": "🤝"
  },
  {
   "id": "getdone",
-  "titulo": "To get / have something done",
+  "titulo": "Me arreglaron el coche",
   "carpeta": "TO GET HAVE STH DONE",
   "audio": "TO GET HAVE STH DONE/WhatsApp Audio 2026-05-01 at 13.50.34.mpeg",
   "items": [
@@ -2448,11 +2480,15 @@
     "clip_es": "clips/getdone/G_es.mp3",
     "del_audio": true
    }
-  ]
+  ],
+  "original": "To get / have something done",
+  "tema": "Get / have something done",
+  "grupo": "Get",
+  "emoji": "🔧"
  },
  {
   "id": "super",
-  "titulo": "At the supermarket",
+  "titulo": "En el supermercado",
   "carpeta": "SUPERMARKET",
   "audio": "SUPERMARKET/WhatsApp Audio 2026-04-17 at 19.35.24.mpeg",
   "items": [
@@ -2733,11 +2769,15 @@
     "clip_es": "clips/super/G_es.mp3",
     "del_audio": true
    }
-  ]
+  ],
+  "original": "At the supermarket",
+  "tema": "Carros, cestas, cola y caja",
+  "grupo": "Situaciones",
+  "emoji": "🛒"
  },
  {
   "id": "direc",
-  "titulo": "Giving directions",
+  "titulo": "Cómo llegar",
   "carpeta": "60_GIVING DIRECTIONS",
   "audio": "60_GIVING DIRECTIONS/WhatsApp Audio 2026-10-11 at 14.14.39.mpeg",
   "items": [
@@ -3026,11 +3066,15 @@
     "clip_es": "clips/direc/G_es.mp3",
     "del_audio": true
    }
-  ]
+  ],
+  "original": "Giving directions",
+  "tema": "Dar indicaciones por la calle",
+  "grupo": "Situaciones",
+  "emoji": "🧭"
  },
  {
   "id": "vuelo",
-  "titulo": "Planificar el viaje · reservar el vuelo",
+  "titulo": "Reservar el vuelo",
   "carpeta": "PLANIFICAR VIAJE",
   "audio": "PLANIFICAR VIAJE/WhatsApp Audio 2026-10-17 at 19.03.18.mpeg",
   "items": [
@@ -3154,11 +3198,15 @@
     "clip": "clips/vuelo/12.mp3",
     "clip_es": "clips/vuelo/12_es.mp3"
    }
-  ]
+  ],
+  "original": "Planificar el viaje · reservar el vuelo",
+  "tema": "Destino, fechas, ida y vuelta",
+  "grupo": "Situaciones",
+  "emoji": "✈️"
  },
  {
   "id": "viajevoc",
-  "titulo": "Planificar el viaje · vocabulario",
+  "titulo": "Palabras para viajar",
   "carpeta": "PLANIFICAR VIAJE",
   "audio": "PLANIFICAR VIAJE/WhatsApp Audio 2026-10-17 at 19.02.57.mpeg",
   "items": [
@@ -3282,11 +3330,15 @@
     "clip": "clips/viajevoc/12.mp3",
     "clip_es": "clips/viajevoc/12_es.mp3"
    }
-  ]
+  ],
+  "original": "Planificar el viaje · vocabulario",
+  "tema": "Destino, alojamiento, reservas",
+  "grupo": "Vocabulario",
+  "emoji": "🧳"
  },
  {
   "id": "bancovoc",
-  "titulo": "At the bank · vocabulario",
+  "titulo": "Palabras del banco",
   "carpeta": "02",
   "audio": "02/Pista 25 - At the bank.mpeg",
   "items": [
@@ -3391,11 +3443,15 @@
     "clip": "clips/bancovoc/10.mp3",
     "clip_es": "clips/bancovoc/10_es.mp3"
    }
-  ]
+  ],
+  "original": "At the bank · vocabulario",
+  "tema": "Cajero, divisa, cuenta…",
+  "grupo": "Vocabulario",
+  "emoji": "💶"
  },
  {
   "id": "banco",
-  "titulo": "At the bank · I'd like / Would you like (sin audio)",
+  "titulo": "En el banco",
   "carpeta": "02_AT THE BANK",
   "audio": null,
   "items": [
@@ -3659,11 +3715,15 @@
     "clip": null,
     "clip_es": null
    }
-  ]
+  ],
+  "original": "At the bank · I'd like / Would you like (sin audio)",
+  "tema": "I'd like / Would you like… (sin audio)",
+  "grupo": "Situaciones",
+  "emoji": "🏦"
  },
  {
   "id": "n_04translationl",
-  "titulo": "Translation List 4",
+  "titulo": "¿Puedo estar en tu clase?",
   "carpeta": "04_TRANSLATION LIST",
   "audio": "04_TRANSLATION LIST/WhatsApp Audio 2026-12-05 at 15.31.44.mpeg",
   "items": [
@@ -3918,6 +3978,10 @@
     "clip": "clips/n_04translationl/25.mp3",
     "clip_es": "clips/n_04translationl/25_es.mp3"
    }
-  ]
+  ],
+  "original": "Translation List 4",
+  "tema": "Have to y will · la profesora nueva",
+  "grupo": "Gramática",
+  "emoji": "🙋"
  }
 ]
