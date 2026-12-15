@@ -1,6 +1,6 @@
 ﻿// EKILINGO móvil: funciona sin conexión.
 // HTML y datos: primero la red (máx. 3 s) y si no, la copia guardada. PDF, Word e iconos: copia guardada y se refresca por detrás.
-const CACHE = "ekilingo-v38";
+const CACHE = "ekilingo-v39";
 const CORE = ["./", "index.html", "data.json", "data_ja.json", "data_laura.json", "audios_ex/ejercicios.json", "sfx/ok.wav", "sfx/fallo.wav", "audio_ja/index.json", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png",
               "icon-512.png", "favicon.png", "avatares/sol.png", "avatares/sol_rosa.png"];
 const BIG = ["apuntes.pdf", "apuntes.docx", "apuntes_ja.pdf", "apuntes_ja.docx", "apuntes_laura.pdf", "apuntes_laura.docx"];
@@ -54,4 +54,21 @@ self.addEventListener("fetch", (e) => {
   } else {
     e.respondWith(cacheFirst(req, e));
   }
+});
+
+// Avisos (Web Push) que manda el PC: «te falta el reto de hoy»
+self.addEventListener("push", (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (_) { d = { body: e.data && e.data.text() }; }
+  e.waitUntil(self.registration.showNotification(d.title || "EKILINGO", {
+    body: d.body || "", icon: "icon-192.png", badge: "favicon.png", tag: d.tag || "ekilingo-reto",
+    renotify: true, data: { url: d.url || "./" } }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || "./", self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((cs) => {
+    for (const c of cs) { if ("focus" in c) { c.navigate(url).catch(() => {}); return c.focus(); } }
+    return self.clients.openWindow(url);
+  }));
 });
