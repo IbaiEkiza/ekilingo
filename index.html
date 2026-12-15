@@ -25,9 +25,21 @@
   --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px);
   color-scheme: light;
 }
-/* japonés: todo en rojo */
-body.ja { --accent: #c62f3a; --accent-hi: #da4450; --accent-dim: #fbe6e7; --accent-line: #f0c3c7; }
-body.laura { --accent: #d6337f; --accent-hi: #e5559a; --accent-dim: #fde7f1; --accent-line: #f6c3da; }
+/* diseño Sol EKI: la barra y los botones llevan el color del icono del perfil (lo pone applyPalette) */
+:root { --bar: #ffd63c; --bar-sel: #ffeda7; --bar-text: #6c3b00; --relief: #ffe480; --accent-dark: #b46200; }
+html, body { background: var(--bg); }
+header.top { background: var(--bar) !important; border-bottom-color: transparent !important; color: var(--bar-text); }
+header.top h1 { color: var(--bar-text); font-weight: 900; }
+header.top .sub { color: var(--bar-text) !important; opacity: .75; }
+header.top .iconbtn { background: var(--bar-sel); border-color: transparent; color: var(--bar-text); }
+.lang { background: var(--bar-sel) !important; border-color: transparent !important; }
+.lang button { color: var(--bar-text) !important; } .lang button.on { color: #fff !important; }
+.profbtn { border-color: #fff !important; }
+.card { border: 0 !important; border-radius: 22px !important; box-shadow: 0 4px 0 var(--relief); }
+.btn { border-radius: 16px !important; box-shadow: 0 4px 0 var(--accent-dark); }
+.btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--accent-dark); }
+.btn.ghost, .btn.okb { box-shadow: 0 4px 0 var(--relief); }
+nav.tabs button.on svg { background: var(--accent-dim); border-radius: 12px; padding: 2px; box-sizing: content-box; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html, body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; }
 body { min-height: 100dvh; overscroll-behavior-y: none; }
@@ -795,7 +807,7 @@ document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("cli
 // perfiles: cada persona ve solo lo suyo (Ibai: inglés y japonés; Laura: su inglés) y elige su icono (avatares.py)
 const PERFILES = { ibai: { name: "Ibai", langs: ["en", "ja"], av: "sol" }, laura: { name: "Laura", langs: ["laura"], av: "sol_rosa" } };
 const LANG_LBL = { en: "EN", ja: "日本", laura: "EN" }, LANG_LONG = { en: "Inglés", ja: "日本語", laura: "Inglés" };
-const AVATARES = [["sol", "EKI sol"], ["sol_rosa", "EKI rosa"], ["sol_azul", "EKI azul"], ["sol_menta", "EKI menta"], ["sol_lila", "EKI lila"], ["sol_gafas", "EKI con gafas"], ["sol_japon", "EKI en Japón"], ["sol_grado", "EKI graduado"], ["sol_siesta", "EKI siesta"], ["gato", "Gato"], ["zorro", "Zorro"], ["panda", "Panda"], ["oso", "Oso"], ["conejo", "Conejo"], ["rana", "Rana"], ["pinguino", "Pingüino"], ["buho", "Búho"], ["koala", "Koala"], ["cerdito", "Cerdito"], ["tigre", "Tigre"], ["perro", "Perro"], ["lobo", "Lobo"], ["pollito", "Pollito"]];
+const AVATARES = [["sol", "EKI sol", {"bar": "#ffd63c", "bar_sel": "#ffeda7", "bar_text": "#6c3b00", "bar_muted": "#a85c00", "bg": "#fff7d8", "relief": "#ffe480", "accent": "#f08300", "accent_hover": "#f29626", "accent_dark": "#b46200", "accent_dim": "#fdeedb", "accent_line": "#f9d09e"}], ["sol_rosa", "EKI rosa", {"bar": "#ffb3d1", "bar_sel": "#ffddea", "bar_text": "#651f39", "bar_muted": "#9d3059", "bg": "#fff0f6", "relief": "#ffcee1", "accent": "#e0457f", "accent_hover": "#e56192", "accent_dark": "#a8345f", "accent_dim": "#fbe5ed", "accent_line": "#f3b8ce"}], ["sol_azul", "EKI azul", {"bar": "#9ccfff", "bar_sel": "#d2e9ff", "bar_text": "#0e3260", "bar_muted": "#164e96", "bg": "#ebf5ff", "relief": "#bfe0ff", "accent": "#1f6fd6", "accent_hover": "#4185dc", "accent_dark": "#1753a0", "accent_dim": "#e0ebf9", "accent_line": "#aac8ef"}], ["sol_menta", "EKI menta", {"bar": "#93e8cb", "bar_sel": "#cef5e8", "bar_text": "#094130", "bar_muted": "#0e654a", "bg": "#e9faf5", "relief": "#b9f0dd", "accent": "#14906a", "accent_hover": "#37a180", "accent_dark": "#0f6c50", "accent_dim": "#deefea", "accent_line": "#a6d5c6"}], ["sol_lila", "EKI lila", {"bar": "#cdb4ff", "bar_sel": "#e8ddff", "bar_text": "#372465", "bar_muted": "#55379d", "bg": "#f5f0ff", "relief": "#deceff", "accent": "#7a4fe0", "accent_hover": "#8e69e5", "accent_dark": "#5c3ba8", "accent_dim": "#ece6fb", "accent_line": "#ccbcf3"}], ["sol_gafas", "EKI con gafas", {"bar": "#ffd63c", "bar_sel": "#ffeda7", "bar_text": "#131319", "bar_muted": "#1e1e27", "bg": "#fff7d8", "relief": "#ffe480", "accent": "#2b2b38", "accent_hover": "#4b4b56", "accent_dark": "#20202a", "accent_dim": "#e1e1e3", "accent_line": "#aeaeb3"}], ["sol_japon", "EKI en Japón", {"bar": "#ffd63c", "bar_sel": "#ffeda7", "bar_text": "#60161a", "bar_muted": "#962229", "bg": "#fff7d8", "relief": "#ffe480", "accent": "#d6303a", "accent_hover": "#dc4f58", "accent_dark": "#a0242c", "accent_dim": "#f9e2e3", "accent_line": "#efb0b4"}], ["sol_grado", "EKI graduado", {"bar": "#ffd63c", "bar_sel": "#ffeda7", "bar_text": "#1b1b30", "bar_muted": "#29294b", "bg": "#fff7d8", "relief": "#ffe480", "accent": "#3b3b6b", "accent_hover": "#585881", "accent_dark": "#2c2c50", "accent_dim": "#e4e4ea", "accent_line": "#b5b5c7"}], ["sol_siesta", "EKI siesta", {"bar": "#c5c9ef", "bar_sel": "#e5e7f8", "bar_text": "#1a1c40", "bar_muted": "#292c64", "bg": "#f3f4fc", "relief": "#d9dcf5", "accent": "#3a3f8f", "accent_hover": "#585ca0", "accent_dark": "#2c2f6b", "accent_dim": "#e3e4ef", "accent_line": "#b4b6d4"}], ["sol_musica", "EKI con cascos", {"bar": "#a8e4ff", "bar_sel": "#d8f3ff", "bar_text": "#003e57", "bar_muted": "#006088", "bg": "#eefaff", "relief": "#c6edff", "accent": "#0089c2", "accent_hover": "#269bcb", "accent_dark": "#006792", "accent_dim": "#dbeef6", "accent_line": "#9ed2e8"}], ["sol_navidad", "EKI Navidad", {"bar": "#bfe8cf", "bar_sel": "#e2f5e9", "bar_text": "#5a161b", "bar_muted": "#8c222a", "bg": "#f2faf5", "relief": "#d5f0e0", "accent": "#c8303c", "accent_hover": "#d04f59", "accent_dark": "#96242d", "accent_dim": "#f7e2e4", "accent_line": "#eab0b5"}], ["sol_rey", "EKI rey", {"bar": "#d6c2ff", "bar_sel": "#ede4ff", "bar_text": "#372465", "bar_muted": "#55379d", "bg": "#f7f3ff", "relief": "#e4d7ff", "accent": "#7a4fe0", "accent_hover": "#8e69e5", "accent_dark": "#5c3ba8", "accent_dim": "#ece6fb", "accent_line": "#ccbcf3"}], ["sol_londres", "EKI en Londres", {"bar": "#c3cdec", "bar_sel": "#e4e8f6", "bar_text": "#0d1c45", "bar_muted": "#142c6c", "bg": "#f3f5fb", "relief": "#d8def3", "accent": "#1d3f9a", "accent_hover": "#3f5ca9", "accent_dark": "#162f74", "accent_dim": "#dfe4f1", "accent_line": "#a9b6d9"}], ["gato", "Gato", {"bar": "#ffc293", "bar_sel": "#ffe4ce", "bar_text": "#69320e", "bar_muted": "#a44e16", "bg": "#fff3e9", "relief": "#ffd7b9", "accent": "#ea6f1f", "accent_hover": "#ed8541", "accent_dark": "#b05317", "accent_dim": "#fcebe0", "accent_line": "#f7c8aa"}], ["zorro", "Zorro", {"bar": "#ffc9a3", "bar_sel": "#ffe7d6", "bar_text": "#65280c", "bar_muted": "#9d3e12", "bg": "#fff4ed", "relief": "#ffdcc3", "accent": "#e0591a", "accent_hover": "#e5723c", "accent_dark": "#a84314", "accent_dim": "#fbe8df", "accent_line": "#f3c0a8"}], ["panda", "Panda", {"bar": "#bfe8cd", "bar_sel": "#e2f5e8", "bar_text": "#133e26", "bar_muted": "#1d613c", "bg": "#f2faf5", "relief": "#d5f0de", "accent": "#2a8a55", "accent_hover": "#4a9c6e", "accent_dark": "#206840", "accent_dim": "#e1efe7", "accent_line": "#aed3be"}], ["oso", "Oso", {"bar": "#ebcaa6", "bar_sel": "#f6e7d7", "bar_text": "#432b15", "bar_muted": "#684321", "bg": "#fbf4ed", "relief": "#f2ddc5", "accent": "#94602f", "accent_hover": "#a4784e", "accent_dark": "#6f4823", "accent_dim": "#f0e9e2", "accent_line": "#d6c3b0"}], ["conejo", "Conejo", {"bar": "#cfe5ff", "bar_sel": "#e9f3ff", "bar_text": "#1c3c60", "bar_muted": "#2c5e96", "bg": "#f5faff", "relief": "#e0eeff", "accent": "#3f86d6", "accent_hover": "#5c98dc", "accent_dark": "#2f64a0", "accent_dim": "#e4eef9", "accent_line": "#b6d1ef"}], ["rana", "Rana", {"bar": "#b5e69a", "bar_sel": "#def4d2", "bar_text": "#1c450f", "bar_muted": "#2c6c18", "bg": "#f0faeb", "relief": "#cfefbd", "accent": "#3f9a22", "accent_hover": "#5ca943", "accent_dark": "#2f741a", "accent_dim": "#e4f1e0", "accent_line": "#b6d9ab"}], ["pinguino", "Pingüino", {"bar": "#c4e4ff", "bar_sel": "#e4f3ff", "bar_text": "#131b28", "bar_muted": "#1e2b3f", "bg": "#f3faff", "relief": "#d9edff", "accent": "#2b3d5a", "accent_hover": "#4b5a73", "accent_dark": "#202e44", "accent_dim": "#e1e4e8", "accent_line": "#aeb5c0"}], ["buho", "Búho", {"bar": "#d2c4ff", "bar_sel": "#ebe4ff", "bar_text": "#352458", "bar_muted": "#523889", "bg": "#f6f3ff", "relief": "#e2d9ff", "accent": "#7550c4", "accent_hover": "#8a6acd", "accent_dark": "#583c93", "accent_dim": "#ece6f7", "accent_line": "#cbbce9"}], ["koala", "Koala", {"bar": "#cdd5de", "bar_sel": "#e8ecf0", "bar_text": "#27333e", "bar_muted": "#3c4f61", "bg": "#f5f7f8", "relief": "#dee4ea", "accent": "#56718a", "accent_hover": "#6f869c", "accent_dark": "#405568", "accent_dim": "#e7ebef", "accent_line": "#bfc9d3"}], ["cerdito", "Cerdito", {"bar": "#ffc9d8", "bar_sel": "#ffe7ed", "bar_text": "#64263d", "bar_muted": "#9c3c5e", "bg": "#fff4f7", "relief": "#ffdce6", "accent": "#df5587", "accent_hover": "#e46e99", "accent_dark": "#a74065", "accent_dim": "#fbe7ee", "accent_line": "#f3bed1"}], ["tigre", "Tigre", {"bar": "#ffcf80", "bar_sel": "#ffe9c6", "bar_text": "#653800", "bar_muted": "#9d5700", "bg": "#fff5e6", "relief": "#ffe0ac", "accent": "#e07c00", "accent_hover": "#e59026", "accent_dark": "#a85d00", "accent_dim": "#fbeddb", "accent_line": "#f3cd9e"}], ["perro", "Perro", {"bar": "#f0d5b2", "bar_sel": "#f8ecdc", "bar_text": "#4c321a", "bar_muted": "#764e29", "bg": "#fcf7f0", "relief": "#f5e4cd", "accent": "#a96f3a", "accent_hover": "#b68558", "accent_dark": "#7f532c", "accent_dim": "#f3ebe3", "accent_line": "#dec8b4"}], ["lobo", "Lobo", {"bar": "#b4c0d4", "bar_sel": "#dde3ec", "bar_text": "#0e1a2b", "bar_muted": "#162942", "bg": "#f0f2f6", "relief": "#ced6e3", "accent": "#1f3a5f", "accent_hover": "#415877", "accent_dark": "#172c47", "accent_dim": "#e0e3e9", "accent_line": "#aab4c2"}], ["pollito", "Pollito", {"bar": "#ffe680", "bar_sel": "#fff4c6", "bar_text": "#664500", "bar_muted": "#9e6c00", "bg": "#fffae6", "relief": "#ffefac", "accent": "#e29a00", "accent_hover": "#e6a926", "accent_dark": "#aa7400", "accent_dim": "#fbf1db", "accent_line": "#f4d99e"}], ["leon", "León", {"bar": "#ffd890", "bar_sel": "#ffedcd", "bar_text": "#5a3109", "bar_muted": "#8d4c0e", "bg": "#fff7e9", "relief": "#ffe6b7", "accent": "#c96d14", "accent_hover": "#d18337", "accent_dark": "#97520f", "accent_dim": "#f7ebde", "accent_line": "#eac8a6"}], ["mono", "Mono", {"bar": "#e6c29e", "bar_sel": "#f4e4d3", "bar_text": "#382416", "bar_muted": "#583923", "bg": "#faf3ec", "relief": "#efd7c0", "accent": "#7d5132", "accent_hover": "#906b51", "accent_dark": "#5e3d26", "accent_dim": "#ede7e2", "accent_line": "#cebdb1"}], ["vaca", "Vaca", {"bar": "#cdeccd", "bar_sel": "#e8f6e8", "bar_text": "#602439", "bar_muted": "#963959", "bg": "#f5fbf5", "relief": "#def3de", "accent": "#d6517f", "accent_hover": "#dc6b92", "accent_dark": "#a03d5f", "accent_dim": "#f9e7ed", "accent_line": "#efbdce"}], ["oveja", "Oveja", {"bar": "#d3e7ff", "bar_sel": "#ebf4ff", "bar_text": "#243a58", "bar_muted": "#375b89", "bg": "#f6faff", "relief": "#e2efff", "accent": "#4f82c4", "accent_hover": "#6995cd", "accent_dark": "#3b6293", "accent_dim": "#e6eef7", "accent_line": "#bcd0e9"}], ["mapache", "Mapache", {"bar": "#cfd4db", "bar_sel": "#e9ecef", "bar_text": "#1f2329", "bar_muted": "#303640", "bg": "#f5f6f8", "relief": "#e0e3e8", "accent": "#454d5c", "accent_hover": "#616874", "accent_dark": "#343a45", "accent_dim": "#e5e6e8", "accent_line": "#b8bbc1"}], ["ciervo", "Ciervo", {"bar": "#ecc9a2", "bar_sel": "#f6e7d5", "bar_text": "#482912", "bar_muted": "#70401b", "bg": "#fbf4ec", "relief": "#f3dcc3", "accent": "#a05c27", "accent_hover": "#ae7447", "accent_dark": "#78451d", "accent_dim": "#f2e8e1", "accent_line": "#dbc1ad"}], ["ardilla", "Ardilla", {"bar": "#f6cca6", "bar_sel": "#fbe8d7", "bar_text": "#55280f", "bar_muted": "#843f18", "bg": "#fdf5ed", "relief": "#f9dec5", "accent": "#bd5a22", "accent_hover": "#c77343", "accent_dark": "#8e441a", "accent_dim": "#f6e8e0", "accent_line": "#e6c0ab"}], ["erizo", "Erizo", {"bar": "#ead4b6", "bar_sel": "#f6ecde", "bar_text": "#302117", "bar_muted": "#4b3424", "bg": "#fbf6f0", "relief": "#f1e3d0", "accent": "#6b4a33", "accent_hover": "#816552", "accent_dark": "#503826", "accent_dim": "#eae6e2", "accent_line": "#c7bab1"}], ["raton", "Ratón", {"bar": "#dadfe6", "bar_sel": "#eef1f4", "bar_text": "#31363e", "bar_muted": "#4c5460", "bg": "#f8f9fa", "relief": "#e7eaef", "accent": "#6d7889", "accent_hover": "#838c9b", "accent_dark": "#525a67", "accent_dim": "#ebecee", "accent_line": "#c8ccd2"}], ["hamster", "Hámster", {"bar": "#f8d2a0", "bar_sel": "#fcebd4", "bar_text": "#5d390e", "bar_muted": "#915915", "bg": "#fef6ec", "relief": "#fae2c1", "accent": "#cf7f1e", "accent_hover": "#d69240", "accent_dark": "#9b5f16", "accent_dim": "#f8ede0", "accent_line": "#edceaa"}], ["shiba", "Shiba", {"bar": "#f6c597", "bar_sel": "#fbe5d0", "bar_text": "#5e310e", "bar_muted": "#924c16", "bg": "#fdf3ea", "relief": "#f9d9bb", "accent": "#d06c1f", "accent_hover": "#d78241", "accent_dark": "#9c5117", "accent_dim": "#f8eae0", "accent_line": "#edc7aa"}], ["nutria", "Nutria", {"bar": "#dcc5a8", "bar_sel": "#efe5d8", "bar_text": "#3b2615", "bar_muted": "#5c3b21", "bg": "#f8f3ee", "relief": "#e8d9c6", "accent": "#83542f", "accent_hover": "#966e4e", "accent_dark": "#623f23", "accent_dim": "#eee7e2", "accent_line": "#d0beb0"}], ["unicornio", "Unicornio", {"bar": "#e6d4ff", "bar_sel": "#f4ecff", "bar_text": "#4b2461", "bar_muted": "#743797", "bg": "#faf6ff", "relief": "#efe3ff", "accent": "#a64fd8", "accent_hover": "#b369de", "accent_dark": "#7c3ba2", "accent_dim": "#f3e6fa", "accent_line": "#ddbcf0"}], ["dragon", "Dragón", {"bar": "#ade8c4", "bar_sel": "#daf5e4", "bar_text": "#104228", "bar_muted": "#19673f", "bg": "#effaf3", "relief": "#caf0d9", "accent": "#24935a", "accent_hover": "#45a373", "accent_dark": "#1b6e44", "accent_dim": "#e0f0e8", "accent_line": "#acd6c0"}], ["foca", "Foca", {"bar": "#cfe6fa", "bar_sel": "#e9f4fd", "bar_text": "#263644", "bar_muted": "#3c536a", "bg": "#f5fafe", "relief": "#e0effc", "accent": "#557797", "accent_hover": "#6e8ba7", "accent_dark": "#405971", "accent_dim": "#e7ecf0", "accent_line": "#becbd7"}]];
 const perfilDe = (lang) => Object.keys(PERFILES).find((k) => PERFILES[k].langs.includes(lang)) || "ibai";
 const avatarDe = (p) => ((CFG.avatar || {})[p]) || PERFILES[p].av;
 function renderProfileHdr() {
@@ -803,6 +815,15 @@ function renderProfileHdr() {
   $("langSw").innerHTML = langs.length > 1 ? langs.map((l) => `<button data-l="${l}" class="${l === LANG ? "on" : ""}">${LANG_LBL[l]}</button>`).join("") : "";
   $("langSw").querySelectorAll("button").forEach((b) => b.onclick = () => { if (b.dataset.l !== LANG) setLang(b.dataset.l); });
   $("profImg").src = `avatares/${avatarDe(p)}.png`;
+  applyPalette(avatarDe(p));
+}
+function applyPalette(av) {   // colores de la app según el icono
+  const a = AVATARES.find((x) => x[0] === av) || AVATARES[0], c = a[2], st = document.documentElement.style;
+  const v = { "--bar": c.bar, "--bar-sel": c.bar_sel, "--bar-text": c.bar_text, "--bg": c.bg, "--relief": c.relief,
+    "--border": c.relief, "--accent": c.accent, "--accent-hi": c.accent_hover, "--accent-dark": c.accent_dark,
+    "--accent-dim": c.accent_dim, "--accent-line": c.accent_line };
+  for (const k in v) st.setProperty(k, v[k]);
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = c.bar;
 }
 function openProfiles() {
   const cur = perfilDe(LANG);
@@ -1782,7 +1803,7 @@ function axOpen(src, mode) {
     if (!items.length) { toast("No tienes falladas pendientes en este ejercicio"); items = src.items.map((it) => axWrap(src, it)); AX.mode = "mezcla"; }
   }
   if (AX.mode !== "orden") items = shuffle(items);
-  AX.q = items; AX.i = 0; AX.good = 0;
+  AX.q = items; AX.i = 0; AX.good = 0; AX.hechas = new Set();
   for (const w of items) for (const u of [w.clip, w.clipEs]) if (u) fetch(u).catch(() => {});   // quedan guardados para sin conexión
   axShow(); window.scrollTo(0, 0);
 }
@@ -1808,7 +1829,7 @@ async function startTraducir(kind = "traducir") {   // paso «Traducir» o «Eje
     const due = ws.filter((w) => isDue(w.cid, t)), nuevas = ws.filter((w) => !card(w.cid));
     const old = ws.filter((w) => !due.includes(w) && !nuevas.includes(w)).sort((a, b) => cardT(card(a.cid)) - cardT(card(b.cid)));
     AX.q = shuffle([...due, ...nuevas, ...old].slice(0, RETO_TRAD));
-    AX.ped = ph; AX.reto = true; AX.src = null; AX.i = 0; AX.good = 0;
+    AX.ped = ph; AX.reto = true; AX.src = null; AX.i = 0; AX.good = 0; AX.hechas = new Set();
     masView = "audios"; show("mas"); $("v-audios").innerHTML = ""; renderMas(); axShow(); window.scrollTo(0, 0);
     return;
   }
@@ -1818,7 +1839,7 @@ async function startTraducir(kind = "traducir") {   // paso «Traducir» o «Eje
     const t = now();
     const due = pool.filter((w) => isDue(w.cid, t)).sort((a, b) => card(a.cid).due - card(b.cid).due).slice(0, 2);
     AX.q = shuffle([...due, ...rotation(pool.filter((w) => !isDue(w.cid, t))).slice(0, RETO_AUDIOS - due.length)]);
-    AX.reto = true; AX.src = null; AX.i = 0; AX.good = 0;
+    AX.reto = true; AX.src = null; AX.i = 0; AX.good = 0; AX.hechas = new Set();
     for (const w of AX.q) for (const u of [w.clip, w.clipEs]) if (u) fetch(u).catch(() => {});
     masView = "audios"; show("mas"); $("v-audios").innerHTML = ""; renderMas(); axShow(); window.scrollTo(0, 0);
     return;
@@ -1833,7 +1854,7 @@ async function startTraducir(kind = "traducir") {   // paso «Traducir» o «Eje
   const rot = rotation(pool.filter((w) => !isDue(w.cid, t)));
   const mine = rot.filter((w) => w.src === "Tus apuntes"), other = rot.filter((w) => w.src !== "Tus apuntes");
   AX.q = [...due.slice(0, 3), ...shuffle([...mine.slice(0, RETO_TRAD - 2), ...other.slice(0, 2)]).slice(0, RETO_TRAD)];
-  AX.reto = true; AX.src = null; AX.i = 0; AX.good = 0;
+  AX.reto = true; AX.src = null; AX.i = 0; AX.good = 0; AX.hechas = new Set();
   masView = "audios"; show("mas"); $("v-audios").innerHTML = ""; renderMas(); axShow(); window.scrollTo(0, 0);
 }
 function axHead() {
@@ -1876,7 +1897,7 @@ function axShow() {
     <textarea class="input axin" id="axIn" rows="2" placeholder="Escribe la frase en inglés…" autocapitalize="sentences" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="done"></textarea>
     <div class="axres" id="axRes"></div>
     <div class="axbtns" id="axBtns"></div></div>
-    <div class="small muted center" id="axScore">${AX.i ? `Llevas ${AX.good} bien de ${AX.i}` : "Escribe y pulsa Comprobar"}</div>` + axQs();
+    <div class="small muted center" id="axScore">${AX.hechas && AX.hechas.size ? `Llevas ${AX.good} bien de ${AX.hechas.size}` : "Escribe y pulsa Comprobar"}</div>` + axQs();
   axBindHead();
   axBindQs();
   $("axIn").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); axCheckNow(); } });
@@ -1961,7 +1982,7 @@ function axResult(r, second) {
   const others = (it.alts || []).filter((a) => a !== r.best && a !== it.en);
   if (others.length) h += `<div class="alt">También vale: ${others.slice(0, 3).map(esc).join(" · ")}</div>`;
   $("axRes").innerHTML = h;
-  $("axScore").textContent = `Llevas ${AX.good} bien de ${AX.i + 1}`;
+  (AX.hechas = AX.hechas || new Set()).add(AX.cur.cid); $("axScore").textContent = `Llevas ${AX.good} bien de ${AX.hechas.size}`;
   axButtons();
   if (r.ok) setTimeout(axPlay, 450); else axPlay();   // primero el «ding» y luego la frase
 }
@@ -1980,7 +2001,7 @@ function axForceOk() {
   AX.lastOk = true; AX.good++;
   toast("Contada como bien");
   if (!AX.checked) { AX.checked = true; axResult(AX.lastR || { ok: false, typo: false, best: AX.cur.en, user: [], marks: AX.cur.en.split(/\s+/).map((t) => [t, false]) }); }
-  $("axScore").textContent = `Llevas ${AX.good} bien de ${AX.i + 1}`;
+  (AX.hechas = AX.hechas || new Set()).add(AX.cur.cid); $("axScore").textContent = `Llevas ${AX.good} bien de ${AX.hechas.size}`;
   axButtons();
 }
 
@@ -2515,152 +2536,4 @@ function stepTrack(d) {
   const q = queueKeys(), i = q.indexOf(playingKey); if (i < 0 || !q[i + d]) return;
   const k = q[i + d], b = [...document.querySelectorAll("[data-track]")].find((x) => x.dataset.track === k);
   playTrack(k, b, A1R.open ? a1Label(k) : undefined); if (b) b.scrollIntoView({ block: "nearest" });
-}
-$("playerPrev").onclick = () => stepTrack(-1);
-$("playerNext").onclick = () => stepTrack(1);
-$("playerX").onclick = () => { $("audio").pause(); $("player").classList.remove("on"); document.body.classList.remove("playing-on"); playingKey = null; playingBtn = null; syncPl(); };
-["play", "playing", "pause", "ended"].forEach((ev) => $("audio").addEventListener(ev, syncPl));
-async function importAudioZip(file) {
-  // .zip sin comprimir (ZIP_STORED): se leen las cabeceras y cada mp3 se guarda tal cual en el móvil
-  const info = { set textContent(t) { $("sAudioInfo").textContent = t; if ($("ajInfo")) $("ajInfo").textContent = t; } };
-  const tail = new DataView(await file.slice(Math.max(0, file.size - 70000)).arrayBuffer());
-  let eocd = -1; for (let i = tail.byteLength - 22; i >= 0; i--) if (tail.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
-  if (eocd < 0) return toast("Ese archivo no parece un .zip.");
-  let count = tail.getUint16(eocd + 10, true), cdSize = tail.getUint32(eocd + 12, true), cdOff = tail.getUint32(eocd + 16, true);
-  if (cdOff === 0xffffffff || count === 0xffff) return toast("El .zip es demasiado grande para leerlo aquí.");
-  const cd = new DataView(await file.slice(cdOff, cdOff + cdSize).arrayBuffer());
-  const dec = new TextDecoder("utf-8"); let p = 0, done = 0, saved = 0, pags = 0;
-  const official = /MarugotoStarter.*Activit/i.test(file.name || "");
-  for (let n = 0; n < count; n++) {
-    if (cd.getUint32(p, true) !== 0x02014b50) break;
-    const method = cd.getUint16(p + 10, true), csize = cd.getUint32(p + 20, true), usize = cd.getUint32(p + 24, true), nlen = cd.getUint16(p + 28, true), elen = cd.getUint16(p + 30, true), clen = cd.getUint16(p + 32, true), loff = cd.getUint32(p + 42, true);
-    let name = dec.decode(new Uint8Array(cd.buffer, cd.byteOffset + p + 46, nlen));
-    p += 46 + nlen + elen + clen;
-    if (!/\.(mp3|jpg|json)$/i.test(name)) continue;
-    if (official) {   // zip oficial de la Japan Foundation (A1 Starter かつどう): cada mp3 a su lección
-      const f = name.split("/").pop(), m = name.match(/Lesson[ _-]*0*(\d+)/i) || name.match(/(?:^|\/)L0*(\d+)(?:\/|$)/);
-      const l = m && +m[1] >= 1 && +m[1] <= 18 ? +m[1] : 0;
-      name = `a1/katsudou/L${String(l).padStart(2, "0")}/${f}`;
-    }
-    if (method !== 0 && !(method === 8 && "DecompressionStream" in window)) { info.textContent = "Este .zip no se puede leer en este móvil."; return; }
-    const lh = new DataView(await file.slice(loff, loff + 30).arrayBuffer());
-    const start = loff + 30 + lh.getUint16(26, true) + lh.getUint16(28, true);
-    const jpg = /\.jpg$/i.test(name), json = /\.json$/i.test(name), type = jpg ? "image/jpeg" : json ? "application/json" : "audio/mpeg";
-    let blob = file.slice(start, start + csize);
-    if (method === 8) blob = await new Response(blob.stream().pipeThrough(new DecompressionStream("deflate-raw"))).blob();
-    if (method === 8 && usize && blob.size !== usize) continue;
-    await dbPut(name, new Blob([await blob.arrayBuffer()], { type }));
-    if (jpg) pags++; else if (!json) saved++; done++;
-    if (done % 10 === 0) info.textContent = `Guardando… ${done} de ${count}`;
-  }
-  audioCache = null; a1D = null;
-  info.textContent = `${saved} audios${pags ? ` y ${pags} páginas` : ""} guardados en el móvil. Ya funcionan sin internet.`;
-  if (masView === "audiosja" || masView === "libro") renderMas();
-  toast(saved || pags ? `${saved} audios${pags ? ` y ${pags} páginas` : ""} importados` : "Libro interactivo de A1 importado");
-  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-  if (current === "mas") renderMas();
-}
-
-// ---- lecturas
-let lecSel = null, lecFuri = true, lecTrad = false;
-function renderLecturas() {
-  const v = $("v-lecturas"); const lecs = DATA.lecturas || [];
-  if (lecSel === null) {
-    let h = `<h2 class="pagetitle">Lecturas</h2><div class="pagesub">Textos de clase con furigana y traducción.</div>`;
-    lecs.forEach((l, i) => h += `<button class="listbtn" data-lec="${i}"><div class="grow">${esc(l.titulo)}<small>${l.parrafos.length} párrafos</small></div>›</button>`);
-    h += `<div class="grouph">LECTURAS EN INTERNET</div>`;
-    for (const l of DATA.links || []) h += `<a class="listbtn" style="text-decoration:none;color:inherit" href="${esc(l.url)}" target="_blank" rel="noopener"><div class="grow jp">${esc(l.titulo)}<small>${l.clase && l.clase.length ? "Clase " + l.clase.join(", ") : ""}</small></div>↗</a>`;
-    v.innerHTML = h;
-    v.querySelectorAll("[data-lec]").forEach((b) => b.onclick = () => { lecSel = +b.dataset.lec; renderLecturas(); window.scrollTo(0, 0); });
-    return;
-  }
-  const l = lecs[lecSel];
-  let h = `<button class="small muted" id="lcBack" style="margin:8px 0">‹ Lecturas</button><h2 class="pagetitle" style="font-size:22px">${esc(l.titulo)}</h2>`;
-  if (l.nota) h += `<div class="note jp">${rb(l.nota)}</div>`;
-  h += `<div class="docbtns" style="margin:8px 0"><button class="btn ghost" id="lcFuri">${lecFuri ? "Quitar furigana" : "Poner furigana"}</button><button class="btn ghost" id="lcTrad">${lecTrad ? "Ocultar traducción" : "Ver traducción"}</button></div><div class="card lectura">`;
-  l.parrafos.forEach((p, i) => { h += `<p class="ja" data-p="${i}">${lecFuri ? rb(p.ja) : esc(plain(p.ja))}</p>${lecTrad && p.es ? `<p class="tr">${esc(p.es)}</p>` : ""}`; });
-  h += `</div>`;
-  if (l.vocab && l.vocab.length) h += `<div class="grouph">PALABRAS DE LA LECTURA</div><div class="card">${l.vocab.map((x) => `<div class="ent"><b class="ja">${rb(x.ja)}</b> <span class="es">— ${esc(x.es)}</span></div>`).join("")}</div>`;
-  v.innerHTML = h;
-  $("lcBack").onclick = () => { lecSel = null; renderLecturas(); };
-  $("lcFuri").onclick = () => { lecFuri = !lecFuri; renderLecturas(); };
-  $("lcTrad").onclick = () => { lecTrad = !lecTrad; renderLecturas(); };
-  v.querySelectorAll("p.ja").forEach((p) => p.onclick = () => voice.say(l.parrafos[+p.dataset.p].ja));
-}
-
-// ---- diario de clases
-let diaSel = null;
-function renderDiario() {
-  const v = $("v-diario"); const dia = (DATA.diario || []).slice().sort((a, b) => b.n - a.n);
-  const items = (n) => ENTRIES.filter((e) => (e.clase || []).includes(n));
-  if (diaSel === null) {
-    let h = `<h2 class="pagetitle">Diario de clases</h2><div class="pagesub">Cada clase con Hitomi-sensei y las palabras que salieron.</div>`;
-    for (const d of dia) h += `<button class="listbtn" data-d="${d.n}"><div class="grow">Clase ${d.n} · ${esc(d.fecha)}<small>${esc(d.texto.slice(0, 70))}${d.texto.length > 70 ? "…" : ""} · ${items(d.n).length} palabras</small></div>›</button>`;
-    v.innerHTML = h;
-    v.querySelectorAll("[data-d]").forEach((b) => b.onclick = () => { diaSel = +b.dataset.d; renderDiario(); window.scrollTo(0, 0); });
-    return;
-  }
-  const d = dia.find((x) => x.n === diaSel), list = items(diaSel);
-  let h = `<button class="small muted" id="dBack" style="margin:8px 0">‹ Diario</button><h2 class="pagetitle">Clase ${d.n} · ${esc(d.fecha)}</h2>
-    <div class="es" style="margin:6px 0">${esc(d.texto)}</div>${d.temas.length ? `<div class="small muted">Temas: ${esc(d.temas.join(" · "))}</div>` : ""}
-    ${list.length ? `<button class="btn block" id="dCards" style="margin:12px 0">Repasar sus ${list.length} palabras</button><div class="card">${list.map(entLine).join("")}</div>` : `<div class="note">Esta clase no tiene palabras apuntadas.</div>`}`;
-  v.innerHTML = h;
-  bindEnts(v);
-  $("dBack").onclick = () => { diaSel = null; renderDiario(); };
-  if ($("dCards")) $("dCards").onclick = () => { startCards(false, list, "Clase " + d.n, () => show("mas")); show("tarjetas"); };
-}
-
-// ------------------------------------------------------------ PROGRESO / SINCRONIZAR
-async function openSheet() {
-  const es = CARDS.filter((e) => e.es);
-  const seen = es.filter((e) => card(e.id)).length, mast = es.filter((e) => (card(e.id) || {}).box >= MASTERED).length;
-  $("sTitle").textContent = "Progreso · " + (JA ? "日本語" : "English");
-  $("sStats").innerHTML = `<div><b>${retoStreak()}</b><span>racha de retos</span></div><div><b>${seen}</b><span>vistas de ${es.length}</span></div><div><b>${mast}</b><span>dominadas</span></div>`;
-  $("sBloques").innerHTML = BLOQUES.map((b) => { const l = es.filter((e) => e.bloque === b); const m = l.filter((e) => (card(e.id) || {}).box >= MASTERED).length; const v = l.filter((e) => card(e.id)).length;
-    return `<div style="margin:10px 0"><div class="row small"><span class="grow">${esc(b)}</span><span class="muted">${m} dominadas · ${v}/${l.length}</span></div><div class="bar"><i style="width:${l.length ? v / l.length * 100 : 0}%"></i></div></div>`; }).join("");
-  $("sAudio").classList.toggle("hidden", !JA);
-  if (JA) { const t = await audioList(); if (!/Guardando/.test($("sAudioInfo").textContent)) $("sAudioInfo").textContent = t.length ? `${t.length} audios guardados en el móvil.` : "Elige el archivo «EKILINGO_audios_A2_para_el_movil.zip» (está en Google Drive › EKI TOOLS › EKILINGO; o desde Archivos). Se guarda dentro de la app y funciona sin internet."; }
-  $("sInfo").textContent = DATA ? `Apuntes del Word del ${DATA.word_guardado}. Último envío al PC: ${CFG.lastExport || "nunca"}.` : "";
-  $("sheet").classList.add("on"); $("sheetBg").classList.add("on");
-}
-function closeSheet() { $("sheet").classList.remove("on"); $("sheetBg").classList.remove("on"); }
-$("btnMore").onclick = openSheet; $("sClose").onclick = closeSheet; $("sheetBg").onclick = closeSheet;
-$("sAudioBtn").onclick = () => $("sAudioFile").click();
-$("sAudioFile").onchange = async () => { const f = $("sAudioFile").files[0]; if (f) { $("sAudioInfo").textContent = "Guardando audios…"; try { await importAudioZip(f); } catch (e) { $("sAudioInfo").textContent = "No he podido guardar los audios: " + e; } } $("sAudioFile").value = ""; };
-$("sExport").onclick = async () => {
-  const d = new Date(); const stamp = `${today()}_${String(d.getHours()).padStart(2, "0")}${String(d.getMinutes()).padStart(2, "0")}`;
-  const body = { app: "EKILINGO", origen: "movil", fecha: new Date().toISOString(), progreso: load(LANGS.en.prog, newProg()), progreso_ja: load(LANGS.ja.prog, newProg()), progreso_laura: load(LANGS.laura.prog, newProg()) };
-  const file = new File([JSON.stringify(body)], `EKILINGO_progreso_movil_${stamp}.json`, { type: "application/json" });
-  const done = () => { CFG.lastExport = `${d.toLocaleDateString("es-ES")} ${d.toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}`; store(DKEY, CFG); openSheet(); };
-  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: "Progreso EKILINGO" }); done(); } catch (_) {} }
-  else { const u = URL.createObjectURL(file); const a = document.createElement("a"); a.href = u; a.download = file.name; a.click(); done(); }
-};
-$("sImport").onclick = () => $("sFile").click();
-$("sFile").onchange = async () => {
-  const f = $("sFile").files[0]; if (!f) return;
-  try { const j = JSON.parse(await f.text()); const p = j.progreso || j; if (!p.cards) throw 0;
-    store(LANGS.en.prog, merge(load(LANGS.en.prog, newProg()), p));
-    if (j.progreso_ja && j.progreso_ja.cards) store(LANGS.ja.prog, merge(load(LANGS.ja.prog, newProg()), j.progreso_ja));
-    if (j.progreso_laura && j.progreso_laura.cards) store(LANGS.laura.prog, merge(load(LANGS.laura.prog, newProg()), j.progreso_laura));
-    PROG = load(LG.prog, newProg()); renderAll(); openSheet(); toast("Progreso importado y mezclado"); }
-  catch (_) { toast("Ese archivo no es un progreso de EKILINGO."); }
-  $("sFile").value = "";
-};
-$("sUpdate").onclick = () => setLang(LANG, true);
-
-// ------------------------------------------------------------ arranque
-CFG = load(DKEY, {});
-// el progreso de inglés de la versión anterior seguía en la misma clave (ekilingo_prog): se conserva tal cual
-masView = CFG.masView || "apuntes";
-(async () => {
-  await setLang(LANGS[CFG.lang] ? CFG.lang : "en");
-  show(isWeekday() && !reto().done ? "reto" : (CFG.page || "reto"));
-  // precarga el otro idioma para que funcione sin conexión
-  for (const l of Object.keys(LANGS)) if (l !== LANG) fetchData(l).then((d) => { if (d) CACHE[d.lang || l] = prepare(d); });
-})();
-document.addEventListener("visibilitychange", () => { if (!document.hidden && DATA) { setLang(LANG); } });
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-</script>
-</body>
-</html>
+}
