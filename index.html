@@ -441,7 +441,7 @@ input.input.ok { border-color: var(--ok); background: var(--ok-bg); } input.inpu
     <div class="seg ja-only" id="pSeg"><button data-v="test">Test</button><button data-v="frases">Frases</button><button data-v="kanji">Kanji</button></div>
     <div id="v-test">
     <div id="tSetup">
-      <h2 class="pagetitle">Test</h2>
+      <h2 class="pagetitle" id="testTitle">Test</h2>
       <div class="pagesub">Elige la respuesta correcta. Las que falles bajan a tus tarjetas.</div>
       <div class="card">
         <label class="small muted">Bloque</label><select class="input" id="tDeck" style="margin:6px 0 14px"></select>
@@ -741,7 +741,7 @@ async function setLang(lang, manual) {
   ENTRIES = DATA.entries; CARDS = DATA._cards; BYID = DATA._byid; BLOQUES = DATA.bloques;
   $("hsub").textContent = `${ENTRIES.length} entradas · Word del ${DATA.word_guardado}`;
   $("masLbl").textContent = "Más";
-  $("testLbl").textContent = JA ? "Practicar" : "Test";
+  $("testLbl").textContent = JA ? "Practicar" : "Ejercicios";
   if (!JA) pView = "test";
   $("masSeg").classList.remove("hidden");
   $("q").placeholder = LG.hint;
