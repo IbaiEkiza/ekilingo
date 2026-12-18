@@ -269,6 +269,7 @@ body.ja #masSeg { grid-template-columns: repeat(4, 1fr); }
 .axex { display: flex; flex-direction: column; width: 100%; text-align: left; margin: 0; padding: 12px 13px; min-height: 150px; }
 .axex .em { font-size: 26px; line-height: 1; } .axex .nfr { float: right; font-size: 11px; color: var(--muted); margin-top: 4px; }
 .axex b { font-size: 15px; line-height: 1.25; margin-top: 8px; } .axex .tm { font-size: 12px; color: var(--muted); margin-top: 3px; flex: 1; }
+.nvdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 7px; vertical-align: 0; }
 .axex .ok { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
 .axqs { margin-top: 14px; } .axqs button { display: flex; gap: 10px; width: 100%; text-align: left; padding: 9px 12px; border-radius: 10px; font-size: 14px; color: var(--text); background: none; }
 .axqs button .m { flex: none; width: 26px; color: var(--muted); font-weight: 700; } .axqs button.ok .m { color: var(--ok); } .axqs button.err .m { color: var(--err); }
@@ -1909,18 +1910,20 @@ async function renderAudios() {
   const list = await axLoad();
   if (AX.src || AX.reto) return axShow();
   let h = `<h2 class="pagetitle">Audios</h2><div class="pagesub">Elige un audio: lee cada frase en castellano, escríbela en inglés y escúchala.</div>`;
-  const group = (label, srcs) => {   // galería: una ficha por audio
+  const group = (label, srcs, col) => {   // galería: una ficha por audio
     if (!srcs.length) return;
-    h += `<div class="sech">${label} · ${srcs.length}</div><div class="axgal">`;
+    h += `<div class="sech"${col ? ` style="color:${col}"` : ""}>${col ? `<i class="nvdot" style="background:${col}"></i>` : ""}${label} · ${srcs.length}</div><div class="axgal">`;
     for (const s of srcs) {
       const ok = axOkN(s), n = s.items.length;
       const tema = s.tema || (s.expr ? `Pedido: «${s.expr}»` : "");
-      h += `<button class="card axex" data-id="${esc(s.id)}"><div><span class="em">${esc(s.emoji || (s.expr ? "✍" : "🎧"))}</span><span class="nfr">${n} frases${s.audio || s.expr ? "" : " · sin audio"}</span></div><b>${esc(s.titulo)}</b><div class="tm">${esc(tema)}</div><div class="axbar"><i style="width:${Math.round(100 * ok / n)}%;background:var(--ok)"></i></div><div class="ok">${ok} de ${n} bien</div></button>`;
+      h += `<button class="card axex" data-id="${esc(s.id)}"><div><span class="em">${esc(s.emoji || (s.expr ? "✍" : "🎧"))}</span><span class="nfr">${s.grupo && !s.expr ? esc(s.grupo) + " · " : ""}${n} frases${s.audio || s.expr ? "" : " · sin audio"}</span></div><b>${esc(s.titulo)}</b><div class="tm">${esc(tema)}</div><div class="axbar"><i style="width:${Math.round(100 * ok / n)}%;background:var(--ok)"></i></div><div class="ok">${ok} de ${n} bien</div></button>`;
     }
     h += `</div>`;
   };
+  const GR = ["Gramática", "Get", "Situaciones", "Vocabulario", "Otros"];   // por niveles; dentro, por tema
+  for (const [nv, es, col] of [["Easy", "fácil", "#2e9e5b"], ["Mid", "medio", "#d99a00"], ["Hard", "difícil", "#e0622a"], ["Expert", "experto", "#c0304a"]])
+    group(`${nv} · ${es}`, (list || []).filter((s) => (s.nivel || "Mid") === nv).sort((a, b) => GR.indexOf(a.grupo || "Otros") - GR.indexOf(b.grupo || "Otros")), col);
   group("Tus pedidos", DATA.pedidos || []);
-  for (const g of ["Gramática", "Get", "Situaciones", "Vocabulario", "Otros"]) group(g, (list || []).filter((s) => (s.grupo || "Otros") === g));
   if (!list) h += `<p class="muted">Abre la app una vez con conexión para descargar los ejercicios de audio.</p>`;
   v.innerHTML = h;
   v.querySelectorAll(".axex").forEach((b) => b.onclick = () => axOpen(axSrcs().find((x) => x.id === b.dataset.id)));

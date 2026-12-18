@@ -281,7 +281,8 @@
   "original": "Translation list 1 · Will / cuando",
   "tema": "Will con «cuando» y «en cuanto»",
   "grupo": "Gramática",
-  "emoji": "⏳"
+  "emoji": "⏳",
+  "nivel": "Easy"
  },
  {
   "id": "tl2",
@@ -548,7 +549,8 @@
   "original": "Translation list 2",
   "tema": "Preguntas con will · el secreto",
   "grupo": "Gramática",
-  "emoji": "🤫"
+  "emoji": "🤫",
+  "nivel": "Mid"
  },
  {
   "id": "tl3",
@@ -810,7 +812,8 @@
   "original": "Translation list 3 · ¿Quién quiere hacerlo primero?",
   "tema": "El club y la clase de baile · will / won't",
   "grupo": "Gramática",
-  "emoji": "💃"
+  "emoji": "💃",
+  "nivel": "Mid"
  },
  {
   "id": "get13",
@@ -1074,7 +1077,8 @@
   "original": "List 13 · Get",
   "tema": "Get = ponerse, volverse, llegar",
   "grupo": "Get",
-  "emoji": "😩"
+  "emoji": "😩",
+  "nivel": "Hard"
  },
  {
   "id": "get14",
@@ -1342,7 +1346,8 @@
   "original": "List 14 · Ya superarás la enfermedad (get)",
   "tema": "Más usos de get: get over, get by, get through…",
   "grupo": "Get",
-  "emoji": "💪"
+  "emoji": "💪",
+  "nivel": "Expert"
  },
  {
   "id": "asisto",
@@ -1612,7 +1617,8 @@
   "original": "Asisto a muchas reuniones",
   "tema": "Presente simple: hábitos y rutinas",
   "grupo": "Gramática",
-  "emoji": "📅"
+  "emoji": "📅",
+  "nivel": "Easy"
  },
  {
   "id": "inonat",
@@ -1906,7 +1912,8 @@
   "original": "Prepositions of time: in, on & at",
   "tema": "In, on y at para el tiempo",
   "grupo": "Gramática",
-  "emoji": "🕔"
+  "emoji": "🕔",
+  "nivel": "Mid"
  },
  {
   "id": "getsb",
@@ -2195,7 +2202,8 @@
   "original": "To get someone to do something",
   "tema": "Get someone to do something",
   "grupo": "Get",
-  "emoji": "🤝"
+  "emoji": "🤝",
+  "nivel": "Expert"
  },
  {
   "id": "getdone",
@@ -2484,7 +2492,8 @@
   "original": "To get / have something done",
   "tema": "Get / have something done",
   "grupo": "Get",
-  "emoji": "🔧"
+  "emoji": "🔧",
+  "nivel": "Hard"
  },
  {
   "id": "super",
@@ -2773,7 +2782,8 @@
   "original": "At the supermarket",
   "tema": "Carros, cestas, cola y caja",
   "grupo": "Situaciones",
-  "emoji": "🛒"
+  "emoji": "🛒",
+  "nivel": "Mid"
  },
  {
   "id": "direc",
@@ -3070,7 +3080,8 @@
   "original": "Giving directions",
   "tema": "Dar indicaciones por la calle",
   "grupo": "Situaciones",
-  "emoji": "🧭"
+  "emoji": "🧭",
+  "nivel": "Mid"
  },
  {
   "id": "vuelo",
@@ -3202,7 +3213,8 @@
   "original": "Planificar el viaje · reservar el vuelo",
   "tema": "Destino, fechas, ida y vuelta",
   "grupo": "Situaciones",
-  "emoji": "✈️"
+  "emoji": "✈️",
+  "nivel": "Mid"
  },
  {
   "id": "viajevoc",
@@ -3334,7 +3346,8 @@
   "original": "Planificar el viaje · vocabulario",
   "tema": "Destino, alojamiento, reservas",
   "grupo": "Vocabulario",
-  "emoji": "🧳"
+  "emoji": "🧳",
+  "nivel": "Easy"
  },
  {
   "id": "bancovoc",
@@ -3447,7 +3460,8 @@
   "original": "At the bank · vocabulario",
   "tema": "Cajero, divisa, cuenta…",
   "grupo": "Vocabulario",
-  "emoji": "💶"
+  "emoji": "💶",
+  "nivel": "Easy"
  },
  {
   "id": "banco",
@@ -3719,7 +3733,8 @@
   "original": "At the bank · I'd like / Would you like (sin audio)",
   "tema": "I'd like / Would you like… (sin audio)",
   "grupo": "Situaciones",
-  "emoji": "🏦"
+  "emoji": "🏦",
+  "nivel": "Easy"
  },
  {
   "id": "n_04translationl",
@@ -3982,7 +3997,8 @@
   "original": "Translation List 4",
   "tema": "Have to y will · la profesora nueva",
   "grupo": "Gramática",
-  "emoji": "🙋"
+  "emoji": "🙋",
+  "nivel": "Mid"
  },
  {
   "id": "n_creoquevenden",
@@ -4255,7 +4271,8 @@
   "original": "Creo que van a venderlo",
   "tema": "Think/thought con pasado, comparativos y pasiva («wasn't stolen»)",
   "grupo": "Gramática",
-  "emoji": "💭"
+  "emoji": "💭",
+  "nivel": "Hard"
  },
  {
   "id": "n_localshops",
@@ -4543,6 +4560,7 @@
   "original": "Martín está en la carnicería",
   "tema": "Tiendas y servicios del barrio (genitivo sajón: at the butcher's)",
   "grupo": "Vocabulario",
-  "emoji": "🏪"
+  "emoji": "🏪",
+  "nivel": "Mid"
  }
 ]
