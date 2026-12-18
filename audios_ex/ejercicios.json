@@ -3983,5 +3983,566 @@
   "tema": "Have to y will · la profesora nueva",
   "grupo": "Gramática",
   "emoji": "🙋"
+ },
+ {
+  "id": "n_creoquevenden",
+  "titulo": "Creo que van a venderlo",
+  "carpeta": "CREO QUE VENDEN",
+  "audio": "CREO QUE VENDEN/WhatsApp Audio 2026-12-17 at 15.37.16.mpeg",
+  "items": [
+   {
+    "n": 1,
+    "es": "Creo que van a venderlo.",
+    "en": "I think they're going to sell it.",
+    "alts": [
+     "I think they are going to sell it.",
+     "I think they're going to sell it."
+    ],
+    "clip": "clips/n_creoquevenden/1.mp3",
+    "clip_es": "clips/n_creoquevenden/1_es.mp3"
+   },
+   {
+    "n": 2,
+    "es": "Creí que iban a venderlo.",
+    "en": "I thought they were going to sell it.",
+    "alts": [
+     "I thought they were going to sell it."
+    ],
+    "clip": "clips/n_creoquevenden/2.mp3",
+    "clip_es": "clips/n_creoquevenden/2_es.mp3"
+   },
+   {
+    "n": 3,
+    "es": "Creí que venías en coche.",
+    "en": "I thought you were coming by car.",
+    "alts": [
+     "I thought you were coming by car."
+    ],
+    "clip": "clips/n_creoquevenden/3.mp3",
+    "clip_es": "clips/n_creoquevenden/3_es.mp3"
+   },
+   {
+    "n": 4,
+    "es": "Lo guardé para ti.",
+    "en": "I kept it for you.",
+    "alts": [
+     "I saved it for you.",
+     "I kept it for you."
+    ],
+    "clip": "clips/n_creoquevenden/4.mp3",
+    "clip_es": "clips/n_creoquevenden/4_es.mp3"
+   },
+   {
+    "n": 5,
+    "es": "¿Por qué quería (él) hacer eso?",
+    "en": "Why did he want to do that?",
+    "alts": [
+     "Why did he want to do that?"
+    ],
+    "clip": "clips/n_creoquevenden/5.mp3",
+    "clip_es": "clips/n_creoquevenden/5_es.mp3"
+   },
+   {
+    "n": 6,
+    "es": "Significaba mucho para mí.",
+    "en": "It meant a lot to me.",
+    "alts": [
+     "It meant a lot to me."
+    ],
+    "clip": "clips/n_creoquevenden/6.mp3",
+    "clip_es": "clips/n_creoquevenden/6_es.mp3"
+   },
+   {
+    "n": 7,
+    "es": "La clase fue tan aburrida que me dormí.",
+    "en": "The class was so boring that I fell asleep.",
+    "alts": [
+     "The class was so boring I fell asleep.",
+     "The class was so boring that I fell asleep."
+    ],
+    "clip": "clips/n_creoquevenden/7.mp3",
+    "clip_es": "clips/n_creoquevenden/7_es.mp3"
+   },
+   {
+    "n": 8,
+    "es": "No son tan listos como tú.",
+    "en": "They're not as smart as you are.",
+    "alts": [
+     "They're not as smart as you.",
+     "They aren't as smart as you are.",
+     "They're not as smart as you are."
+    ],
+    "clip": "clips/n_creoquevenden/8.mp3",
+    "clip_es": "clips/n_creoquevenden/8_es.mp3"
+   },
+   {
+    "n": 9,
+    "es": "¿De quién fue esa idea?",
+    "en": "Whose idea was that?",
+    "alts": [
+     "Whose idea was that?"
+    ],
+    "clip": "clips/n_creoquevenden/9.mp3",
+    "clip_es": "clips/n_creoquevenden/9_es.mp3"
+   },
+   {
+    "n": 10,
+    "es": "No fue culpa mía.",
+    "en": "It wasn't my fault.",
+    "alts": [
+     "It wasn't my fault."
+    ],
+    "clip": "clips/n_creoquevenden/10.mp3",
+    "clip_es": "clips/n_creoquevenden/10_es.mp3"
+   },
+   {
+    "n": 11,
+    "es": "¿Qué estaba haciendo (ella) cuando la viste?",
+    "en": "What was she doing when you saw her?",
+    "alts": [
+     "What was she doing when you saw her?",
+     "What was she doing as soon as you saw her?"
+    ],
+    "clip": "clips/n_creoquevenden/11.mp3",
+    "clip_es": "clips/n_creoquevenden/11_es.mp3",
+    "notas": {
+     "What was she doing as soon as you saw her?": "Vale igual (lo dice la profe): «cuando» = when · «en cuanto» = as soon as. No pasa nada por usar una u otra."
+    }
+   },
+   {
+    "n": 12,
+    "es": "¿Quién intentó robarlo?",
+    "en": "Who tried to steal it?",
+    "alts": [
+     "Who tried to steal it?"
+    ],
+    "clip": "clips/n_creoquevenden/12.mp3",
+    "clip_es": "clips/n_creoquevenden/12_es.mp3"
+   },
+   {
+    "n": 13,
+    "es": "No fue robado.",
+    "en": "It wasn't stolen.",
+    "alts": [
+     "It wasn't stolen."
+    ],
+    "clip": "clips/n_creoquevenden/13.mp3",
+    "clip_es": "clips/n_creoquevenden/13_es.mp3"
+   },
+   {
+    "n": 14,
+    "es": "¿Por qué no fui informado de ello?",
+    "en": "Why wasn't I informed about it?",
+    "alts": [
+     "Why wasn't I informed about it?"
+    ],
+    "clip": "clips/n_creoquevenden/14.mp3",
+    "clip_es": "clips/n_creoquevenden/14_es.mp3"
+   },
+   {
+    "n": 15,
+    "es": "Creíamos que no estabas interesado.",
+    "en": "We thought you weren't interested.",
+    "alts": [
+     "We thought you weren't interested."
+    ],
+    "clip": "clips/n_creoquevenden/15.mp3",
+    "clip_es": "clips/n_creoquevenden/15_es.mp3"
+   },
+   {
+    "n": 16,
+    "es": "No volváis a hacer eso nunca.",
+    "en": "Don't ever do that again.",
+    "alts": [
+     "Don't ever do that again."
+    ],
+    "clip": "clips/n_creoquevenden/16.mp3",
+    "clip_es": "clips/n_creoquevenden/16_es.mp3"
+   },
+   {
+    "n": 17,
+    "es": "Él no me prestó atención.",
+    "en": "He didn't pay any attention to me.",
+    "alts": [
+     "He didn't pay attention to me.",
+     "He didn't pay any attention to me."
+    ],
+    "clip": "clips/n_creoquevenden/17.mp3",
+    "clip_es": "clips/n_creoquevenden/17_es.mp3"
+   },
+   {
+    "n": 18,
+    "es": "Están mucho más contentos que antes.",
+    "en": "They're much happier than before.",
+    "alts": [
+     "They're much happier than before."
+    ],
+    "clip": "clips/n_creoquevenden/18.mp3",
+    "clip_es": "clips/n_creoquevenden/18_es.mp3"
+   },
+   {
+    "n": 19,
+    "es": "Todavía me encuentro un poco débil.",
+    "en": "I still feel a little weak.",
+    "alts": [
+     "I still feel a little weak."
+    ],
+    "clip": "clips/n_creoquevenden/19.mp3",
+    "clip_es": "clips/n_creoquevenden/19_es.mp3"
+   },
+   {
+    "n": 20,
+    "es": "Descuida, ya te pondrás mejor.",
+    "en": "Don't worry, you'll get better.",
+    "alts": [
+     "Don't worry, you'll get better."
+    ],
+    "clip": "clips/n_creoquevenden/20.mp3",
+    "clip_es": "clips/n_creoquevenden/20_es.mp3"
+   },
+   {
+    "n": 21,
+    "es": "¿Qué te hace pensar eso?",
+    "en": "What makes you think that?",
+    "alts": [
+     "What makes you think that?"
+    ],
+    "clip": "clips/n_creoquevenden/21.mp3",
+    "clip_es": "clips/n_creoquevenden/21_es.mp3"
+   },
+   {
+    "n": 22,
+    "es": "Tengo un presentimiento.",
+    "en": "I have a feeling.",
+    "alts": [
+     "I have a feeling."
+    ],
+    "clip": "clips/n_creoquevenden/22.mp3",
+    "clip_es": "clips/n_creoquevenden/22_es.mp3"
+   },
+   {
+    "n": 23,
+    "es": "Espero que tengas razón.",
+    "en": "I hope you're right.",
+    "alts": [
+     "I hope you're right."
+    ],
+    "clip": "clips/n_creoquevenden/23.mp3",
+    "clip_es": "clips/n_creoquevenden/23_es.mp3"
+   },
+   {
+    "n": 24,
+    "es": "Casi nunca me equivoco.",
+    "en": "I'm hardly ever wrong.",
+    "alts": [
+     "I'm hardly ever wrong."
+    ],
+    "clip": "clips/n_creoquevenden/24.mp3",
+    "clip_es": "clips/n_creoquevenden/24_es.mp3"
+   },
+   {
+    "n": 25,
+    "es": "No hay tanto como antes.",
+    "en": "There's not as much as before.",
+    "alts": [
+     "There isn't as much as before.",
+     "There's not as much as before."
+    ],
+    "clip": "clips/n_creoquevenden/25.mp3",
+    "clip_es": "clips/n_creoquevenden/25_es.mp3"
+   }
+  ],
+  "original": "Creo que van a venderlo",
+  "tema": "Think/thought con pasado, comparativos y pasiva («wasn't stolen»)",
+  "grupo": "Gramática",
+  "emoji": "💭"
+ },
+ {
+  "id": "n_localshops",
+  "titulo": "Martín está en la carnicería",
+  "carpeta": "LOCAL SHOPS",
+  "audio": "LOCAL SHOPS/WhatsApp Audio 2026-12-17 at 15.42.57.mpeg",
+  "items": [
+   {
+    "n": 1,
+    "es": "Martín está en la carnicería.",
+    "en": "Martin is at the butcher's.",
+    "alts": [
+     "Martin is at the butcher's."
+    ],
+    "clip": "clips/n_localshops/1.mp3",
+    "clip_es": "clips/n_localshops/1_es.mp3"
+   },
+   {
+    "n": 2,
+    "es": "Peter normalmente va a esa peluquería.",
+    "en": "Peter usually goes to that hairdresser's.",
+    "alts": [
+     "Peter usually goes to that hairdresser's."
+    ],
+    "clip": "clips/n_localshops/2.mp3",
+    "clip_es": "clips/n_localshops/2_es.mp3"
+   },
+   {
+    "n": 3,
+    "es": "María va a esa pescadería los martes.",
+    "en": "Mary goes to that fishmonger's on Tuesdays.",
+    "alts": [
+     "Mary goes to that fishmonger's on Tuesdays."
+    ],
+    "clip": "clips/n_localshops/3.mp3",
+    "clip_es": "clips/n_localshops/3_es.mp3"
+   },
+   {
+    "n": 4,
+    "es": "¿Con qué frecuencia vas al gimnasio?",
+    "en": "How often do you go to the gym?",
+    "alts": [
+     "How often do you go to the gym?"
+    ],
+    "clip": "clips/n_localshops/4.mp3",
+    "clip_es": "clips/n_localshops/4_es.mp3"
+   },
+   {
+    "n": 5,
+    "es": "Hay una nueva cafetería al lado de la tintorería.",
+    "en": "There's a new coffee shop next to the dry cleaner's.",
+    "alts": [
+     "There's a new coffee shop next to the dry cleaner's."
+    ],
+    "clip": "clips/n_localshops/5.mp3",
+    "clip_es": "clips/n_localshops/5_es.mp3"
+   },
+   {
+    "n": 6,
+    "es": "Voy al gimnasio al lado de la peluquería.",
+    "en": "I go to the gym next to the hairdresser's.",
+    "alts": [
+     "I go to the gym next to the hairdresser's."
+    ],
+    "clip": "clips/n_localshops/6.mp3",
+    "clip_es": "clips/n_localshops/6_es.mp3"
+   },
+   {
+    "n": 7,
+    "es": "Él suele comprar pan en la panadería los domingos.",
+    "en": "He usually buys bread at the baker's on Sundays.",
+    "alts": [
+     "He usually buys bread at the bakery on Sundays.",
+     "He usually buys bread at the baker's on Sundays."
+    ],
+    "clip": "clips/n_localshops/7.mp3",
+    "clip_es": "clips/n_localshops/7_es.mp3"
+   },
+   {
+    "n": 8,
+    "es": "Trabajo a tiempo parcial en una papelería.",
+    "en": "I work part-time at a stationery shop.",
+    "alts": [
+     "I work part-time at a stationery shop."
+    ],
+    "clip": "clips/n_localshops/8.mp3",
+    "clip_es": "clips/n_localshops/8_es.mp3"
+   },
+   {
+    "n": 9,
+    "es": "Hay una cafetería agradable al lado de la librería.",
+    "en": "There's a nice coffee shop next to the bookshop.",
+    "alts": [
+     "There's a nice coffee shop next to the bookshop."
+    ],
+    "clip": "clips/n_localshops/9.mp3",
+    "clip_es": "clips/n_localshops/9_es.mp3"
+   },
+   {
+    "n": 10,
+    "es": "¿Hay muchas plantas (pisos) en esos grandes almacenes?",
+    "en": "Are there many floors in that department store?",
+    "alts": [
+     "Are there many floors in that department store?"
+    ],
+    "clip": "clips/n_localshops/10.mp3",
+    "clip_es": "clips/n_localshops/10_es.mp3"
+   },
+   {
+    "n": 11,
+    "es": "Hay una nueva peluquería enfrente de la pescadería.",
+    "en": "There's a new hairdresser's opposite the fishmonger's.",
+    "alts": [
+     "There's a new hairdresser's opposite the fishmonger's."
+    ],
+    "clip": "clips/n_localshops/11.mp3",
+    "clip_es": "clips/n_localshops/11_es.mp3"
+   },
+   {
+    "n": 12,
+    "es": "Nick va a la misma panadería todos los días.",
+    "en": "Nick goes to the same baker's every day.",
+    "alts": [
+     "Nick goes to the same bakery every day.",
+     "Nick goes to the same baker's every day."
+    ],
+    "clip": "clips/n_localshops/12.mp3",
+    "clip_es": "clips/n_localshops/12_es.mp3"
+   },
+   {
+    "n": 13,
+    "es": "¿Estás en la papelería o en la tintorería?",
+    "en": "Are you at the stationery shop or at the dry cleaner's?",
+    "alts": [
+     "Are you at the stationery shop or the dry cleaner's?",
+     "Are you at the stationery shop or at the dry cleaner's?"
+    ],
+    "clip": "clips/n_localshops/13.mp3",
+    "clip_es": "clips/n_localshops/13_es.mp3"
+   },
+   {
+    "n": 14,
+    "es": "Tengo que llevar estas camisas a la tintorería antes de ir a la pescadería.",
+    "en": "I have to take these shirts to the dry cleaner's before going to the fishmonger's.",
+    "alts": [
+     "I have to take these shirts to the dry cleaner's before going to the fishmonger's."
+    ],
+    "clip": "clips/n_localshops/14.mp3",
+    "clip_es": "clips/n_localshops/14_es.mp3"
+   },
+   {
+    "n": 15,
+    "es": "No venden muchos sillones en esa tienda de muebles.",
+    "en": "They don't sell many armchairs in that furniture store.",
+    "alts": [
+     "They don't sell many armchairs in that furniture store."
+    ],
+    "clip": "clips/n_localshops/15.mp3",
+    "clip_es": "clips/n_localshops/15_es.mp3"
+   },
+   {
+    "n": 16,
+    "es": "¿Aquello es una gasolinera?",
+    "en": "Is that a petrol station?",
+    "alts": [
+     "Is that a gas station?",
+     "Is that a petrol station?"
+    ],
+    "clip": "clips/n_localshops/16.mp3",
+    "clip_es": "clips/n_localshops/16_es.mp3"
+   },
+   {
+    "n": 17,
+    "es": "Hay una nueva tienda de muebles cerca de los grandes almacenes.",
+    "en": "There's a new furniture store near the department store.",
+    "alts": [
+     "There's a new furniture store near the department store."
+    ],
+    "clip": "clips/n_localshops/17.mp3",
+    "clip_es": "clips/n_localshops/17_es.mp3"
+   },
+   {
+    "n": 18,
+    "es": "Tengo que ir a la floristería antes de ir a la zapatería.",
+    "en": "I have to go to the florist's before going to the shoe shop.",
+    "alts": [
+     "I have to go to the florist's before going to the shoe shop."
+    ],
+    "clip": "clips/n_localshops/18.mp3",
+    "clip_es": "clips/n_localshops/18_es.mp3"
+   },
+   {
+    "n": 19,
+    "es": "Ella siempre va a nuestra panadería del barrio.",
+    "en": "She always goes to our local bakery.",
+    "alts": [
+     "She always goes to our local baker's.",
+     "She always goes to our local bakery."
+    ],
+    "clip": "clips/n_localshops/19.mp3",
+    "clip_es": "clips/n_localshops/19_es.mp3"
+   },
+   {
+    "n": 20,
+    "es": "No siempre vamos a la carnicería del barrio.",
+    "en": "We don't always go to the local butcher's.",
+    "alts": [
+     "We don't always go to the local butcher's."
+    ],
+    "clip": "clips/n_localshops/20.mp3",
+    "clip_es": "clips/n_localshops/20_es.mp3"
+   },
+   {
+    "n": "A",
+    "es": "Tengo que ir a la peluquería.",
+    "en": "I have to go to the hairdresser's.",
+    "alts": [
+     "I have to go to the hairdresser's."
+    ],
+    "clip": "clips/n_localshops/A.mp3",
+    "clip_es": "clips/n_localshops/A_es.mp3"
+   },
+   {
+    "n": "B",
+    "es": "Trabajo a tiempo parcial en unos grandes almacenes.",
+    "en": "I work part-time at a department store.",
+    "alts": [
+     "I work part-time at a department store."
+    ],
+    "clip": "clips/n_localshops/B.mp3",
+    "clip_es": "clips/n_localshops/B_es.mp3"
+   },
+   {
+    "n": "C",
+    "es": "Siempre vamos a la misma tintorería.",
+    "en": "We always go to the same dry cleaner's.",
+    "alts": [
+     "We always go to the same dry cleaner's."
+    ],
+    "clip": "clips/n_localshops/C.mp3",
+    "clip_es": "clips/n_localshops/C_es.mp3"
+   },
+   {
+    "n": "D",
+    "es": "No estoy en la carnicería, estoy en la pescadería.",
+    "en": "I'm not at the butcher's. I'm at the fishmonger's.",
+    "alts": [
+     "I'm not at the butcher's. I'm at the fishmonger's."
+    ],
+    "clip": "clips/n_localshops/D.mp3",
+    "clip_es": "clips/n_localshops/D_es.mp3"
+   },
+   {
+    "n": "E",
+    "es": "La gasolinera está cerca de la tienda de muebles.",
+    "en": "The petrol station is near the furniture store.",
+    "alts": [
+     "The gas station is near the furniture store.",
+     "The petrol station is near the furniture store."
+    ],
+    "clip": "clips/n_localshops/E.mp3",
+    "clip_es": "clips/n_localshops/E_es.mp3"
+   },
+   {
+    "n": "F",
+    "es": "Hay un nuevo gimnasio al lado de la papelería.",
+    "en": "There's a new gym next to the stationery shop.",
+    "alts": [
+     "There's a new gym next to the stationery shop."
+    ],
+    "clip": "clips/n_localshops/F.mp3",
+    "clip_es": "clips/n_localshops/F_es.mp3"
+   },
+   {
+    "n": "G",
+    "es": "Hay una nueva zapatería enfrente de la floristería.",
+    "en": "There's a new shoe shop opposite the florist's.",
+    "alts": [
+     "There's a new shoe shop opposite the florist's."
+    ],
+    "clip": "clips/n_localshops/G.mp3",
+    "clip_es": "clips/n_localshops/G_es.mp3"
+   }
+  ],
+  "original": "Martín está en la carnicería",
+  "tema": "Tiendas y servicios del barrio (genitivo sajón: at the butcher's)",
+  "grupo": "Vocabulario",
+  "emoji": "🏪"
  }
 ]
